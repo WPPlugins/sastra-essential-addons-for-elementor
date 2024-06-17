@@ -250,7 +250,7 @@ class TMPCODER_Parallax_Scroll {
                     'size' => 50,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}}.tmpcoder-parallax-ml-children' => 'left: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} {{CURRENT_ITEM}}.tmpcoder-parallax-ml-children' => 'left: {{SIZE}}% !important;',
                 ],
                 'separator' => 'before',
             ]
@@ -273,7 +273,7 @@ class TMPCODER_Parallax_Scroll {
                     'size' => 50,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} {{CURRENT_ITEM}}.tmpcoder-parallax-ml-children' => 'top: {{SIZE}}{{UNIT}}!important;',
+                    '{{WRAPPER}} {{CURRENT_ITEM}}.tmpcoder-parallax-ml-children' => 'top: {{SIZE}}% !important;',
                 ],
             ]
         );

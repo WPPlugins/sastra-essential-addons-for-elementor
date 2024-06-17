@@ -607,7 +607,19 @@ class TMPCODER_Business_Hours extends Widget_Base {
                 ?>
 					<?php if ( '' !== $item['day'] ) : ?>	
 					<span class="tmpcoder-business-day">
-						<?php echo '' !== $item['icon']['value'] ? '<i class="'. esc_attr($item['icon']['value']) .'"></i>' : ''; ?>
+
+						<?php
+						if (is_array($item['icon']['value'])) {
+						echo wp_kses(tmpcoder_render_svg_icon($item['icon']),tmpcoder_wp_kses_allowed_html());
+						}
+						else
+						{
+						 	if ( '' !== $item['icon']['value'] ) : 
+						 		echo '<i class="'. esc_attr($item['icon']['value']) .'"></i>';
+							endif;
+						}
+						?>
+
 						<?php echo esc_html($item['day']); ?>
 					</span>
 					<?php endif; ?>

@@ -5767,7 +5767,7 @@ class TMPCODER_Magazine_Grid extends Widget_Base {
 		}
 
 		// Grid/Slider Wrap
-		echo '<div class="tmpcoder-magazine-grid-wrap" '. esc_attr($render_attribute) .' data-slide-effect="'. esc_attr($settings['slider_effect']) .'">';
+		echo '<div class="tmpcoder-magazine-grid-wrap" '.  wp_kses_post($render_attribute) .' data-slide-effect="'. wp_kses_post($settings['slider_effect']) .'">';
 
 		// Slider
 		if ( 'yes' === $settings['slider_enable'] ) {

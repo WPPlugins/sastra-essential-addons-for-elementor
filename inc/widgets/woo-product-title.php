@@ -292,6 +292,7 @@ class TMPCODER_Woo_Product_Title extends Widget_Base {
 			return;
 		}
 
+		$this->add_render_attribute( 'heading-title', 'class', 'elementor-widget-heading' );
 		$this->add_render_attribute( 'title', 'class', 'elementor-heading-title' );
 
 		if ( ! empty( $settings['size'] ) ) {
@@ -308,7 +309,9 @@ class TMPCODER_Woo_Product_Title extends Widget_Base {
 			$title = sprintf( '<a %1$s>%2$s</a>', $this->get_render_attribute_string( 'url' ), $title );
 		}
 
-		$title_html = sprintf( '<%1$s %2$s>%3$s</%1$s>', Utils::validate_html_tag( $settings['header_size'] ), $this->get_render_attribute_string( 'title' ), $title );
+		$title_html = sprintf( '<span %1$s >',  $this->get_render_attribute_string( 'heading-title' ));
+			$title_html .= sprintf( '<%1$s %2$s>%3$s</%1$s>', Utils::validate_html_tag( $settings['header_size'] ), $this->get_render_attribute_string( 'title' ), $title );
+		$title_html .= '<span>';
 
 		// PHPCS - the variable $title_html holds safe data.
 		echo wp_kses_post($title_html);

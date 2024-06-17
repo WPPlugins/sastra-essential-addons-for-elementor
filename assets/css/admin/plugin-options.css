@@ -78,8 +78,8 @@
 .tmpcoder-preview-buttons a:last-child,
 .tmpcoder-preview-buttons a.tmpcoder-how-to-use-theme-builder {
   background-color: transparent;
-  border: 2px solid #046bd2 !important;
-  color: #046bd2;
+  border: 2px solid #5729d9 !important;
+  color: #5729d9;
   padding: 5px 22px;
 }
 
@@ -119,7 +119,7 @@
   line-height: 50px;
   padding: 0 20px;
   color: #fff;
-  background: #046bd2;
+  background: #5729d9;
   font-size: 15px;
   -webkit-box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
           box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
@@ -147,7 +147,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
+  background: rgba(255,255,255,0.5);
 }
 
 .sastra-elementor-addon_page_sastra-theme-builder .tmpcoder-preview-buttons {
@@ -188,13 +188,13 @@
 }
 
 .tmpcoder-nav-tab-wrapper a:hover {
-  color: #046bd2;
+  color: #5729d9;
   background: #fff;
 }
 
 .tmpcoder-nav-tab-wrapper .nav-tab-active {
   color: #fff;
-  background: #046bd2;
+  background: #5729d9;
   -webkit-box-shadow: 3px -2px 5px rgba(0,0,0,0.03);
           box-shadow: 3px -2px 5px rgba(0,0,0,0.03);
 }
@@ -208,7 +208,7 @@
   padding: 7px 22px;
   border: 0;
   color: #fff;
-  background: #046bd2;
+  background: #5729d9;
   -webkit-box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
           box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
   font-size: 14px;
@@ -231,7 +231,7 @@
 .button.tmpcoder-options-button:hover,
 .button.tmpcoder-options-button:focus {
   color: #fff;
-  background: #046bd2;
+  background: #5729d9;
   border: none;
 }
 
@@ -295,7 +295,7 @@
   padding-left: 15px;
   background-color: #FBFBFB;
   border: none;
-  border: 1px solid #046bd2 !important;
+  border: 1px solid #5729d9 !important;
   -webkit-box-shadow: none !important;
           box-shadow: none !important;
   border-radius: 3px;
@@ -303,7 +303,7 @@
 
 .tmpcoder-widgets-search .dashicons {
   margin-left: -32px;
-  color: #046bd2;
+  color: #5729d9;
 }
 
 .tmpcoder-elements-filters {
@@ -323,16 +323,16 @@
 }
 
 .tmpcoder-elements-filters li.tmpcoder-active-filter {
-  background: #046bd2;
-  border-color: #046bd2;
+  background: #5729d9;
+  border-color: #5729d9;
   color: #fff;
 }
 .tmpcoder-elements-filters li.tmpcoder-active-filter:hover {
   color: #fff;
 }
 .tmpcoder-elements-filters li:hover {
-  border-color: #046bd2;
-  color: #046bd2;
+  border-color: #5729d9;
+  color: #5729d9;
 }
 
 .tmpcoder-elements-filters li:last-child {
@@ -387,7 +387,7 @@
   -webkit-box-shadow: 0 0 15px rgba(0,0,0,0.05);
           box-shadow: 0 0 15px rgba(0,0,0,0.05);
   border-radius: 4px;
-  border: 1px solid #046bd2;
+  border: 1px solid #5729d9;
   background: #F0F5FA;
 }
 
@@ -577,7 +577,7 @@
 .tmpcoder-element-info input:checked + label,
 .tmpcoder-elements-toggle input:checked + label,
 .tmpcoder-setting-custom-ckbox input:checked + label {
-  background: #046bd2;
+  background: #5729d9;
 }
 
 .tmpcoder-woo-template-info input:checked + label:after,
@@ -667,7 +667,7 @@
 .tmpcoder-feature-not-found a {
   display: inline-block;
   padding: 10px 25px;
-  background: #046bd2;
+  background: #5729d9;
   color: #fff;
   text-decoration: none;
   border-radius: 3px;
@@ -707,7 +707,7 @@
   margin-bottom: 15px;
   -webkit-box-shadow: 0 0 2px rgba(0,0,0,0.2);
           box-shadow: 0 0 2px rgba(0,0,0,0.2);
-  border: 1px solid #046bd2;
+  border: 1px solid #5729d9;
   border-radius: 5px;
 }
 
@@ -725,7 +725,7 @@
 }
 
 .tmpcoder-my-templates-list .tmpcoder-template-conditions {
-  background: #046bd2;
+  background: #5729d9;
 }
 
 .tmpcoder-active-conditions-template .tmpcoder-template-conditions {
@@ -734,7 +734,7 @@
 
 .tmpcoder-my-templates-list .tmpcoder-template-conditions:hover,
 .tmpcoder-active-conditions-template .tmpcoder-template-conditions:hover {
-  background: #046bd2;
+  background: #5729d9;
 }
 
 .tmpcoder-my-templates-list .tmpcoder-edit-template {
@@ -776,7 +776,7 @@
 }
 
 .tmpcoder-active-conditions-template {
-  border-left: 5px solid #046bd2;
+  border-left: 5px solid #5729d9;
   background: #F6F7F7;
 }
 
@@ -784,6 +784,48 @@
   background: #fff !important;
 }
 
+.inte-settings{
+    margin: 24px 0px;
+    padding: 30px;
+    width: 35%;
+}
+.inte-settings .tmpcoder-settings-group{
+    width: 100%;
+    padding: 0px;
+}
+.inte-settings .tmpcoder-settings-group .tmpcoder-setting h4{
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.inte-settings .tmpcoder-settings-group .tmpcoder-setting .mailchimp-label{
+    font-size: 15px;
+}
+.inte-settings .tmpcoder-settings-group .tmpcoder-setting .mailchimp-link{
+    color: #50575e;
+    transition: all 300ms ease;
+    font-size: 13px;
+}
+.inte-settings .tmpcoder-settings-group .tmpcoder-setting .mailchimp-link:hover{
+    color: #5729d9;
+}
+.inte-settings .submit{
+    padding: 0px !important;
+    margin: 0 !important;
+    margin-top: 20px !important;
+}
+.inte-settings .submit .button{
+    box-shadow: none;
+    border-radius: 4px;
+    transition: all 300ms ease;
+    background: #5729d9;
+    border: 1px solid #5729d9;
+    padding: 4px 19px;
+}
+.inte-settings .submit .button:hover{
+    background: #ffffff;
+    color: #5729d9;
+    border: 1px solid #5729d9;
+}
 
 /*--------------------------------------------------------------
 == Settings
@@ -814,7 +856,7 @@
   -webkit-box-shadow: 0 -2px 3px rgba(0,0,0,0.05);
           box-shadow: 0 -2px 3px rgba(0,0,0,0.05);
   border-radius: 3px 3px 0 0;
-  color: #046bd2;
+  color: #5729d9;
   font-size: 14px;
 }
 
@@ -845,6 +887,127 @@
 .wp-picker-clear {
   width: 100px !important;
 }
+
+.tmpcoder-settings-group-tooltip .tmpcoder-setting{
+  display: flex;
+    align-items: flex-start;
+    flex-direction: unset;
+}
+
+.tmpcoder-settings-group-tooltip .tmpcoder-setting .tmpcoder-setting-inner{
+  width: calc(100% - 40px);
+  padding-right: 4px;
+}
+
+.tmpcoder-setting-tooltip{
+  width: 40px;
+  position: relative;
+}
+
+.tmpcoder-setting-tooltip a{
+  position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    background-color: #fff;
+    transition: all 0s ease;
+    border: 0px;
+    padding-top: 18px;
+}
+
+.tmpcoder-setting-tooltip a:focus{
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.tmpcoder-setting-tooltip .tmpcoder-setting-tooltip-text{
+  position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    opacity: 0;
+    visibility: hidden;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 100px;
+    left: 25px;
+}
+.tmpcoder-setting-tooltip .tmpcoder-setting-tooltip-text::after{
+  content: "";
+  position: absolute;
+  width: 0; 
+  height: 0; 
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid #5729d9;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tmpcoder-setting-tooltip:hover .tmpcoder-setting-tooltip-text{
+  opacity: 1;
+    visibility: visible;
+    top: -15px;
+    background-color: #5729d9;
+    text-align: center;
+}
+.tmpcoder-setting-tooltip a span{
+  position: absolute;
+    border: 0;
+    outline: none;
+    font-size: 35px;
+    line-height: 50px;
+    margin-bottom: 40px;
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    font-size: 30px;
+    line-height: 67px;
+    color: #E8AA17;
+    transition: all 0.3s ease-in-out;
+    opacity: 1;
+}
+.tmpcoder-setting-tooltip a span.dashicons-unlock{
+  opacity: 0;
+}
+
+.tmpcoder-setting-tooltip:hover a span.dashicons-unlock{
+  opacity: 1;
+}
+
+.tmpcoder-setting-tooltip:hover a span.dashicons-lock{
+  opacity: 0;
+}
+
+.tmpcoder-settings-group-tooltip .tmpcoder-compare-wishlist.tmpcoder-setting .tmpcoder-setting-inner > label{
+  float: none;
+}
+
+.tmpcoder-settings-group-tooltip .tmpcoder-add-wishlist .tmpcoder-setting-tooltip a{
+  padding-top: 2px;
+}
+
+.tmpcoder-settings-group-tooltip .tmpcoder-add-wishlist .tmpcoder-setting-inner > label{
+  top: 16px;
+}
+
+@media screen and (max-width: 1200px) {
+  .inte-settings{
+    width: 100%;
+  }
+  .tmpcoder-settings-group-tooltip .tmpcoder-setting-inner h4{
+    font-size: 14px;
+  }
+}
+
 
 /*--------------------------------------------------------------
 == Free vs Pro
@@ -924,7 +1087,7 @@
   padding-left: 15px;
   background-color: #FBFBFB;
   border: none;
-  border-bottom: 2px solid #046bd2 !important;
+  border-bottom: 2px solid #5729d9 !important;
   -webkit-box-shadow: none !important;
           box-shadow: none !important;
   border-radius: 0;
@@ -932,7 +1095,7 @@
 
 .tmpcoder-free-pro-search .dashicons {
   margin-left: -32px;
-  color: #046bd2;
+  color: #5729d9;
 }
 
 .tmpcoder-free-vs-pro {
@@ -1116,7 +1279,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 1;
   background-color: rgba(0, 0, 0, 0.6);
   width: 100%;
   height: 100%;
@@ -1331,7 +1494,7 @@ input.tmpcoder-condition-input-ids,
 .tmpcoder-save-conditions {
     padding: 8px 20px;
     color: #fff;
-    background: #046bd2;
+    background: #5729d9;
     margin-left: auto;
     border-radius: 3px;
     margin-top: 80px;
@@ -1353,7 +1516,7 @@ input.tmpcoder-condition-input-ids,
   padding: 11px 20px;
   margin: 25px auto;
   color: #fff;
-  background: #046bd2;
+  background: #5729d9;
   border-radius: 3px;
   cursor: pointer;
 }
@@ -1412,7 +1575,7 @@ input.tmpcoder-condition-input-ids::placeholder {
 }
 
 input.tmpcoder-user-template-title:focus {
-  border-color: #046bd2;
+  border-color: #5729d9;
   -webkit-box-shadow: none;
           box-shadow: none;
 }
@@ -1594,16 +1757,19 @@ input.tmpcoder-user-template-title:focus {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.4);
+  background: rgb(207 0 62 / 60%);
   color: #f9f9f9;
   font-size: 16px;
   text-decoration: none;
   text-transform: uppercase;
+  letter-spacing: 0.6px;
   font-weight: bold;
-  
   text-shadow: 1px 1px 1px #000;
-  -webkit-box-shadow: 1px 1px 15px rgba(0,0,0,0.3);
-          box-shadow: 1px 1px 15px rgba(0,0,0,0.3);
+  border-radius: 6px;
+  background-image: linear-gradient(120deg, #5729d9 0%, #bf1864 100%);
+  opacity: 0.8;
+  -webkit-box-shadow: 1px 1px 15px rgb(0 0 0 / 20%);
+          box-shadow: 1px 1px 15px rgb(0 0 0 / 20%);
 }
 
 .tmpcoder-settings-pro-overlay:hover,

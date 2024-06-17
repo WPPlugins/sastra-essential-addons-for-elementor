@@ -58,6 +58,7 @@ class TMPCODER_Feature_List extends Widget_Base {
 
 		tmpcoder_library_buttons( $this, Controls_Manager::RAW_HTML );
 
+		
 		$this->add_responsive_control(
 			'list_layout',
 			[
@@ -65,6 +66,8 @@ class TMPCODER_Feature_List extends Widget_Base {
 				'type' => Controls_Manager::CHOOSE,
 				'label_block' => false,
 				'default' => 'left',
+				'tablet_default' => 'left',
+				'mobile_default' => 'center',
 				'options' => [
 					'left' => [
 						'title' => esc_html__( 'Left', 'sastra-essential-addons-for-elementor' ),
@@ -79,11 +82,12 @@ class TMPCODER_Feature_List extends Widget_Base {
 						'icon' => 'eicon-h-align-right',
 					]
 				],
-                'prefix_class' => 'tmpcoder-feature-list-',
+                'prefix_class' => 'tmpcoder-feature%s-list-',
 				'render_type' => 'template',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-feature-list-item' => 'justify-content: {{VALUE}}',
 				],
+								
 				'separator' => 'before',
 			]
 		);

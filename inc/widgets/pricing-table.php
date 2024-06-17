@@ -2658,7 +2658,7 @@ class TMPCODER_Pricing_Table extends Widget_Base {
 
 				?>
 
-				<?php wp_kses_post('<a class="tmpcoder-pricing-table-btn tmpcoder-button-effect '.esc_html($this->get_settings()['btn_animation']).' " '.$this->get_render_attribute_string( 'btn_attribute'. $item_count ).'>');?>
+				<?php echo wp_kses_post('<a class="tmpcoder-pricing-table-btn tmpcoder-button-effect '.esc_html($this->get_settings()['btn_animation']).' " '.$this->get_render_attribute_string( 'btn_attribute'. $item_count ).'>');?>
 					<span>
 
 						<?php if ( '' !== $item['select_icon']['value'] &&  $item['btn_position'] === 'before' ) : ?>

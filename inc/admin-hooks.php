@@ -38,9 +38,31 @@ require_once (TMPCODER_PLUGIN_DIR . 'inc/woocommerce/classes/add-remove-from-com
 require_once (TMPCODER_PLUGIN_DIR . 'inc/woocommerce/classes/add-remove-from-compare.php');
 require_once (TMPCODER_PLUGIN_DIR . 'inc/woocommerce/classes/compare-popup-action.php');
 require_once (TMPCODER_PLUGIN_DIR . 'inc/woocommerce/classes/update-mini-compare.php');
-require_once (TMPCODER_PLUGIN_DIR . 'inc/inline-css.php');
+
+if (defined('TMPCODER_CURRENT_THEME_NAME') && TMPCODER_CURRENT_THEME_NAME == 'Sastra') {    
+    require_once (TMPCODER_PLUGIN_DIR . 'inc/inline-css.php');
+}
 
 if (class_exists('Elementor\Plugin')) {
     require_once (TMPCODER_PLUGIN_DIR . 'inc/admin/mega-menu.php');
     require_once (TMPCODER_PLUGIN_DIR . 'inc/admin/theme-builder.php');
+    
+    if (defined('TMPCODER_CURRENT_THEME_NAME') && TMPCODER_CURRENT_THEME_NAME == 'Sastra') {    
+        require_once (TMPCODER_PLUGIN_DIR . 'inc/admin/import/tmpcoder-plugin-demo-list.php');
+    }
 }
+
+function tmpcoder_site_title_shortcode() {
+    return get_bloginfo('name');
+}
+add_shortcode('SITE_TITLE', 'tmpcoder_site_title_shortcode');
+
+function tmpcoder_current_year_shortcode() {
+    return date_i18n('Y');
+}
+add_shortcode('CURRENT_YEAR', 'tmpcoder_current_year_shortcode');
+
+function tmpcoder_copyright_sign_shortcode() {
+    return "&copy;";
+}
+add_shortcode('COPYRIGHT', 'tmpcoder_copyright_sign_shortcode');

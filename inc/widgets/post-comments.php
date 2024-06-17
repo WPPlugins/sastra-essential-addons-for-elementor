@@ -1491,6 +1491,66 @@ class TMPCODER_Post_Comments extends Widget_Base {
 		$this->end_controls_section();	
 
 		// Styles ====================
+		// Section: Inputs -----------
+		$this->start_controls_section(
+			'section_style_inputs',
+			[
+				'label' => esc_html__( 'Fields (Input, Textarea)', 'sastra-essential-addons-for-elementor' ),
+				'tab' => Controls_Manager::TAB_STYLE,
+				'show_label' => false,
+			]
+		);
+
+		$this->add_responsive_control(
+			'input_width',
+			[
+				'label' => esc_html__( 'Input Width', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', '%'],
+				'range' => [
+					'px' => [
+						'min' => 30,
+						'max' => 500,
+					],
+				],				
+				'default' => [
+					'unit' => '%',
+					'size' => 60,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-comment-form-fields' => 'width: {{SIZE}}{{UNIT}} !important;',
+					
+					],
+				'separator' => 'after'
+			]
+		);
+		$this->add_responsive_control(
+			'textarea_width',
+			[
+				'label' => esc_html__( 'Textarea Width', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px', '%'],
+				'range' => [
+					'px' => [
+						'min' => 30,
+						'max' => 500,
+					],
+				],				
+				'default' => [
+					'unit' => '%',
+					'size' => 100,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-comment-form-text' => 'width: {{SIZE}}{{UNIT}};',
+					],
+				
+			]
+		);
+
+		$this->end_controls_section();
+		
+
+		// Styles ====================
 		// Section: Comment Form Title
 		$this->start_controls_section(
 			'section_style_tmpcoder_title',

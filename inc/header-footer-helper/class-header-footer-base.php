@@ -414,33 +414,20 @@ class TMPCODER_Theme_Layouts_Base {
         // Reset
         $template = NULL;
 
-		// Archive Pages (includes search)
+		// Blog Archive Pages | Product Archive Pages | WP Posts Page
         if ($archives != NULL) {
-
-            if ( (is_archive() || is_search()) ) {
-
+            
+            if ( (is_author() || is_date() || is_category() || is_tag() ) ) {
             	$template = 'type_archive';
-            	if ( !is_search() ) {
-
-            		if (is_author() || is_date() || is_category() || is_tag()) {
-
-	                    $template = 'type_archive';              
-            		}
-            		elseif ( class_exists( 'WooCommerce' ) && is_woocommerce() ) {
-	                 	
-	                 	if (is_product_category()) {
-							$template = tmpcoder_dynamic_content_enabled('type_product_category') ? 'type_product_category' : NULL;		                 		
-	                 	}
-	                 	else
-	                 	{
-	                    	$template = tmpcoder_dynamic_content_enabled('type_product_archive') ? 'type_product_archive' : NULL;
-	                 	}
-	                }
-            	}
-            	else
-            	{
-        			$template = tmpcoder_dynamic_content_enabled('type_search_result_page') ? 'type_search_result_page' : NULL;
-            	}
+            }
+            elseif ( is_archive() && class_exists( 'WooCommerce' ) && is_woocommerce() ) {
+             	if ( function_exists('is_product_category') && is_product_category()) {
+					$template = tmpcoder_dynamic_content_enabled('type_product_category') ? 'type_product_category' : NULL;		                 		
+             	}
+             	elseif ( is_post_type_archive('product') )
+             	{
+                	$template = tmpcoder_dynamic_content_enabled('type_product_archive') ? 'type_product_archive' : NULL;
+             	}
             }
             elseif(!is_front_page() && is_home()){
 

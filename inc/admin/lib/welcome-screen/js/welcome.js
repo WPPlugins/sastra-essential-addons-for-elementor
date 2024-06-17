@@ -46,44 +46,50 @@ var welcomeScreenFunctions = {
 
   setGlobalFonts: function(){
 
-    jQuery('.set-global-fonts-btn').click( function() {
+    jQuery('.set-global-fonts-btn').click( function(e) {
 
       var action = 'tmpcoder_set_global_fonts';
       var _nonce_key = welcomeScreen.ajax_nonce
 
-      jQuery.ajax({
-          url:welcomeScreen.ajax_url,
-          method:'POST',
-          data: 
-          {
-              action: action,
-              _ajax_nonce: _nonce_key,
-          },
-          beforeSend: function() {
-            jQuery('.set-global-fonts-popup').fadeIn();
-            jQuery('.set-global-fonts-loder-outer').css('display','flex');
-            jQuery('.set-global-font-success').css('display','none');
-          }
-      })
-      .done( function( response ) {
+      var confirmReset = confirm('Are you sure ?.\n Use the Global Options to set and apply selected fonts globally across all widgets.');
 
-          if (response.success == true)
-          {
-            jQuery('.set-global-fonts-loder-outer').css('display','none');
-            jQuery('.set-global-font-success').css('display','flex');
+      if (confirmReset)
+      {
+        jQuery.ajax({
+            url:welcomeScreen.ajax_url,
+            method:'POST',
+            data: 
+            {
+                action: action,
+                _ajax_nonce: _nonce_key,
+            },
+            beforeSend: function() {
+              jQuery('.set-global-fonts-popup').fadeIn();
+              jQuery('.tmpcoder-condition-popup-wrap').fadeIn();     
+              jQuery('.set-global-loader').css('display','flex');
+              jQuery('.set-global-font-success').css('display','none');
+            }
+        })
+        .done( function( response ) {
 
-            setTimeout(function() {
-                jQuery('.tmpcoder-condition-popup-wrap').fadeOut();
-            }, 1700);
-          }
-          else
-          {
-            jQuery('.tmpcoder-condition-popup-wrap').fadeOut();     
-          }
-      })
-      .fail( function( error ) {
-          console.log(error);
-      })
+            if (response.success == true)
+            {
+              jQuery('.set-global-loader').css('display','none');
+              jQuery('.set-global-font-success').css('display','flex');
+
+              setTimeout(function() {
+                  jQuery('.tmpcoder-condition-popup-wrap').fadeOut();
+              }, 1700);
+            }
+            else
+            {
+              jQuery('.tmpcoder-condition-popup-wrap').fadeOut();     
+            }
+        })
+        .fail( function( error ) {
+            console.log(error);
+        })
+      }
     });
   }
 };

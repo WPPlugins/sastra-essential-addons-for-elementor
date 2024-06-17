@@ -144,7 +144,7 @@ class TMPCODER_Reading_Progress_Bar extends Widget_Base {
 					'.tmpcoder-reading-progress-bar-container' => 'background-color: {{VALUE}};'
 				],
 				'condition' => [
-					'background_type' => 'colored'
+					'rpb_background_type' => 'colored'
 				]
 			]
 		);

@@ -1149,7 +1149,9 @@ pre.xdebug-var-dump {
   flex-direction: row;
   align-items: center;
 }
-
+.elementor-control-cf7_templates_label {
+    display: none;
+}
 
 /*--------------------------------------------------------------
 == Sections

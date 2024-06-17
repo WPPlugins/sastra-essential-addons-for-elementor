@@ -47,7 +47,7 @@ function tmpcoder_addons_theme_builder_page() {
                     <?php esc_html_e( 'Footer', 'sastra-essential-addons-for-elementor' ); ?>
                 </a>
                 <a href="?page=sastra-welcome&tab=site-builder&layout_type=type_archive" data-title="type_archive" class="nav-tab <?php echo ($active_tab == 'type_archive') ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e( 'Archive', 'sastra-essential-addons-for-elementor' ); ?>
+                    <?php esc_html_e( 'Post Archive', 'sastra-essential-addons-for-elementor' ); ?>
                 </a>
                 <a href="?page=sastra-welcome&tab=site-builder&layout_type=type_single_post" data-title="type_single_post" class="nav-tab <?php echo ($active_tab == 'type_single_post') ? 'nav-tab-active' : ''; ?>">
                     <?php esc_html_e( 'Single Post', 'sastra-essential-addons-for-elementor' ); ?>

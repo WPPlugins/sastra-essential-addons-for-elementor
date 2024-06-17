@@ -971,6 +971,7 @@ class TMPCODER_Offcanvas extends Widget_Base {
 				'default' => '#E8E8E8',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-offcanvas-content::-webkit-scrollbar-thumb' => 'border-left-color: {{VALUE}};',
+					'{{WRAPPER}} .tmpcoder-offcanvas-content::-webkit-scrollbar-thumb' => 'background-color: {{VALUE}};',
 				],
 			]
 		);

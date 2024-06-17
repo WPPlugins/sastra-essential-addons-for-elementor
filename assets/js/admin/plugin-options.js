@@ -305,11 +305,12 @@ jQuery(document).ready(function( $ ) {
 	function popupCloneConditions() {
 		// Clone
 		$('.tmpcoder-conditions-wrap').append( '<div class="tmpcoder-conditions">'+ $('.tmpcoder-conditions-sample').html() +'</div>' );
+		// $('.target_rule-builder-wrap').append( '<div class="tmpcoder-target-rule-condition">'+ $('.tmpcoder-target-rule-condition-sample').html() +'</div>' );
 
 		// Add Tab Class
 		// why removing and adding again ?
-		$('.tmpcoder-conditions').removeClass( 'tmpcoder-tab-'+ currentTab ).addClass( 'tmpcoder-tab-'+ currentTab );
-		var clone = $('.tmpcoder-conditions').last();
+		$('.tmpcoder-target-rule-condition').removeClass( 'tmpcoder-tab-'+ currentTab ).addClass( 'tmpcoder-tab-'+ currentTab );
+		var clone = $('.tmpcoder-target-rule-condition').last();
 
 		// Reset Extra
 		clone.find('select').not(':first-child').hide();

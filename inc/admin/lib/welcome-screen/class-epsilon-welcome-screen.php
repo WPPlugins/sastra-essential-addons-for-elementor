@@ -459,6 +459,12 @@ class TMPCODER_Welcome_Screen {
 				'label' => __( 'Prebuilt Blocks', 'sastra-essential-addons-for-elementor' ),
 				'path'  => TMPCODER_PLUGIN_DIR . '/inc/admin/lib/welcome-screen/sections/prebuilt-blocks.php',
 			),
+			'prebuilt-demos' => array(
+				'id'    => 'prebuilt-demos',
+				'icon'    => 'prebuilt-websites-tab.svg',
+				'url'   => admin_url().'admin.php?page=tmpcoder-import-demo',
+				'label' => __( 'Prebuilt Websites', 'sastra-essential-addons-for-elementor' ),
+			),
 			'site-builder' => array(
 				'id'    => 'site-builder',
 				'icon'    => 'site-builder-tab.svg',
@@ -495,10 +501,9 @@ class TMPCODER_Welcome_Screen {
 			),
 		);
 
-		$get_global_option = get_option(TMPCODER_THEME_OPTION_NAME);
-
-		if ($get_global_option == '') {
+		if (defined('TMPCODER_CURRENT_THEME_NAME') && TMPCODER_CURRENT_THEME_NAME != 'Sastra') {    
 			unset($arr['global-options']);
+			unset($arr['prebuilt-demos']);
 		}
 
 		if ( isset( $config['sections_exclude'] ) && ! empty( $config['sections_exclude'] ) ) {

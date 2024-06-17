@@ -44,7 +44,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 
 		$inline_css = '
 
-		h1,.entry-content h1 {
+		h1, .entry-content h1, h1.elementor-heading-title {
 		  font-size: var(--heading1-font-size);
 		  font-family: var(--heading1-font-family);
 		  font-weight: var(--heading1-font-weight);
@@ -54,7 +54,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  letter-spacing: var(--heading1-letter-spacing); 
 		}
 
-		h2, .entry-content h2 {
+		h2, .entry-content h2, h2.elementor-heading-title {
 		  font-size: var(--heading2-font-size); 
 		  font-family: var(--heading2-font-family);
 		  font-weight: var(--heading2-font-weight);
@@ -63,7 +63,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  text-transform: var(--heading2-text-transform); 
 		  letter-spacing: var(--heading2-letter-spacing); 
 		}
-		h3, .entry-content h3 {
+		h3, .entry-content h3, h3.elementor-heading-title {
 		  font-size: var(--heading3-font-size); 
 		  font-family: var(--heading3-font-family);
 		  font-weight: var(--heading3-font-weight);
@@ -72,7 +72,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  text-transform: var(--heading3-text-transform); 
 		  letter-spacing: var(--heading3-letter-spacing); 
 		}
-		h4, .entry-content h4 {
+		h4, .entry-content h4, h4.elementor-heading-title {
 		  font-size: var(--heading4-font-size); 
 		  font-family: var(--heading4-font-family);
 		  font-weight: var(--heading4-font-weight);
@@ -81,7 +81,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  text-transform: var(--heading4-text-transform); 
 		  letter-spacing: var(--heading4-letter-spacing); 
 		}
-		h5, .entry-content h5 {
+		h5, .entry-content h5, h5.elementor-heading-title {
 		  font-size: var(--heading5-font-size); 
 		  font-family: var(--heading5-font-family);
 		  font-weight: var(--heading5-font-weight);
@@ -90,7 +90,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  text-transform: var(--heading5-text-transform); 
 		  letter-spacing: var(--heading5-letter-spacing); 
 		}
-		h6, .entry-content h6 {
+		h6, .entry-content h6, h6.elementor-heading-title {
 		  font-size: var(--heading6-font-size); 
 		  font-family: var(--heading6-font-family);
 		  font-weight: var(--heading6-font-weight);
@@ -99,7 +99,11 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  text-transform: var(--heading6-text-transform); 
 		  letter-spacing: var(--heading6-letter-spacing); 
 		}
-		.elementor-button-wrapper .elementor-button {
+		.elementor-button-wrapper .elementor-button,
+		.elementor-widget-tmpcoder-button .tmpcoder-button,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b {
+			color:var(--button-text-color); 
 			background-color:var(--theme-button-background);  
 		  	border-color:var(--button-border-color);
 		  	border-style:var(--button-border-type);
@@ -120,8 +124,30 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  	padding-left:var(--button-padding-left);
 		  	padding-bottom:var(--button-padding-bottom);
 		}
+		.elementor-widget-tmpcoder-button .tmpcoder-button .tmpcoder-button-icon{
+			fill:var(--button-text-color);
+		}
+		.elementor .elementor-widget-tmpcoder-button .tmpcoder-button-text,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a .tmpcoder-button-text-a,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b .tmpcoder-button-text-b {
+			font-size: unset;
+			font-weight: unset;
+		}
 
-		.elementor-button-wrapper .elementor-button:hover {
+		.elementor-widget-tmpcoder-button .tmpcoder-button-none:hover,
+		.elementor-widget-tmpcoder-button [class*="elementor-animation"]:hover,
+		.elementor-widget-tmpcoder-button .tmpcoder-button::before,
+		.elementor-widget-tmpcoder-button .tmpcoder-button::after,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-none:hover,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button [class*="elementor-animation"]:hover,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-effect::before,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-effect::after {
+			background-color: unset;
+		}
+		.elementor-button-wrapper .elementor-button:hover,
+		.elementor-widget-tmpcoder-button .tmpcoder-button:hover ,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a:hover,
+		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b:hover {
 			background-color:var(--theme-button-background-hover);  
 		  	border-color:var(--button-border-hover-color);
 		  	color: var(--button-text-hover-color);
@@ -131,6 +157,9 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  	border-bottom-width:var(--button-border-hover-bottom);
 		  	border-left-width:var(--button-border-hover-left);
 		}
+		.elementor-widget-tmpcoder-button .tmpcoder-button:hover .tmpcoder-button-icon{
+			fill:var(--button-text-hover-color);
+		}
 
 		@media (max-width: '.$viewport_lg.'px) {
 			body {
@@ -138,37 +167,41 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 			  	line-height: var(--theme-line-height-tablet);
 			  	letter-spacing: var(--theme-letter-spacing-tablet)
 			}
-			h1,.entry-content h1 {
+			h1,.entry-content h1, h1.elementor-heading-title {
 			  font-size: var(--heading1-font-size-tablet);
 			  line-height: var(--heading1-line-height-tablet);
 			  letter-spacing: var(--heading1-letter-spacing-tablet); 
 			}
-			h2,.entry-content h2 {
+			h2,.entry-content h2, h2.elementor-heading-title {
 			  font-size: var(--heading2-font-size-tablet);
 			  line-height: var(--heading2-line-height-tablet);
 			  letter-spacing: var(--heading2-letter-spacing-tablet); 
 			}
-			h3,.entry-content h3 {
+			h3,.entry-content h3, h3.elementor-heading-title {
 			  font-size: var(--heading3-font-size-tablet);
 			  line-height: var(--heading3-line-height-tablet);
 			  letter-spacing: var(--heading3-letter-spacing-tablet); 
 			}
-			h4,.entry-content h4 {
+			h4,.entry-content h4, h4.elementor-heading-title {
 			  font-size: var(--heading4-font-size-tablet);
 			  line-height: var(--heading4-line-height-tablet);
 			  letter-spacing: var(--heading4-letter-spacing-tablet); 
 			}
-			h5,.entry-content h5 {
+			h5,.entry-content h5, h5.elementor-heading-title {
 			  font-size: var(--heading5-font-size-tablet);
 			  line-height: var(--heading5-line-height-tablet);
 			  letter-spacing: var(--heading5-letter-spacing-tablet); 
 			}
-			h6,.entry-content h6 {
+			h6,.entry-content h6, h6.elementor-heading-title {
 			  font-size: var(--heading6-font-size-tablet);
 			  line-height: var(--heading6-line-height-tablet);
 			  letter-spacing: var(--heading6-letter-spacing-tablet); 
 			}
-			button { 
+			button,
+			.elementor-button-wrapper .elementor-button,
+			.elementor-widget-tmpcoder-button .tmpcoder-button,
+			.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
+			.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b { 
 				font-size:var(--button-font-size-tablet); 
 			  	line-height:var(--button-line-height-tablet); 
 			  	letter-spacing:var(--button-letter-spacing-tablet); 
@@ -204,37 +237,41 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 			  	line-height: var(--theme-line-height-mobile);
 			  	letter-spacing: var(--theme-letter-spacing-mobile)
 			}
-			h1,.entry-content h1 {
+			h1,.entry-content h1, h1.elementor-heading-title {
 			  font-size: var(--heading1-font-size-mobile);
 			  line-height: var(--heading1-line-height-mobile);
 			  letter-spacing: var(--heading1-letter-spacing-mobile); 
 			}
-			h2,.entry-content h2 {
+			h2,.entry-content h2, h2.elementor-heading-title {
 			  font-size: var(--heading2-font-size-mobile);
 			  line-height: var(--heading2-line-height-mobile);
 			  letter-spacing: var(--heading2-letter-spacing-mobile); 
 			}
-			h3,.entry-content h3 {
+			h3,.entry-content h3, h3.elementor-heading-title {
 			  font-size: var(--heading3-font-size-mobile);
 			  line-height: var(--heading3-line-height-mobile);
 			  letter-spacing: var(--heading3-letter-spacing-mobile); 
 			}
-			h4,.entry-content h4 {
+			h4,.entry-content h4, h4.elementor-heading-title {
 			  font-size: var(--heading4-font-size-mobile);
 			  line-height: var(--heading4-line-height-mobile);
 			  letter-spacing: var(--heading4-letter-spacing-mobile); 
 			}
-			h5,.entry-content h5 {
+			h5,.entry-content h5, h5.elementor-heading-title {
 			  font-size: var(--heading5-font-size-mobile);
 			  line-height: var(--heading5-line-height-mobile);
 			  letter-spacing: var(--heading5-letter-spacing-mobile); 
 			}
-			h6,.entry-content h6 {
+			h6,.entry-content h6, h6.elementor-heading-title {
 			  font-size: var(--heading6-font-size-mobile);
 			  line-height: var(--heading6-line-height-mobile);
 			  letter-spacing: var(--heading6-letter-spacing-mobile); 
 			}
-			button { 
+			button,
+			.elementor-button-wrapper .elementor-button,
+			.elementor-widget-tmpcoder-button .tmpcoder-button,
+			.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
+			.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b { 
 				font-size:var(--button-font-size-mobile); 
 			  	line-height:var(--button-line-height-mobile); 
 			  	letter-spacing:var(--button-letter-spacing-mobile); 

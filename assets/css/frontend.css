@@ -38,7 +38,8 @@ ul.page-numbers li:last-child {
     /*padding: 0px 20px;*/
     position: relative;
 }
-.tmpcoder-author-box-arrange-left .tmpcoder-author-box {
+.tmpcoder-author-box-arrange-left .tmpcoder-author-box,
+.tmpcoder-author-box-arrange-right .tmpcoder-author-box {
     align-items: center;
 }
 #comments .comment .avatar, #comments .pingback .avatar {
@@ -1264,7 +1265,7 @@ button.close {
     left: 0;
     width: 100%;
     z-index: 9999999;
-    background-color: transparent;
+    /* background-color: transparent; */
 }
 
 .tmpcoder-reading-progress-bar {
@@ -1311,7 +1312,8 @@ button.lg-icon:hover {
 }
 
 @media (max-width: 767px) {
-    .tmpcoder-author-box-arrange-left .tmpcoder-author-box {
+    .tmpcoder-author-box-arrange-left .tmpcoder-author-box,
+    .tmpcoder-author-box-arrange-right .tmpcoder-author-box {
         align-items: flex-start;
     }
 }
@@ -2324,7 +2326,7 @@ svg.tmpcoder-right-svg-icon {transform: rotate(180deg); -webkit-transform: rotat
 .elementor-widget-tmpcoder-archive-list .tmpcoder-taxonomy-list span{flex-grow:unset;}
 
 
-/* after add to cart (viee cart button) start */
+/* after add to cart (view cart button) start */
 
 .elementor-widget-tmpcoder-woo-add-to-cart .added_to_cart {
     align-items: center;
@@ -2332,4 +2334,20 @@ svg.tmpcoder-right-svg-icon {transform: rotate(180deg); -webkit-transform: rotat
     justify-content: center;
 }
 
-/* after add to cart (viee cart button) end */
+/* after add to cart (view cart button) end */
+
+.tmpcoder-image-accordion .tmpcoder-img-accordion-extra-icon-right svg {max-width: 25px;}
+.elementor-widget-tmpcoder-custom-field-pro .tmpcoder-custom-field {display: flex;}
+
+.elementor-widget-social-icons .elementor-icon.elementor-social-icon {
+    display:inline-flex;
+}
+
+
+/* Recent post list */
+.elementor-widget-tmpcoder-recent-post-list ul.tmpcoder-post-list-inline li {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+

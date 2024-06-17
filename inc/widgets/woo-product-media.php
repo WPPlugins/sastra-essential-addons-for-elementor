@@ -211,11 +211,12 @@ class TMPCODER_Product_Media extends Widget_Base {
 				'type' => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 				'selectors_dictionary' => [
+					'no' => 'none',
 					'' => 'none',
-					'yes' => 'grid'
+					'yes' => 'grid',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-product-media-wrap .flex-control-nav' => 'display: {{VALUE}};',
+					'{{WRAPPER}} .tmpcoder-product-media-wrap .flex-control-nav' => 'display: {{VALUE}} !important;',
 				]
 			]
 		);

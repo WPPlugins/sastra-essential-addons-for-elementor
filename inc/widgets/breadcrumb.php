@@ -101,6 +101,26 @@ class TMPCODER_Breadcrumb  extends Widget_Base{
         );
 
         $this->add_control(
+			'post_title_tag',
+			[
+				'label' => esc_html__( 'Title HTML Tag', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SELECT,
+				'options' => [
+					'h1' => 'H1',
+					'h2' => 'H2',
+					'h3' => 'H3',
+					'h4' => 'H4',
+					'h5' => 'H5',
+					'h6' => 'H6',
+					'div' => 'div',
+					'span' => 'span',
+					'p' => 'p'
+				],
+				'default' => 'h1',
+			]
+		);
+
+        $this->add_control(
         'page_title_color',
             [
                 'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
@@ -247,11 +267,13 @@ class TMPCODER_Breadcrumb  extends Widget_Base{
         <div class="row">
             <div class="col-md-12">
                 <div class="page-banner">
-                    <?php if ( is_404() ){ ?>
-
-                        <h2 class="sub-banner-title <?php echo esc_attr($show_title); ?>"><?php echo esc_html( __('404', 'sastra-essential-addons-for-elementor' ) ); ?></h2>
-
-                    <?php }else{
+                    <?php if ( is_404() ){ 
+                        
+                        echo '<'. esc_attr($settings['post_title_tag']) .' class="sub-banner-title '.esc_attr($show_title).'">';
+                        echo esc_html( __('404', 'sastra-essential-addons-for-elementor' ) ); 
+                        echo '</'. esc_attr($settings['post_title_tag']) .'>';
+                        
+                        }else{
 
                         if (!is_home()) {
                             
@@ -306,19 +328,24 @@ class TMPCODER_Breadcrumb  extends Widget_Base{
 
                             if (is_search()) {
 
-                                $class = "sub-banner-title ".$show_title; 
-                                ?>
-                                <h2 class="sub-banner-title <?php echo esc_attr($show_title); ?>"><?php echo 'Search results for: '. get_search_query(); ?></h2>
-                                <?php
+                                echo '<'. esc_attr($settings['post_title_tag']) .' class="sub-banner-title '.esc_attr($show_title).'">';
+                                echo 'Search results for: '. get_search_query(); 
+                                echo '</'. esc_attr($settings['post_title_tag']) .'>';
+                             
+                            }else{
+                                echo '<'. esc_attr($settings['post_title_tag']) .' class="sub-banner-title '.esc_attr($show_title).'">';                                                      
+                                echo wp_kses($page_title,['span','label','a']);    
+                                echo '</'. esc_attr($settings['post_title_tag']) .'>';
                             }
-
-                            if (!is_search()) {
-                                
-                            ?>
                             
-                                <h2 class="sub-banner-title <?php echo esc_attr($show_title); ?>"><?php echo wp_kses($page_title,['span','label','a']); ?></h2>
-                                <?php 
-                            }
+                        }else{
+
+                            $page_title = get_the_archive_title();
+
+                            echo '<'. esc_attr($settings['post_title_tag']) .' class="sub-banner-title '.esc_attr($show_title).'">';                                                      
+                            echo wp_kses($page_title,['span','label','a']);    
+                            echo '</'. esc_attr($settings['post_title_tag']) .'>';
+
                         }
                     }  
 

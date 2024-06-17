@@ -21,6 +21,32 @@ if ( !class_exists('TMPCODER_Elementor_Hooks') ){
             add_action( 'elementor/element/before_section_end', [$this, 'tmpcoder_customize_elementor_section_control'], 10, 3 );
 
             add_action( 'elementor/document/wrapper_attributes', [$this, 'tmpcoder_document_wrapper_attributes'], 10, 2 );
+
+            add_action( 'elementor/element/image-carousel/section_style_navigation/after_section_end', function( $element, $args ) {
+                
+                $element->start_controls_section(
+                    'image_carousel_style_section', // Unique ID for the section
+                    [
+                        'label' => __( 'Addons Style Options', 'text-domain' ),
+                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                    ]
+                );
+
+                $element->add_responsive_control(
+                    'image_carousel_image_margin',
+                    [
+                        'label' => esc_html__( 'Margin', 'sastra-essential-addons-for-elementor' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+                        'selectors' => [
+                            '{{WRAPPER}} .swiper-slide .swiper-slide-inner img' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ],
+                    ]
+                );
+            
+                $element->end_controls_section();
+            }, 10, 2 );
+
         }
 
         public function tmpcoder_body_class($classes){
@@ -38,7 +64,7 @@ if ( !class_exists('TMPCODER_Elementor_Hooks') ){
             $templates = TMPCODER_Theme_Layouts_Base::instance();
             $is_layout_on = $templates->canvas_page_content_display_conditions() != "" ? $templates->canvas_page_content_display_conditions() : '';
 
-            return ( $is_layout_on != '' && (is_singular() || is_category() || is_search() || is_tag() || is_year() || is_month() || is_author() || (function_exists('is_product_category') && is_product_category()) || (function_exists('is_shop') && is_shop()) ) );
+            return ( $is_layout_on != '' && (is_home() || is_tax() || is_singular() || is_category() || is_search() || is_tag() || is_year() || is_month() || is_author() || (function_exists('is_product_category') && is_product_category()) || (function_exists('is_shop') && is_shop()) ) );
         }
 
         public function tmpcoder_print_contents_before(){
@@ -47,7 +73,6 @@ if ( !class_exists('TMPCODER_Elementor_Hooks') ){
             if ( $this->tmpcoder_layout_conditions() && ! $is_preview_mode ){
                 echo '<div style="display:none">';
             }
-
         }
 
         public function tmpcoder_print_contents(){

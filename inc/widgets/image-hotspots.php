@@ -700,7 +700,7 @@ class TMPCODER_Image_Hotspots extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-hotspot-content i' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .tmpcoder-hotspot-content svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};'
+					'{{WRAPPER}} .tmpcoder-hotspot-content img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};'
 				],
 			]
 		);

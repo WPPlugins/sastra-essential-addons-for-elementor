@@ -1322,7 +1322,7 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 							<?php if ('editor' === $acc_content_type) : ?>
 								<div class="tmpcoder-acc-panel-content"><?php echo wp_kses_post($acc['accordion_content']); ?></div>
 							<?php else: 
-								echo wp_kses_post($this->tmpcoder_accordion_template( $acc['accordion_content_template'] ));
+								echo wp_kses($this->tmpcoder_accordion_template( $acc['accordion_content_template'] ), tmpcoder_wp_kses_allowed_html());
 							endif; ?>
 						</div>
                     </div>

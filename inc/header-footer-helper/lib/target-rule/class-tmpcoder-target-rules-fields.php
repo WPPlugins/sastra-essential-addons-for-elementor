@@ -820,6 +820,46 @@ class TMPCODER_Target_Rules_Fields {
 		$index = 0;
 
 		foreach ( $saved_values['rule'] as $index => $data ) {
+
+
+
+
+			// $output .= '<div class="tmpcoder-target-rule-condition-sample tmpcoder-target-rule-condition" style="display: none;" >';
+			// /* Condition Selection */
+			// $output .= '<span class="target_rule-condition-delete dashicons dashicons-dismiss"></span>';
+			// $output .= '<div class="target_rule-condition-wrap" >';
+			// $output .= '<select name="' . esc_attr( $input_name ) . '[rule][' . $index . ']" class="target_rule-condition form-control tmpcoder-input">';
+			// $output .= '<option value="">' . __( 'Select', 'sastra-essential-addons-for-elementor' ) . '</option>';
+
+			// foreach ( $selection_options as $group => $group_data ) {
+			// 	$output .= '<optgroup label="' . $group_data['label'] . '">';
+			// 	foreach ( $group_data['value'] as $opt_key => $opt_value ) {
+
+			// 		// specific rules.
+			// 		$selected = '';
+
+			// 		if ( $data == $opt_key ) {
+			// 			$selected = 'selected="selected"';
+			// 		}
+
+			// 		if (!tmpcoder_is_availble()) {
+			// 			if ($opt_key != 'basic-global') {
+			// 				$opt_key = $opt_key.'-pro';
+			// 			}
+			// 		}
+
+			// 		$output .= '<option value="' . $opt_key . '" ' . $selected . '>' . $opt_value . '</option>';
+			// 	}
+			// 	$output .= '</optgroup>';
+			// }
+			// $output .= '</select>';
+			// $output .= '</div>';
+
+			// $output .= '</div>';
+
+
+
+
 			$output .= '<div class="tmpcoder-target-rule-condition tmpcoder-target-rule-' . $index . '" data-rule="' . $index . '" >';
 			/* Condition Selection */
 			$output .= '<span class="target_rule-condition-delete dashicons dashicons-dismiss"></span>';
@@ -898,7 +938,7 @@ class TMPCODER_Target_Rules_Fields {
 		$output .= '<div class="target_rule-add-rule-wrap">';
 
 		if (tmpcoder_is_availble()) {
-			$output .= '<a href="#" class="button" data-rule-id="' . absint( $index ) . '" data-rule-type="' . $type . '">' . $add_rule_label . '</a>';
+			$output .= '<a href="#" class="button tmpcoder-add-conditions" data-rule-id="' . absint( $index ) . '" data-rule-type="' . $type . '">' . $add_rule_label . '</a>';
 		}
 
 		$output .= '</div>';

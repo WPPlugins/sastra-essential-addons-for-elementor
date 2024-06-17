@@ -162,8 +162,8 @@ if ( ! class_exists( 'TMPCODER_Advanced_Hooks_Loader' ) ) {
 
                 add_submenu_page(
                     TMPCODER_THEME.'-welcome',
-                    __( 'Prebuild Blocks', 'sastra-essential-addons-for-elementor' ),
-                    __( 'Prebuild Blocks', 'sastra-essential-addons-for-elementor' ),
+                    __( 'Prebuilt Blocks', 'sastra-essential-addons-for-elementor' ),
+                    __( 'Prebuilt Blocks', 'sastra-essential-addons-for-elementor' ),
                     'manage_options',
                     'admin.php?page='.TMPCODER_THEME.'-welcome&tab=prebuilt-blocks'
                 );
@@ -588,7 +588,7 @@ if ( ! class_exists( 'TMPCODER_Advanced_Hooks_Loader' ) ) {
 			$custom_layout_types = array(
 				'type_header'   => __( 'Header', 'sastra-essential-addons-for-elementor' ),
 				'type_footer'   => __( 'Footer', 'sastra-essential-addons-for-elementor' ),
-				'type_archive'   => __( 'Archive', 'sastra-essential-addons-for-elementor' ),
+				'type_archive'   => __( 'Post Archive', 'sastra-essential-addons-for-elementor' ),
 				'type_single_post'   => __( 'Single Post', 'sastra-essential-addons-for-elementor' ),
 				'type_search_result_page'   => __( 'Search Results Page', 'sastra-essential-addons-for-elementor' ),
 				'type_404' => __( '404 Page', 'sastra-essential-addons-for-elementor' ),

@@ -14,13 +14,43 @@ class TMPCODER_Remote_Api {
             'action'    => 'import_demo',
             'theme'     => TMPCODER_CURRENT_THEME_NAME,
             'version'   => TMPCODER_CURRENT_THEME_VERSION,
-            'plugin'   => 'sastra-addons-for-elementor',
+            'plugin'   => 'sastra-essential-addons-for-elementor',
+            'plugin_version'   => TMPCODER_PLUGIN_VER,
         );
 
-        if ( defined('TMPCODER_PLUGIN_VER') ){
-            $req_params['plugin_version'] = TMPCODER_PLUGIN_VER;
-        }
+        $req_params = apply_filters('tmpcoder_request_param_pro_demos', $req_params);
+        
+        $options = array(
+            'timeout'    => ( ( defined('DOING_CRON') && DOING_CRON ) ? 30 : 3 ),
+            'user-agent' => 'tmpcoder-plugin-user-agent',
+            'headers' => array( 'Referer' => site_url() ),
+        );
+        
+        $theme_request = wp_remote_get(add_query_arg($req_params,TMPCODER_UPDATES_URL), $options);
 
+        if ( ! is_wp_error( $theme_request ) && wp_remote_retrieve_response_code($theme_request) == 200){
+
+            $theme_response = wp_remote_retrieve_body($theme_request);
+            $theme_response = (array) json_decode($theme_response);
+            return $theme_response;
+            
+        }else{
+            return array('status' => 'error', 'message'=> $theme_request->get_error_message());
+        }
+    }
+
+    static function get_latest_updates_notice_banner(){
+
+        $req_params = array(
+            'action'    => 'latest_updates_notice_banner',
+            'theme'     => TMPCODER_CURRENT_THEME_NAME,
+            'version'   => TMPCODER_CURRENT_THEME_VERSION,
+            'plugin'   => 'sastra-essential-addons-for-elementor',
+            'plugin_version'   => TMPCODER_PLUGIN_VER,
+        );
+
+        $req_params = apply_filters('tmpcoder_request_param_pro_updates_notice_banner', $req_params);
+        
         $options = array(
             'timeout'    => ( ( defined('DOING_CRON') && DOING_CRON ) ? 30 : 3 ),
             'user-agent' => 'tmpcoder-plugin-user-agent',

@@ -9165,7 +9165,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 		// All Filter
 		if ( 'yes' === $settings['filters_all'] && 'yes' !== $settings['filters_linkable'] ) {
 			echo '<li class="'. esc_attr($pointer_class) .'">';
-			echo '<span data-filter="*" class="tmpcoder-active-filter '. esc_attr($pointer_item_class_name) .'">'. wp_kses($left_icon, tmpcoder_wp_kses_allowed_html()) . esc_html($settings['filters_all_text']) . wp_kses($right_icon, tmpcoder_wp_kses_allowed_html()) . esc_html($post_count) .'</span>'. wp_kses($right_separator, tmpcoder_wp_kses_allowed_html()); 
+			echo '<span data-filter="*" class="tmpcoder-active-filter '. esc_attr($pointer_item_class_name) .'">'. wp_kses($left_icon, tmpcoder_wp_kses_allowed_html()) . esc_html($settings['filters_all_text']) . wp_kses($right_icon, tmpcoder_wp_kses_allowed_html()) . wp_kses_post($post_count) .'</span>'. wp_kses($right_separator, tmpcoder_wp_kses_allowed_html()); 
 			echo '</li>';
 		}
 		

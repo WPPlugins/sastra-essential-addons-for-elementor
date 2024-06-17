@@ -22,13 +22,26 @@ $installationStepList = array();
 $featuredList = array();
 
     $featuredArr = array(
-        'title' => __( 'Prebuild Blocks', 'sastra-essential-addons-for-elementor' ),
+        'title' => __( 'Prebuilt Blocks', 'sastra-essential-addons-for-elementor' ),
         'icon' => 'prebuilt-block.svg',
         'action_link' => admin_url('admin.php?page=sastra-welcome&tab=prebuilt-blocks'),
         'description' => __( 'Various ready to use blocks to speed up your desiging process.', 'sastra-essential-addons-for-elementor' ),
         'target' => '',
+        'extra_class' => '',
     );
     array_push($featuredList, $featuredArr);
+
+    if (get_template() == 'sastra') {
+        $featuredArr = array(
+            'title' => __( 'Prebuilt Websites', 'sastra-essential-addons-for-elementor' ),
+            'icon' => 'prebuilt-websites.svg',
+            'action_link' => admin_url('admin.php?page=tmpcoder-import-demo'),
+            'description' => __( 'Instantly launch your site with customizable using single click import.', 'sastra-essential-addons-for-elementor' ),
+            'target' => '',
+            'extra_class' => '',
+        );
+        array_push($featuredList, $featuredArr);
+    }
 
      $featuredArr = array(
         'title' => __( 'Site Builder', 'sastra-essential-addons-for-elementor' ),
@@ -36,6 +49,7 @@ $featuredList = array();
         'action_link' => admin_url('admin.php?page=sastra-welcome&tab=site-builder'),
         'description' => __( 'Customize your global sections and pages as per your requirements.', 'sastra-essential-addons-for-elementor' ),
         'target' => '',
+        'extra_class' => '',
     );
     array_push($featuredList, $featuredArr);
 
@@ -45,8 +59,21 @@ $featuredList = array();
         'action_link' => admin_url('admin.php?page=sastra-welcome&tab=widgets'),
         'description' => __( 'Turn off your widgets to optimize your website speed.', 'sastra-essential-addons-for-elementor' ),
         'target' => '',
+        'extra_class' => ((function_exists('get_template') && get_template() == 'sastra') ? 'set-box' : ''),
     );
     array_push($featuredList, $featuredArr);
+
+    if (get_template() == 'sastra') {
+        $featuredArr = array(
+            'title' => __( 'Global Options', 'sastra-essential-addons-for-elementor' ),
+            'icon' => 'global-setting.svg',
+            'action_link' => admin_url('admin.php?page=sastra_addon_global_settings'),
+            'description' => __( 'Control all site-wide settings easily with Global Options.', 'sastra-essential-addons-for-elementor' ),
+            'target' => '',
+            'extra_class' => 'set-box',
+        );
+        array_push($featuredList, $featuredArr);
+    }
 ?>
 
 
@@ -79,7 +106,7 @@ $featuredList = array();
                     if ( !empty( $featuredList ) ){
                         foreach ($featuredList as $key => $featuredItem) {
                             ?>
-                            <div class="col-xl-4">
+                            <div class="col-xl-4 <?php echo esc_attr($featuredItem['extra_class']) ?>">
                                 <div class="common-box-shadow">
                                     <a target="<?php echo esc_attr($featuredItem['target']) ?>" href="<?php echo esc_url( $featuredItem['action_link'] ); ?>">
                                         <div class="h-icon"><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/'.$featuredItem['icon']); ?>"></div>

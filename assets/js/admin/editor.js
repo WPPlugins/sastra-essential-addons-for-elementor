@@ -419,6 +419,16 @@
 			preview.closest('body').find('#tmpcoder-library-btn').trigger('click');
 		});
 	}
+
+    $( window ).on( 'elementor:init', function(){
+        $('.elementor-control-cf7_templates_label').hide();
+        $('.elementor-control-cf7_templates_label [data-setting="cf7_templates_label"]').val( $('.elementor-control-cf7_templates [data-setting="cf7_templates"]').find(":selected").text() );
+    });
+    
+    $(document).on('change focus', '.elementor-control-cf7_templates [data-setting="cf7_templates"]', function(){
+        $('.elementor-control-cf7_templates_label [data-setting="cf7_templates_label"]').val( $(this).find(":selected").text() );
+    });
+
 }( jQuery ) );
 
 ( function( $ ) {

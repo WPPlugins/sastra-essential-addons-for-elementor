@@ -182,34 +182,51 @@ if ( ! defined( 'ABSPATH' ) ) {
                 </div>
                 <div class="tmpcoder-elements tmpcoder-elements-theme">
                 <?php
-
                     $tmpcoder_get_theme_builder_modules = tmpcoder_get_theme_builder_modules();
 
-                    $theme_builder_modules_pro = (tmpcoder_is_availble() && defined( 'TMPCODER_ADDONS_PRO_VERSION' )) ? Pro_Modules::tmpcoder_get_theme_builder_modules() : [];
+                    // ------ Array Value name ------
+                    // 'widget name' => ['widget-slug', 'purchase pro url', 'docs link', 'tag', 'file name', 'widget class', 'widget icon'],
+                    $theme_builder_modules_pro = [
+                        'Custom Field' => ['custom-field-pro', TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-elements-theme-builder-widgets-upgrade-pro#purchasepro', '', 'pro', '', '', 'custom-field.svg']
+                    ];
 
-                    foreach ( array_merge($tmpcoder_get_theme_builder_modules,$theme_builder_modules_pro) as $title => $data ) {
+                    foreach ( array_merge($tmpcoder_get_theme_builder_modules, $theme_builder_modules_pro) as $title => $data ) {
                         $slug = $data[0];
                         $slug = str_replace('-pro', '', $slug);
                         $icon = isset($data[6]) && !empty($data[6]) ? '<img class="widget-icon" src="'.esc_url(TMPCODER_ADDONS_ASSETS_URL.'widget-icons/'.$data[6]).'" />' : '';
-                        $class = (isset($data[3]) && 'new' === $data[3]) ? ' tmpcoder-new-element' : '';
-                        
+                        $class = 'new' === $data[3] ? 'tmpcoder-new-element' : '';
+                        $class .= ('pro' === $data[3] && !tmpcoder_is_availble()) ? ' tmpcoder-pro-element' : '';
+                        $default_value = 'off';
+
                         $url = isset($data[1]) && !empty($data[1]) ? $data[1] : '';
-                        $reff = '?ref=tmpcoder-plugin-backend-elements-widget-prev'. (isset($data[2]) ? $data[2] : '');
+                        $reff = '?ref=tmpcoder-plugin-backend-elements-widget-prev'. $data[2];
                         $live_demo_text = esc_html__('Live Demo', 'sastra-essential-addons-for-elementor');
                         $docs_url = isset($data[2]) && !empty($data[2]) ? $data[2] : '';
                         $docs_text = esc_html__('Docs', 'sastra-essential-addons-for-elementor');
 
+
+                        if ( 'pro' === $data[3] && !tmpcoder_is_availble() ) {
+                            $class = 'tmpcoder-pro-element';
+                        } 
+
+                        if ( 'tmpcoder-pro-element' === $class ) {
+                            $default_value = 'off';
+                            $reff = '';
+                        }
+
                         echo '<div class="tmpcoder-element-box-inner">';
-                            echo '<div class="tmpcoder-element'. esc_attr($class) .'">';
+                            echo '<div class="tmpcoder-element '. esc_attr($class) .'">';
                                 echo '<div class="wi-icon">'.wp_kses($icon, array(
                                     'img' => array(
                                         'src' => array(),
                                         'class' => array(),
                                     )
                                 )).'</div>';
+                                echo '<a href="'. esc_url($url . $reff) .'" target="_blank"></a>';
                                 echo '<div class="tmpcoder-element-info">';
                                     echo '<div class="tmpcoder-element-content">';
                                         echo '<h3>'. esc_html($title) .'</h3>';
+
                                         if ($url !== '' || '' !== $docs_url) {
                                             ?>
                                             <ul>
@@ -241,9 +258,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             </ul>
                                             <?php
                                         }
+
                                     echo '</div>';
                                     echo '<div class="tmpcoder-element-lable">';
-                                        echo '<input type="checkbox" name="tmpcoder-element-'. esc_attr($slug) .'" id="tmpcoder-element-'. esc_attr($slug) .'" '. checked( get_option('tmpcoder-element-'. $slug, 'on'), 'on', false ) .'>';
+                                        echo '<input type="checkbox" name="tmpcoder-element-'. esc_attr($slug) .'" id="tmpcoder-element-'. esc_attr($slug) .'" '. checked( get_option('tmpcoder-element-'. $slug, $default_value), 'on', false ) .'>';
                                         echo '<label for="tmpcoder-element-'. esc_attr($slug) .'"></label>';
                                     echo '</div>';
                                 echo '</div>';
@@ -395,7 +413,15 @@ if ( ! defined( 'ABSPATH' ) ) {
                                     echo '<div class="tmpcoder-element-content">';
                                         echo '<h3>'. esc_html($option_title) .'</h3>';
 
-                                        if ( 'tmpcoder-parallax-background' === $option_name ) {
+                                        
+                                        if ( 'tmpcoder-particles' === $option_name ) {
+                                            echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
+                                                array(
+                                                    'br' => array(),
+                                                    'span' => array(),
+                                                )
+                                            );
+                                        } elseif ( 'tmpcoder-parallax-background' === $option_name ) {
                                             echo wp_kses('<span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
                                                 array(
                                                     'br' => array(),
@@ -403,13 +429,6 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                 )
                                             );
                                         } elseif ( 'tmpcoder-parallax-multi-layer' === $option_name ) {
-                                            echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
-                                                array(
-                                                    'br' => array(),
-                                                    'span' => array(),
-                                                )
-                                            );
-                                        } elseif ( 'tmpcoder-particles' === $option_name ) {
                                             echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
                                                 array(
                                                     'br' => array(),

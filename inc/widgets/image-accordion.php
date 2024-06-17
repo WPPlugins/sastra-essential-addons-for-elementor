@@ -2267,7 +2267,16 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 	
 					// Lightbox Icon
 					if( '' != $settings['element_lightbox_icon'] ) {
-						echo '<i class="'. esc_attr( $settings['element_lightbox_icon']['value'] ) .'"></i>';
+						if (is_array($settings['element_lightbox_icon']['value'])) {
+
+							echo '<i class="tmpcoder-img-accordion-extra-icon-right">';
+								echo wp_kses(tmpcoder_render_svg_icon($settings['element_lightbox_icon']), tmpcoder_wp_kses_allowed_html());
+							echo '</i>';
+						}
+						else
+						{	
+							echo '<i class="'. esc_attr( $settings['element_lightbox_icon']['value'] ) .'"></i>';
+						}
 					}
 	
 					// Text: After

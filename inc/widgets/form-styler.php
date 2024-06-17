@@ -79,7 +79,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 
 			if ( ! empty($cf7_post_type) && ! is_wp_error($cf7_post_type) ) {
 				foreach( $cf7_post_type as $template ) {
-					$cf7_templates[ $template->ID ] = $template->post_title;
+                    $cf7_templates[ $template->ID ] = $template->post_title;
 				}
 			} else {
 				$cf7_templates['empty'] = esc_html__( 'No Forms Found!', 'sastra-essential-addons-for-elementor' );
@@ -93,6 +93,18 @@ class TMPCODER_Form_Styler extends Widget_Base {
 					'options' => $cf7_templates,
 					'default' => 'empty',
 					'condition' => [
+						'plugin_select' => 'cf-7'
+					]
+				]
+			);
+
+            $this->add_control(
+				'cf7_templates_label',
+				[
+                    'label' => esc_html__( 'Template Label', 'sastra-essential-addons-for-elementor' ),
+					'type' => Controls_Manager::TEXT,
+                    'default' => '',
+                    'condition' => [
 						'plugin_select' => 'cf-7'
 					]
 				]
@@ -1638,6 +1650,8 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .wpcf7-form-control' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .wpcf7-form-control.wpcf7-not-valid' => 'margin-bottom: 0',
+                    '{{WRAPPER}} .wpcf7-form-control.wpcf7-not-valid+.wpcf7-not-valid-tip' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 
 					'{{WRAPPER}} .nf-field-container' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 
@@ -2247,7 +2261,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				'default' => '#FF348B',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-not-valid-tip' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-response-output' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-response-output, {{WRAPPER}} .tmpcoder-forms-container wpcf7-form.invalid .wpcf7-response-output' => 'border-color: {{VALUE}};color: {{VALUE}};',
 
 					'{{WRAPPER}} .tmpcoder-forms-container label.wpforms-error' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-forms-container label.wpforms-error a' => 'color: {{VALUE}}',
@@ -2338,7 +2352,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#38DDD2',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-mail-sent-ok' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-mail-sent-ok, {{WRAPPER}} .tmpcoder-forms-container form.sent .wpcf7-response-output' => 'color: {{VALUE}}',
 
 					'{{WRAPPER}} .tmpcoder-forms-container .wpforms-confirmation-container-full' => 'color: {{VALUE}}',
 
@@ -2357,7 +2371,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#FFFFFF',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-mail-sent-ok' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-mail-sent-ok, {{WRAPPER}} .tmpcoder-forms-container form.sent .wpcf7-response-output' => 'background-color: {{VALUE}}',
 					
 					'{{WRAPPER}} .tmpcoder-forms-container .wpforms-confirmation-container-full' => 'background-color: {{VALUE}}',
 
@@ -2375,7 +2389,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#E8E8E8',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-mail-sent-ok' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-mail-sent-ok, {{WRAPPER}} .tmpcoder-forms-container form.sent .wpcf7-response-output' => 'border-color: {{VALUE}}',
 					
 					'{{WRAPPER}} .tmpcoder-forms-container .wpforms-confirmation-container-full' => 'border-color: {{VALUE}}',
 
@@ -2393,7 +2407,8 @@ class TMPCODER_Form_Styler extends Widget_Base {
 	}
 
 	public function render_cf7_template( $settings ) {
-		echo do_shortcode( '[contact-form-7 id="'. esc_attr($settings['cf7_templates']) .'"]' );
+        $contact_form_by_name = $settings['cf7_templates_label'] != "" ? 'title="'.$settings['cf7_templates_label'].'"' : '';
+        echo do_shortcode( '[contact-form-7 id="'. esc_attr($settings['cf7_templates']) .'" '.$contact_form_by_name.']' );
 	}
 
 	public function render_wpforms_template( $settings ) {

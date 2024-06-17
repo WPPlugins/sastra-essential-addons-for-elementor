@@ -8499,7 +8499,11 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			$args['orderby']  = 'meta_value_num';
 		} elseif ( 'price-high' === $settings['query_orderby'] ) {
 			$args['meta_key'] = '_price';
-			$args['order'] = $settings['order_direction'];
+			if($settings['order_direction'] == 'ASC') {
+				$args['order'] = 'DESC';
+			} else{
+				$args['order'] = 'ASC';
+			}	
 			$args['orderby']  = 'meta_value_num';
 		} elseif ( 'random' === $settings['query_orderby'] ) {
 			$args['orderby']  = 'rand';
@@ -9734,13 +9738,16 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		// All Filter
 		if ( 'yes' === $settings['filters_all'] && 'yes' !== $settings['filters_linkable'] ) {
 			echo '<li class="'. esc_attr($pointer_class) .'">';
-			echo wp_kses('<span data-filter="*" class="tmpcoder-active-filter '. $pointer_item_class_name .'">'. $left_icon . esc_html($settings['filters_all_text']) . $right_icon . esc_html($post_count) .'</span>'. $right_separator, array(
+			echo wp_kses('<span data-filter="*" class="tmpcoder-active-filter '. $pointer_item_class_name .'">'. $left_icon . esc_html($settings['filters_all_text']) . $right_icon . $post_count .'</span>'. $right_separator, array(
                 'span' => array(
                     'class' => array(),
                     'data-filter' => array(),
                 ),
                 'i' => array(
                     'class'=> array(),
+                ),
+                'sup' => array(
+                    'data-brackets'=> array(),
                 )
             ));
 			echo '</li>';
@@ -9805,7 +9812,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 					echo '<li'. esc_attr($data_role) .' class="'. esc_attr($pointer_class) . esc_attr($hidden_class) .'">';
 						if ( 'yes' !== $settings['filters_linkable'] ) {
-							echo wp_kses_post(''. $left_separator .'<span '. esc_attr($pointer_item_class) .' data-filter=".'. esc_attr(urldecode($data_attr)) .'">'. wp_kses_post($left_icon) . esc_html($filter->name) . wp_kses_post($right_icon) . esc_html($post_count) .'</span>'. $right_separator);
+							echo wp_kses_post(''. $left_separator .'<span '. esc_attr($pointer_item_class) .' data-filter=".'. esc_attr(urldecode($data_attr)) .'">'. wp_kses_post($left_icon) . esc_html($filter->name) . wp_kses_post($right_icon) . wp_kses_post($post_count) .'</span>'. $right_separator);
 						} else {
 							echo wp_kses_post(''. $left_separator .'<a '. esc_attr($pointer_item_class) .' href="'. esc_url(get_term_link( $filter->term_id, $taxonomy )) .'" data-filter=".'. esc_attr(urldecode($data_attr)) .'">'. wp_kses_post($left_icon) . esc_html($filter->name) . wp_kses_post($right_icon) . esc_html($post_count) .'</a>'. $right_separator);
 						}

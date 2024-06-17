@@ -3,7 +3,7 @@
  * Plugin Name: Sastra Addons for Elementor
  * Plugin URI: https://sastraessentialaddons.com
  * Description: Sastra Addons for Elementor is all in one solution for complete starter sites, single page templates, blocks & images. This plugin offers additional features needed by our theme.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires Plugins: elementor
  * Author: TemplatesCoder
  * Author URI:  https://templatescoder.com/
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $theme = (is_object(wp_get_theme()->parent())) ? wp_get_theme()->parent() : wp_get_theme();
 
 if ( ! defined( 'TMPCODER_PLUGIN_VER' ) ) {
-	define( 'TMPCODER_PLUGIN_VER', '1.0.2' );
+	define( 'TMPCODER_PLUGIN_VER', '1.0.3' );
 }
 
 if ( ! defined( 'TMPCODER_PLUGIN_NAME' ) ) {
@@ -125,6 +125,7 @@ require_once (TMPCODER_PLUGIN_DIR . 'inc/admin-hooks.php');
 if ( ! function_exists( 'tmpcoder_setup' ) ) :
 	function tmpcoder_setup() {
 		require_once TMPCODER_PLUGIN_DIR . 'inc/classes/functions.php';
+		require_once TMPCODER_PLUGIN_DIR . 'inc/admin/import/classes/class-tmpcoder-plugin.php';
 	}
 	add_action( 'plugins_loaded', 'tmpcoder_setup' );
 endif;
@@ -151,7 +152,7 @@ add_action('init',function(){
 /**
  * Load gettext translate for our text domain.
  *
- * @since 1.	.0
+ * @since 1.0.0
  *
  * @return void
  */
@@ -159,6 +160,22 @@ add_action('init',function(){
 function tmpcoder_addons_load_plugin() {
 	load_plugin_textdomain( 'sastra-essential-addons-for-elementor' );
 
+	$tmpcoder_notice_banner = get_transient('tmpcoder_latest_updates_notice_banner');
+
+	if ( empty($tmpcoder_notice_banner) ){
+		$notice_banner_api = TMPCODER_Remote_Api::get_latest_updates_notice_banner();
+		$notice_banner = isset($notice_banner_api['data']) ? $notice_banner_api['data'] : '';
+		set_transient('tmpcoder_latest_updates_notice_banner', $notice_banner, 3600);
+		$tmpcoder_notice_banner = $notice_banner;
+	}
+
+	add_action( 'admin_notices', function(){
+		$tmpcoder_notice_banner = get_transient('tmpcoder_latest_updates_notice_banner');
+		if ( !empty($tmpcoder_notice_banner) ){
+		echo '<div class="notice1 tmpcoder-notice-banner tmpcoder-latest-updates-notice-banner">'. wp_kses_post($tmpcoder_notice_banner) .'</div>';
+		}
+	}, 99 );
+	
 	if ( ! did_action( 'elementor/loaded' ) ) {
 		add_action( 'admin_notices', 'tmpcoder_addons_fail_load' );
 		return;
