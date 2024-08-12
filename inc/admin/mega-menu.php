@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 // Register Post Type
 function tmpcoder_register_mega_menu_cpt() {
     $args = array(
-        'label'				  => esc_html__( 'Sastra Mega Menu', 'sastra-essential-addons-for-elementor' ),
+        'label'               => esc_html__( 'Sastra Mega Menu', 'sastra-essential-addons-for-elementor' ),
         'public'              => true,
         'publicly_queryable'  => true,
         'rewrite'             => false,

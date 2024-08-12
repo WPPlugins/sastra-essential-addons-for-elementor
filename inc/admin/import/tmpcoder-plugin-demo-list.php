@@ -14,6 +14,7 @@ function tmpcoder_import_demo_list(){
     $is_cf7_active = is_plugin_active('contact-form-7/wp-contact-form-7.php') ? true : false;
     $is_woo_active = is_plugin_active('woocommerce/woocommerce.php') ? true : false;
     $is_redux_active = is_plugin_active('redux-framework/redux-framework.php') ? true : false;
+    $is_acf_active = is_plugin_active('advanced-custom-fields/acf.php') ? true : false;
 
     $import_demos = array();
     
@@ -89,6 +90,9 @@ function tmpcoder_import_demo_list(){
                     if (isset($required_plugins['woocommerce'])) {
                         $plugin_list['woocommerce'] = $is_woo_active;
                     }
+                    if (isset($required_plugins['advanced-custom-fields'])) {
+                        $plugin_list['advanced-custom-fields'] = $is_acf_active;
+                    }
                 }
 
                 ?>
@@ -123,7 +127,7 @@ function tmpcoder_import_demo_list(){
                                 ?>
                                <?php 
                             }
-                           
+
                             ?>
                             <a target="_blank" href="<?php echo esc_url($value['preview-url'], 'sastra-essential-addons-for-elementor') ?>" class="button button-secondary demo-preview-btn"> <span class="dashicons dashicons-external"></span><?php echo esc_html('Preview', 'sastra-essential-addons-for-elementor') ?></a>
 
@@ -145,7 +149,7 @@ function tmpcoder_import_demo_list(){
                             <?php } ?>
 
                             <?php if(isset($value['elementor-file-url'])){ ?>
-                            <span class="elementor-file-url" data-file="<?php echo esc_url($value['elementor-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="elementor-file-url" data-file="<?php echo esc_attr($value['elementor-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
                             <?php } ?>
 
                             <?php if(isset($value['redux-file-url'])){ ?>
@@ -154,6 +158,10 @@ function tmpcoder_import_demo_list(){
 
                             <?php if(isset($value['revslider-file-url'])){ ?>
                             <span class="revslider-file-url" data-file="<?php echo esc_url($value['revslider-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <?php } ?>
+
+                            <?php if(isset($value['register-cpt-data'])){ ?>
+                            <span class="tmpcoder-cpt-data" data-file="<?php echo esc_attr($value['register-cpt-data'], 'sastra-essential-addons-for-elementor'); ?>"></span>
                             <?php } ?>
 
                             <?php if(isset($value['theme-demo-slug'])){ ?>
@@ -355,13 +363,13 @@ if (!function_exists('tmpcoder_get_theme_status')) {
         $theme = wp_get_theme();
 
         // Theme installed and activate.
-        if ( 'Sastra' === $theme->name || 'Sastra' === $theme->parent_theme ) {
+        if ( 'SastraWP' === $theme->name || 'SastraWP' === $theme->parent_theme ) {
             return 'req-theme-active';
         }
 
         // Theme installed but not activate.
         foreach ( (array) wp_get_themes() as $theme_dir => $theme ) {
-            if ( 'Sastra' === $theme->name || 'Sastra' === $theme->parent_theme ) {
+            if ( 'SastraWP' === $theme->name || 'SastraWP' === $theme->parent_theme ) {
                 return 'req-theme-inactive';
             }
         }

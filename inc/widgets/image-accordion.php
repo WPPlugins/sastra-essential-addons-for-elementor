@@ -648,7 +648,7 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 				],
 			]
 		);
-
+ 
 		$repeater->add_control(
 			'element_custom_width',
 			[
@@ -1676,7 +1676,7 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 						'default' => 'classic',
 					],
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-img-accordion-item-button .inner-block a'
@@ -1739,7 +1739,7 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 				'name' => 'button_bg_color_hr',
 				'label' => esc_html__( 'Background', 'sastra-essential-addons-for-elementor' ),
 				'types' => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .tmpcoder-img-accordion-item-button .inner-block a.tmpcoder-button-none:hover, {{WRAPPER}} .tmpcoder-img-accordion-item-button .inner-block a:before, {{WRAPPER}} .tmpcoder-img-accordion-item-button .inner-block a:after'
+				'selector' => '	{{WRAPPER}} .tmpcoder-img-accordion-item-button .inner-block a:hover'
 			]
 		);
 
@@ -1954,7 +1954,7 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-img-accordion-sep-style-2 .inner-block > span' => 'border-bottom-color: {{VALUE}}',
 				],
@@ -2399,7 +2399,15 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 			<?php if ( ! tmpcoder_is_availble() ) : ?>
 				<div class="tmpcoder-image-accordion">
 			<?php else : ?>
-				<?php echo wp_kses_post('<div class="tmpcoder-image-accordion" '. $this->get_render_attribute_string('lightbox-settings').'>'); ?>
+				<?php 
+                echo wp_kses('<div class="tmpcoder-image-accordion" '. $this->get_render_attribute_string('lightbox-settings').'>', array(
+                    'div' => array(
+                        'class' => array(),
+                        'lightbox'=> array(),
+                        'style'   => array(),
+                    ),
+                ));
+                ?>
 			<?php endif ; ?>
 			<?php foreach ( $settings['accordion_items'] as $key => $item ) :
 			if ( ! tmpcoder_is_availble() && $key === 3 ) {

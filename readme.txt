@@ -1,9 +1,9 @@
 === Sastra Essential Addons for Elementor - Free Elementor Addons, Widgets and Templates ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor, elementor addons, elementor templates, elementor widgets, elements, widgets for elementor, elementor woocommerce builder, theme builder, header footer builder, elementor mega menu, elementor post grid, elementor product grid, addons for elementor
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires at least: 5.0
-Tested up to: 6.4.2
+Tested up to: 6.6
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -210,3 +210,13 @@ post_max_size 64M
 * Widgets bug fixes
 * Admin UI Design Improvement
 * Security Patches
+
+= v1.0.4 - 2024-08-12 =
+
+* Bug Fixes: Resolved various widget issues.
+* Security Enhancements: Improved overall plugin security.
+
+* New: added Global Colors & Fonts option
+* New: Extended style options added to widgets.
+* New: Added 15+ Prebuild Websites
+* New: Added support for SastraWP theme on their pre-built websites.

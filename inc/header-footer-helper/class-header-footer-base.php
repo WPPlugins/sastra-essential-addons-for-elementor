@@ -260,6 +260,9 @@ class TMPCODER_Theme_Layouts_Base {
 			add_action( 'wp', [ $this, 'global_compatibility' ] );
 		}
 
+		// Scripts and Styles
+		add_action( 'wp_enqueue_scripts', [ $this, 'tmpcoder_enqueue_scripts' ] );
+
 		// Theme Builder
 		if ( !$only_hf ) { // Prevent Loading in Header or Footer Templates
 
@@ -394,7 +397,6 @@ class TMPCODER_Theme_Layouts_Base {
 
 	public function canvas_page_content_display_conditions(){
 		$template = NULL;
-		
 		// Get Conditions
 		if ( class_exists( 'WooCommerce' ) && is_woocommerce() ) {
 			$archives = tmpcoder_dynamic_content_enabled('type_product_archive');
@@ -407,27 +409,39 @@ class TMPCODER_Theme_Layouts_Base {
 			$singles  = tmpcoder_dynamic_content_enabled('type_single_post');
 		}
 
-        if ( empty($archives) && empty($singles) ) {
-            return NULL;
-        }
+        // if ( empty($archives) && empty($singles) ) {
+        //     return NULL;
+        // }
 
         // Reset
         $template = NULL;
-
-		// Blog Archive Pages | Product Archive Pages | WP Posts Page
+            	
+		// Archive Pages (includes search)
         if ($archives != NULL) {
-            
-            if ( (is_author() || is_date() || is_category() || is_tag() ) ) {
+
+            if ( (is_archive() || is_search()) ) {
             	$template = 'type_archive';
-            }
-            elseif ( is_archive() && class_exists( 'WooCommerce' ) && is_woocommerce() ) {
-             	if ( function_exists('is_product_category') && is_product_category()) {
-					$template = tmpcoder_dynamic_content_enabled('type_product_category') ? 'type_product_category' : NULL;		                 		
-             	}
-             	elseif ( is_post_type_archive('product') )
-             	{
-                	$template = tmpcoder_dynamic_content_enabled('type_product_archive') ? 'type_product_archive' : NULL;
-             	}
+            	if ( !is_search() ) {
+
+            		if (is_author() || is_date() || is_category() || is_tag()) {
+
+	                    $template = 'type_archive';              
+            		}
+            		elseif ( class_exists( 'WooCommerce' ) && is_woocommerce() ) {
+	                 	
+	                 	if (is_product_category()) {
+							$template = tmpcoder_dynamic_content_enabled('type_product_category') ? 'type_product_category' : NULL;		                 		
+	                 	}
+	                 	else
+	                 	{
+	                    	$template = tmpcoder_dynamic_content_enabled('type_product_archive') ? 'type_product_archive' : NULL;
+	                 	}
+	                }
+            	}
+            	else
+            	{
+        			$template = tmpcoder_dynamic_content_enabled('type_search_result_page') ? 'type_search_result_page' : NULL;
+            	}
             }
             elseif(!is_front_page() && is_home()){
 
@@ -435,8 +449,8 @@ class TMPCODER_Theme_Layouts_Base {
             }
         }
 		
-		if (is_search()) {
 			
+		if (is_search()) {
 			$template = tmpcoder_dynamic_content_enabled('type_search_result_page') ? 'type_search_result_page' : NULL;
 		}
 
@@ -474,10 +488,10 @@ class TMPCODER_Theme_Layouts_Base {
         	
             if ( is_single() ) {
                 // Blog Posts
-                if ( 'post' == $post_type ) {
-                    $template = 'type_single_post';
-                } elseif ( 'product' == $post_type ) {
+                if ( 'product' == $post_type ) {
                     $template = 'type_single_product';
+                } else {
+                    $template = 'type_single_post';
                 }
             } else {
                 // Front page
@@ -493,6 +507,61 @@ class TMPCODER_Theme_Layouts_Base {
             }
         }
         return $template;
+	}
+
+	/**
+	 * Enqueue styles and scripts.
+	 */
+	public function tmpcoder_enqueue_scripts() {
+
+		if ( class_exists( '\Elementor\Plugin' ) ) {
+			$elementor = \Elementor\Plugin::instance();
+			$elementor->frontend->enqueue_styles();
+		}
+
+		if ( class_exists( '\ElementorPro\Plugin' ) ) {
+			$elementor_pro = \ElementorPro\Plugin::instance();
+			$elementor_pro->enqueue_styles();
+		}
+
+		// Load Header Template CSS File
+		$header_template_id = !empty(tmpcoder_get_header_id()) ? tmpcoder_get_header_id() : false;
+
+		if ( false !== $header_template_id ) {
+			if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+				$header_css_file = new \Elementor\Core\Files\CSS\Post( $header_template_id );
+			} elseif ( class_exists( '\Elementor\Post_CSS_File' ) ) {
+				$header_css_file = new \Elementor\Post_CSS_File( $header_template_id );
+			}
+			$header_css_file->enqueue();
+		}
+
+		// Load Footer Template CSS File
+		$footer_template_id = !empty(tmpcoder_get_footer_id()) ?  tmpcoder_get_footer_id() : false;
+
+		if ( false !== $footer_template_id ) {
+			if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+				$footer_css_file = new \Elementor\Core\Files\CSS\Post( $footer_template_id );
+			} elseif ( class_exists( '\Elementor\Post_CSS_File' ) ) {
+				$footer_css_file = new \Elementor\Post_CSS_File( $footer_template_id );
+			}
+
+			$footer_css_file->enqueue();
+		}
+
+		// Load Canvas Content Template CSS File
+		$canvas_conditions = $this->canvas_page_content_display_conditions();
+		$canvas_template_id = !empty($canvas_conditions) ? $this->get_dynamic_content_id($canvas_conditions) : false;
+
+		if ( false !== $canvas_template_id ) {
+			if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+				$canvas_css_file = new \Elementor\Core\Files\CSS\Post( $canvas_template_id );
+			} elseif ( class_exists( '\Elementor\Post_CSS_File' ) ) {
+				$canvas_css_file = new \Elementor\Post_CSS_File( $canvas_template_id );
+			}
+
+			$canvas_css_file->enqueue();
+		}
 	}
 }
 

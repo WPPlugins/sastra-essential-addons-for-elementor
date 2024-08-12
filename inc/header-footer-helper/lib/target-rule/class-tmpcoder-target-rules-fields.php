@@ -124,6 +124,8 @@ class TMPCODER_Target_Rules_Fields {
 
 		$args['_builtin'] = false;
 		$custom_post_type = get_post_types( $args, 'objects' );
+        unset($custom_post_type['theme-advanced-hook']);
+        unset($custom_post_type['tmpcoder_mega_menu']);
 
 		$post_types = apply_filters( 'tmpcoder_location_rule_post_types', array_merge( $post_types, $custom_post_type ) );
 
@@ -156,7 +158,7 @@ class TMPCODER_Target_Rules_Fields {
 			),
 		);
 
-		$args = array(
+        $args = array(
 			'public' => true,
 		);
 
@@ -317,6 +319,7 @@ class TMPCODER_Target_Rules_Fields {
 		$search_string = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash($_POST['q']) ) : '';
 		$data          = array();
 		$result        = array();
+		$layout_type   = isset( $_POST['layout_type'] ) ? sanitize_text_field( wp_unslash($_POST['layout_type']) ) : '';
 
 		$args = array(
 			'public'   => true,
@@ -327,13 +330,17 @@ class TMPCODER_Target_Rules_Fields {
 		$operator   = 'and'; // also supports 'or'.
 		$post_types = get_post_types( $args, $output, $operator );
 
-		unset( $post_types['elementor-hf'] ); //Exclude EHF templates.
+		unset( $post_types['theme-advanced-hook'] ); //Exclude Site Builder templates.
 
 		$post_types['Posts'] = 'post';
 		$post_types['Pages'] = 'page';
 
 		foreach ( $post_types as $key => $post_type ) {
 			$data = array();
+
+			if ( $layout_type == 'type_single_product' && $post_type != 'product' ){
+				continue;
+			}
 
 			add_filter( 'posts_search', array( $this, 'search_only_titles' ), 10, 2 );
 
@@ -370,6 +377,8 @@ class TMPCODER_Target_Rules_Fields {
 
 		wp_reset_postdata();
 
+		if ( $layout_type != 'type_single_product' ){
+		
 		$args = array(
 			'public' => true,
 		);
@@ -414,6 +423,8 @@ class TMPCODER_Target_Rules_Fields {
 					'children' => $data,
 				);
 			}
+		}
+
 		}
 
 		// return the result in json.
@@ -819,46 +830,8 @@ class TMPCODER_Target_Rules_Fields {
 
 		$index = 0;
 
+        
 		foreach ( $saved_values['rule'] as $index => $data ) {
-
-
-
-
-			// $output .= '<div class="tmpcoder-target-rule-condition-sample tmpcoder-target-rule-condition" style="display: none;" >';
-			// /* Condition Selection */
-			// $output .= '<span class="target_rule-condition-delete dashicons dashicons-dismiss"></span>';
-			// $output .= '<div class="target_rule-condition-wrap" >';
-			// $output .= '<select name="' . esc_attr( $input_name ) . '[rule][' . $index . ']" class="target_rule-condition form-control tmpcoder-input">';
-			// $output .= '<option value="">' . __( 'Select', 'sastra-essential-addons-for-elementor' ) . '</option>';
-
-			// foreach ( $selection_options as $group => $group_data ) {
-			// 	$output .= '<optgroup label="' . $group_data['label'] . '">';
-			// 	foreach ( $group_data['value'] as $opt_key => $opt_value ) {
-
-			// 		// specific rules.
-			// 		$selected = '';
-
-			// 		if ( $data == $opt_key ) {
-			// 			$selected = 'selected="selected"';
-			// 		}
-
-			// 		if (!tmpcoder_is_availble()) {
-			// 			if ($opt_key != 'basic-global') {
-			// 				$opt_key = $opt_key.'-pro';
-			// 			}
-			// 		}
-
-			// 		$output .= '<option value="' . $opt_key . '" ' . $selected . '>' . $opt_value . '</option>';
-			// 	}
-			// 	$output .= '</optgroup>';
-			// }
-			// $output .= '</select>';
-			// $output .= '</div>';
-
-			// $output .= '</div>';
-
-
-
 
 			$output .= '<div class="tmpcoder-target-rule-condition tmpcoder-target-rule-' . $index . '" data-rule="' . $index . '" >';
 			/* Condition Selection */
@@ -1403,7 +1376,18 @@ class TMPCODER_Target_Rules_Fields {
 					$meta_args .= " OR pm.meta_value LIKE '%\"special-404\"%'";
 					break;
 				case 'is_search':
-					$meta_args .= " OR pm.meta_value LIKE '%\"special-search\"%'";
+					if ( $current_post_type != 'page' && $current_post_type != "" ){
+
+						$meta_args .= " OR ( ";
+						$meta_args .= " pm.meta_value LIKE '%\"special-search\"%' ";
+
+						$meta_args .= $wpdb->prepare(" AND pm.meta_value LIKE %s  ", "%\"{$current_post_type}|all\"%");
+                        
+                        $meta_args .= " ) ";
+
+                    }else{
+                        $meta_args .= " OR pm.meta_value LIKE '%\"special-search\"%'";
+                    }
 					break;
 				case 'is_archive':
 				case 'is_tax':
@@ -1460,9 +1444,9 @@ class TMPCODER_Target_Rules_Fields {
 			// Ignore the PHPCS warning about constant declaration.
 			// @codingStandardsIgnoreStart
 			$posts  = $wpdb->get_results( $wpdb->prepare($query . ' AND (' . $meta_args . ')' . $orderby) );
-			// @codingStandardsIgnoreEnd
+            // @codingStandardsIgnoreEnd
 
-			foreach ( $posts as $local_post ) {
+            foreach ( $posts as $local_post ) {
 				self::$current_page_data[ $post_type ][ $local_post->ID ] = array(
 					'id'       => $local_post->ID,
 					'location' => unserialize( $local_post->meta_value ),

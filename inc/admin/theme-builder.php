@@ -14,7 +14,7 @@ function tmpcoder_addons_add_theme_builder_menu() {
 add_action( 'admin_menu', 'tmpcoder_addons_add_theme_builder_menu' );
 
 function tmpcoder_addons_theme_builder_page() {
-
+ 
 ?>
 
 <div class="wrap tmpcoder-settings-page-wrap">
@@ -31,14 +31,17 @@ function tmpcoder_addons_theme_builder_page() {
             <!-- Template ID Holder -->
             <input type="hidden" name="tmpcoder_template" id="tmpcoder_template" value="">
 
-            <!-- Conditions Popup -->
-            <?php TMPCODER_Templates_Loop::render_conditions_popup(true); ?>
+
+            <div class="change-conditions-popup">
+                <!-- Conditions Popup -->
+                <?php TMPCODER_Templates_Loop::render_conditions_popup(true); ?>
+            </div>
 
             <!-- Create Templte Popup -->
             <?php TMPCODER_Templates_Loop::render_create_template_popup(); ?>
 
             <!-- Tabs -->
-            <div class="site-builder-main common-box-shadow">
+            <div class="site-builder-main common-box-shadow tmpcoder-layout-tabs">
             <div class="nav-tab-wrapper tmpcoder-nav-tab-wrapper">
                 <a href="?page=sastra-welcome&tab=site-builder&layout_type=type_header" data-title="type_header" class="nav-tab <?php echo ($active_tab == 'type_header') ? 'nav-tab-active' : ''; ?>">
                     <?php esc_html_e( 'Header', 'sastra-essential-addons-for-elementor' ); ?>

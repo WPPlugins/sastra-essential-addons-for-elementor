@@ -640,7 +640,7 @@ class TMPCODER_Dual_Color_Heading extends Widget_Base {
 			[
 				'label' => __('Color', 'sastra-essential-addons-for-elementor'),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-dual-heading-icon-wrap' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-dual-heading-icon-wrap svg' => 'fill: {{VALUE}}',

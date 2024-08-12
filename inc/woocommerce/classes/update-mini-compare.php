@@ -47,7 +47,12 @@ class TMPCODER_Update_Mini_Compare {
 
         
         if ($user_id > 0) {
-            $compare = get_user_meta($user_id, 'tmpcoder_compare', true);
+            if (is_multisite()) {
+                $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+            } else {
+                $compare_key = 'tmpcoder_compare';
+            }
+            $compare = get_user_meta($user_id, $compare_key, true);
             if (!$compare) {
                 $compare = array();
             }

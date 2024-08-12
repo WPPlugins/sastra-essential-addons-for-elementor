@@ -71,7 +71,8 @@ class TMPCODER_Product_Media extends Widget_Base {
                 ],
                 'condition' => [
                     'gallery_slider_thumbs' => 'yes'
-                ]
+                ],
+                'frontend_available' => true,
 			]
 		);
 
@@ -129,7 +130,8 @@ class TMPCODER_Product_Media extends Widget_Base {
 				'prefix_class' => 'tmpcoder-gallery-lightbox-',
 				'selectors' => [
 					'{{WRAPPER}}.tmpcoder-gallery-lightbox-yes .tmpcoder-product-media-wrap .woocommerce-product-gallery__trigger' => 'display: block !important;'
-				]
+                ],
+                'frontend_available' => true,
 			]
 		);
 
@@ -166,7 +168,12 @@ class TMPCODER_Product_Media extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-gallery-slider-arrow' => 'display:{{VALUE}} !important;',
-				]
+				],
+				'condition' => [
+                    'gallery_slider_thumbs' => 'yes',
+					'gallery_slider_thumbs_type' => ['slider'],
+                ],
+                'frontend_available' => true,
 			]
 		);
 
@@ -211,13 +218,14 @@ class TMPCODER_Product_Media extends Widget_Base {
 				'type' => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 				'selectors_dictionary' => [
-					'no' => 'none',
-					'' => 'none',
-					'yes' => 'grid',
+					'no' => 'height: 0; overflow: hidden;',
+					'' => 'height: 0; overflow: hidden;',
+					'yes' => 'height: auto; overflow: visible;',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-product-media-wrap .flex-control-nav' => 'display: {{VALUE}} !important;',
-				]
+					'{{WRAPPER}} .tmpcoder-product-media-wrap .flex-control-nav' => '{{VALUE}}',
+                ],
+                'frontend_available' => true,
 			]
 		);
 
@@ -245,6 +253,7 @@ class TMPCODER_Product_Media extends Widget_Base {
 					'gallery_slider_thumbs' => 'yes',
 					'gallery_slider_thumbs_type' => ['slider', 'stacked'],
 				],
+                'frontend_available' => true,
 
 			]
 		);
@@ -652,6 +661,7 @@ class TMPCODER_Product_Media extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-gallery-slider-arrow' => 'border-style: {{VALUE}};',
 				],
+                'frontend_available' => true,
 			]
 		);
 
@@ -1014,6 +1024,7 @@ class TMPCODER_Product_Media extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-thumbnail-slider-arrow' => 'border-style: {{VALUE}};',
 				],
+                'frontend_available' => true,
 			]
 		);	$this->add_control(
 			'thumbnail_slider_nav_border_width',
@@ -1076,7 +1087,7 @@ class TMPCODER_Product_Media extends Widget_Base {
 			[
 				'label'     => esc_html__( 'Background color', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-sales-badge span' => 'background-color: {{VALUE}}',
 				],
@@ -1167,6 +1178,7 @@ class TMPCODER_Product_Media extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-product-sales-badge span' => 'border-style: {{VALUE}};',
 				],
 				'separator' => 'before',
+                'frontend_available' => true,
 			]
 		);
 
@@ -1303,6 +1315,7 @@ class TMPCODER_Product_Media extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-product-media-lightbox' => 'border-style: {{VALUE}};',
 				],
 				'separator' => 'before',
+                'frontend_available' => true,
 			]
 		);
 

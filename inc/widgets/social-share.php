@@ -539,7 +539,7 @@ class TMPCODER_Social_Share extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Icon Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-sharing-buttons .tmpcoder-sharing-icon i' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-sharing-buttons .tmpcoder-sharing-icon svg' => 'background-color: {{VALUE}}',
@@ -644,7 +644,7 @@ class TMPCODER_Social_Share extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Label Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-sharing-buttons .tmpcoder-sharing-icon:hover .tmpcoder-sharing-label' => 'background-color: {{VALUE}}',
 				],

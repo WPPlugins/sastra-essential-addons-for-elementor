@@ -265,7 +265,7 @@ class TMPCODER_Taxonomy_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li a' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li>span' => 'color: {{VALUE}}'
@@ -503,7 +503,7 @@ class TMPCODER_Taxonomy_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li i' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li span svg' => 'fill: {{VALUE}}',

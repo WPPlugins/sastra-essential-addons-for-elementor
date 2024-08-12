@@ -3,7 +3,7 @@
  * Plugin Name: Sastra Addons for Elementor
  * Plugin URI: https://sastraessentialaddons.com
  * Description: Sastra Addons for Elementor is all in one solution for complete starter sites, single page templates, blocks & images. This plugin offers additional features needed by our theme.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Requires Plugins: elementor
  * Author: TemplatesCoder
  * Author URI:  https://templatescoder.com/
@@ -19,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 /**
  * Set constants.
  */
-	
+
 $theme = (is_object(wp_get_theme()->parent())) ? wp_get_theme()->parent() : wp_get_theme();
 
 if ( ! defined( 'TMPCODER_PLUGIN_VER' ) ) {
-	define( 'TMPCODER_PLUGIN_VER', '1.0.3' );
+	define( 'TMPCODER_PLUGIN_VER', '1.0.4' );
 }
 
 if ( ! defined( 'TMPCODER_PLUGIN_NAME' ) ) {
@@ -79,7 +79,7 @@ if ( ! defined( 'TMPCODER_THEME_ADVANCED_HOOKS_POST_TYPE' ) ) {
 }
 
 if ( ! defined( 'TMPCODER_THEME_OPTIONS_DATA_CLASS' ) ) {
-	define( 'TMPCODER_THEME_OPTIONS_DATA_CLASS', esc_html('TmpcoderSiteSettings') );
+	define( 'TMPCODER_THEME_OPTIONS_DATA_CLASS', esc_html('Tmpcoder_Site_Settings') );
 }
 
 if ( ! defined( 'TMPCODER_HOOK_PRIFIX' ) ) {
@@ -99,7 +99,7 @@ if ( ! defined( 'TMPCODER_ADDONS_ASSETS_URL' ) ) {
 }
 
 if ( ! defined( 'TMPCODER_THEME_OPTION_NAME' ) ) {
-	define( 'TMPCODER_THEME_OPTION_NAME', esc_html('global_theme_options_'.TMPCODER_THEME) );
+	define( 'TMPCODER_THEME_OPTION_NAME', esc_html(TMPCODER_HOOK_PRIFIX.'global_theme_options_'.$theme->get( 'TextDomain' )) );
 }
 
 if ( ! defined( 'TMPCODER_CURRENT_THEME_NAME' ) ) {
@@ -160,21 +160,102 @@ add_action('init',function(){
 function tmpcoder_addons_load_plugin() {
 	load_plugin_textdomain( 'sastra-essential-addons-for-elementor' );
 
-	$tmpcoder_notice_banner = get_transient('tmpcoder_latest_updates_notice_banner');
-
-	if ( empty($tmpcoder_notice_banner) ){
-		$notice_banner_api = TMPCODER_Remote_Api::get_latest_updates_notice_banner();
-		$notice_banner = isset($notice_banner_api['data']) ? $notice_banner_api['data'] : '';
-		set_transient('tmpcoder_latest_updates_notice_banner', $notice_banner, 3600);
-		$tmpcoder_notice_banner = $notice_banner;
-	}
-
 	add_action( 'admin_notices', function(){
-		$tmpcoder_notice_banner = get_transient('tmpcoder_latest_updates_notice_banner');
+		$notice_banner_api = TMPCODER_Remote_Api::get_latest_updates_notice_banner();
+		$tmpcoder_notice_banner = isset($notice_banner_api['data']) ? $notice_banner_api['data']:'';
 		if ( !empty($tmpcoder_notice_banner) ){
 		echo '<div class="notice1 tmpcoder-notice-banner tmpcoder-latest-updates-notice-banner">'. wp_kses_post($tmpcoder_notice_banner) .'</div>';
 		}
 	}, 99 );
+
+	
+	if( ! tmpcoder_is_availble() ) {
+		$tmpcoder_upgrade_pro_notice_banner = get_transient('tmpcoder_upgrade_pro_notice');
+	    if ( empty($tmpcoder_notice_banner) ){        	
+			set_transient( "tmpcoder_upgrade_pro_notice", 'yes', 24 * HOUR_IN_SECONDS );
+		}
+	}
+
+    add_action( 'admin_notices', function(){
+
+    	if ( isset($_GET['page']) && $_GET['page'] == 'tmpcoder-plugin-wizard' ){ // phpcs:ignore WordPress.Security.NonceVerification.Recommended	
+			return;
+		}
+		
+		/* upgrade to PRO version notice [START] */
+	    if( ! tmpcoder_is_availble() ) {
+
+        	if ( function_exists('tmpcoder_is_sastra_addons_pro_installed') && tmpcoder_is_sastra_addons_pro_installed() ){
+
+        		if (get_transient('tmpcoder_activate_pro_notice_dismissed_' . get_current_user_id())) {
+			        return;
+			    }
+
+		    	if ( ! current_user_can( 'activate_plugins' ) ) {
+					return;
+				}
+
+				$plugin = 'sastra-addons-pro/sastra-addons-pro.php';
+
+				if ( is_plugin_active($plugin) ) {
+					return;
+				}
+
+		    	$activation_url = wp_nonce_url( 'plugins.php?action=activate&amp;plugin='. $plugin .'&amp;plugin_status=all&amp;paged=1&amp;s', 'activate-plugin_'. $plugin );
+		        	$upgrade_pro_notice = 
+		        	'<i class="tmpcoder-upgrade-pro-notice-dismiss activate-pro-notice" role="button" aria-label="Dismiss this notice." tabindex="0"></i>
+		    		<div class="tmpcoder-upgrade-pro-notice-aside">
+						<div class="tmpcoder-upgrade-pro-notice-icon-wrapper">
+							<img src="'.esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/logo-40x40.svg').'" width="24" height="24">
+						</div>
+					</div>
+					<div class="tmpcoder-upgrade-pro-notice-content">
+						<h3>'.sprintf(
+							/* translators: 1: Upgrade to pro notice Title. */
+							esc_html__( 'Activate Sastra Addons Pro!', 'sastra-essential-addons-for-elementor' ), esc_html( ucfirst(TMPCODER_PLUGIN_NAME) ) ).'</h3>
+
+						<p>'.esc_html__( 'Activate to the Pro version and enjoy exclusive features. Take your experience to the next level and enhance your workflow with premium tools.', 'sastra-essential-addons-for-elementor' ).'</p>
+
+						<div class="tmpcoder-upgrade-pro-notice-actions">
+							'.sprintf( '<a href="%s" class="button button-primary tmpcoder-upgrade-pro-button">%s</a>', $activation_url, esc_html__( 'Activate Now', 'sastra-essential-addons-for-elementor' ) ).'
+						</div>
+					</div>';
+
+		        echo '<div class="notice1 notice-info tmpcoder-upgrade-pro-notice tmpcoder-upgrade-pro-notice-dismissible tmpcoder-upgrade-pro-notice-extended tmpcoder-notice-banner">' . wp_kses_post($upgrade_pro_notice) .'</div>';
+			}
+
+			if (get_transient('tmpcoder_upgrade_pro_notice_dismissed_' . get_current_user_id())) {
+		        return;
+		    }
+
+            $tmpcoder_upgrade_pro_notice_banner = get_transient('tmpcoder_upgrade_pro_notice');
+            if ( !empty($tmpcoder_upgrade_pro_notice_banner) && !tmpcoder_is_sastra_addons_pro_installed() ){
+
+            	$upgrade_url = TMPCODER_PURCHASE_PRO_URL.'#sastra-addons-pro';
+            	$upgrade_pro_notice = 
+            	'<i class="tmpcoder-upgrade-pro-notice-dismiss" role="button" aria-label="Dismiss this notice." tabindex="0"></i>
+        		<div class="tmpcoder-upgrade-pro-notice-aside">
+					<div class="tmpcoder-upgrade-pro-notice-icon-wrapper">
+						<img src="'.esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/logo-40x40.svg').'" width="24" height="24">
+					</div>
+				</div>
+				<div class="tmpcoder-upgrade-pro-notice-content">
+					<h3>'.sprintf(
+						/* translators: 1: Upgrade to pro notice Title. */
+						esc_html__( 'Unlock the Full Potential of %1$s!', 'sastra-essential-addons-for-elementor' ), esc_html( ucfirst(TMPCODER_PLUGIN_NAME) ) ).'</h3>
+
+					<p>'.esc_html__( 'Upgrade to the Pro version and enjoy exclusive features. Take your experience to the next level and enhance your workflow with premium tools.', 'sastra-essential-addons-for-elementor' ).'</p>
+
+					<div class="tmpcoder-upgrade-pro-notice-actions">
+						'.sprintf( '<a href="%s" class="button button-primary tmpcoder-upgrade-pro-button" target="_blank">%s</a>', $upgrade_url, esc_html__( 'Upgrade to Pro', 'sastra-essential-addons-for-elementor' ) ).'
+					</div>
+				</div>';
+
+            	echo '<div class="notice1 notice-info tmpcoder-upgrade-pro-notice tmpcoder-upgrade-pro-notice-dismissible tmpcoder-upgrade-pro-notice-extended tmpcoder-notice-banner">' . wp_kses_post($upgrade_pro_notice) .'</div>';
+        	}
+		}
+		    /* upgrade to PRO version notice [END] */
+    }, 99 );
 	
 	if ( ! did_action( 'elementor/loaded' ) ) {
 		add_action( 'admin_notices', 'tmpcoder_addons_fail_load' );
@@ -244,17 +325,24 @@ function tmpcoder_addon_fail_load_out_of_date() {
 }
 
 if ( ! function_exists( 'tmpcoder_is_elementor_installed' ) ) {
-
 	function tmpcoder_is_elementor_installed() {
 		$file_path = 'elementor/elementor.php';
 		$installed_plugins = get_plugins();
+		return isset( $installed_plugins[ $file_path ] );
+	}
+}
 
+if ( ! function_exists( 'tmpcoder_is_sastra_addons_pro_installed' ) ) {
+	function tmpcoder_is_sastra_addons_pro_installed() {
+		$file_path = 'sastra-addons-pro/sastra-addons-pro.php';
+		$installed_plugins = get_plugins();
 		return isset( $installed_plugins[ $file_path ] );
 	}
 }
 
 function tmpcoder_plugin_activate() {
 	set_transient('tmpcoder_plugin_do_activation_redirect', true, 60);
+    delete_transient('tmpcoder_latest_updates_notice_banner');
 }
 
 function tmpcoder_plugin_redirect() {

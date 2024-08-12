@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TMPCODER_Woo_Grid extends Widget_Base {
 	
+	public $my_upsells;
+	public $crossell_ids;
 	public function get_name() {
 		return 'tmpcoder-woo-grid';
 	}
@@ -90,8 +92,10 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					'pro-fr' => esc_html__( 'Featured (Pro)', 'sastra-essential-addons-for-elementor' ),
 					'pro-os' => esc_html__( 'On Sale (Pro)', 'sastra-essential-addons-for-elementor' ),
 					'pro-us' => esc_html__( 'Upsell (Pro)', 'sastra-essential-addons-for-elementor' ),
-					'pro-cs' => esc_html__( 'Cross-sell (Pro)', 'sastra-essential-addons-for-elementor' ),
+					'pro-cs' => esc_html__( 'Cross-sell (Pro)', 'sastra-essential-addons-for-elementor' ),					
+					'pro-rp' => esc_html__( 'Related Product (Pro)', 'sastra-essential-addons-for-elementor' ),
 				],
+                'frontend_available' => true,
 			]
 		);
 	}
@@ -113,8 +117,9 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					'pro-rn' => esc_html__( 'Random (Pro)', 'sastra-essential-addons-for-elementor' ),
 				],
 				'condition' => [
-					'query_selection' => [ 'dynamic', 'onsale', 'featured', 'upsell', 'cross-sell' ],
+					'query_selection' => [ 'dynamic', 'onsale', 'featured', 'upsell', 'cross-sell','related-product' ],
 				],
+                'frontend_available' => true,
 			]
 		);
 	}
@@ -132,7 +137,8 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					'slider' => esc_html__( 'Slider / Carousel', 'sastra-essential-addons-for-elementor' ),
 					'pro-ms' => esc_html__( 'Masonry - Unlimited Height (Pro)', 'sastra-essential-addons-for-elementor' ),
 				],
-				'label_block' => true
+				'label_block' => true,
+                'frontend_available' => true,
 			]
 		);
 	}
@@ -163,7 +169,8 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'separator' => 'before',
 				'condition' => [
 					'layout_select' => [ 'fitRows', 'masonry', 'list' ],
-				]
+                ],
+                'frontend_available' => true,
 			]
 		);
 	}
@@ -208,6 +215,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'classes' => 'tmpcoder-pro-control',
 				'condition' => [
 					'layout_select!' => 'slider',
+				
 				]
 			]
 		);
@@ -266,7 +274,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'prefix_class' => 'tmpcoder-grid-slider-dots-',
 				'render_type' => 'template',
 				'condition' => [
-					'layout_slider_dots' => 'yes',
+					// 'layout_slider_dots' => 'yes',
 					'layout_select' => 'slider',
 				],
 			]
@@ -647,7 +655,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		);
 
 		// Upgrade to Pro Notice
-		tmpcoder_upgrade_pro_notice( $this, Controls_Manager::RAW_HTML, 'woo-grid', 'query_selection', ['pro-fr','pro-os','pro-us','pro-cs'] );
+		tmpcoder_upgrade_pro_notice( $this, Controls_Manager::RAW_HTML, 'woo-grid', 'query_selection', ['pro-fr','pro-os','pro-us','pro-cs','pro-rp'] );
 
 		$this->add_control_query_orderby();
 
@@ -697,7 +705,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'multiple' => true,
 				'label_block' => true,
 				'condition' => [
-					'query_selection!' => [ 'manual', 'onsale', 'current', 'upsell', 'cross-sell' ],
+					'query_selection!' => [ 'manual', 'onsale', 'current', 'upsell', 'cross-sell','related-product' ],
 				],
 			]
 		);
@@ -753,7 +761,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'dynamic' => [
 					'active' => true,
 				],
-				'default' => 'No Posts Found!',
+				'default' => 'No Products Found!',
 				'condition' => [
 					'query_selection' => [ 'dynamic', 'current' ],
 				]
@@ -1247,6 +1255,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'condition' => [
 					'layout_select' => 'slider',
 				],
+                'frontend_available' => true,
 			]
 		);
 
@@ -1311,10 +1320,10 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		$this->start_controls_section(
 			'section_grid_linked_products',
 			[
-				'label' => esc_html__( 'Upsell / Cross-sell Title', 'sastra-essential-addons-for-elementor' ),
+				'label' => esc_html__( 'Upsell / Cross-sell / Related Product Title', 'sastra-essential-addons-for-elementor' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
 				'condition' => [
-					'query_selection' => ['upsell', 'cross-sell'],
+					'query_selection' => ['upsell', 'cross-sell' , 'related-product'],
 					// 'layout_select!' => 'slider'
 				]
 			]
@@ -1330,7 +1339,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				],
 				'default' => 'You may be interested in...',
 				'condition' => [
-					'query_selection' => ['upsell', 'cross-sell'],
+					'query_selection' => ['upsell', 'cross-sell','related-product'],
 				]
 			]
 		);
@@ -2979,6 +2988,16 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			]
 		);
 
+        $this->add_control(
+			'section_grid_pagination_notice',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw' => 
+             		'<strong>Note:</strong> This widget pagination not worked in Theme Builder > Post/Product Single Layouts.',
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			]
+		);
+
 		$this->add_control_pagination_type();
 
 		// Upgrade to Pro Notice
@@ -4080,7 +4099,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-product-categories .inner-block a:hover' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-product-categories .tmpcoder-pointer-item:before' => 'background-color: {{VALUE}}',
@@ -4420,7 +4439,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-product-tags .inner-block a:hover' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-product-tags .tmpcoder-pointer-item:before' => 'background-color: {{VALUE}}',
@@ -4817,7 +4836,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'On Sale BG Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-status .inner-block > .tmpcoder-woo-onsale' => 'background-color: {{VALUE}}',
 				],
@@ -4854,7 +4873,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Featured BG Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-status .inner-block > .tmpcoder-woo-featured' => 'background-color: {{VALUE}}',
 				],
@@ -5480,7 +5499,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-add-to-cart .inner-block a:hover' => 'color: {{VALUE}}',
 				],
@@ -5506,7 +5525,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Border Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-add-to-cart .inner-block a:hover' => 'border-color: {{VALUE}}',
 				]
@@ -6771,7 +6790,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-sep-style-2 .inner-block > span' => 'border-bottom-color: {{VALUE}}',
 				],
@@ -6917,7 +6936,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-slider-arrow' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-grid-slider-arrow svg' => 'fill: {{VALUE}};',
@@ -6962,7 +6981,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-slider-arrow:hover' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-grid-slider-arrow:hover svg' => 'fill: {{VALUE}};',
@@ -7179,7 +7198,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-slider-dots .slick-active .tmpcoder-grid-slider-dot' => 'background-color: {{VALUE}}',
 				],
@@ -7373,11 +7392,11 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_linked_products',
 			[
-				'label' => esc_html__( 'Upsell / Cross-sell Title', 'sastra-essential-addons-for-elementor' ),
+				'label' => esc_html__( 'Upsell / Cross-sell / Related Product Title', 'sastra-essential-addons-for-elementor' ),
 				'tab' => Controls_Manager::TAB_STYLE,
 				'show_label' => false,
 				'condition' => [
-					'query_selection' => ['upsell', 'cross-sell'],
+					'query_selection' => ['upsell', 'cross-sell','related-product'],
 					// 'layout_select!' => 'slider'
 				]
 			]
@@ -7593,7 +7612,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-filters li > a:hover' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-filters li > span:hover' => 'background-color: {{VALUE}}',
@@ -7875,7 +7894,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-pagination a' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-pagination > div > span' => 'background-color: {{VALUE}}',
@@ -7912,7 +7931,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Loader Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-double-bounce .tmpcoder-child' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-wave .tmpcoder-rect' => 'background-color: {{VALUE}}',
@@ -7968,7 +7987,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-pagination a:hover' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-pagination > div > span:not(.tmpcoder-disabled-arrow):hover' => 'background-color: {{VALUE}}',
@@ -8272,7 +8291,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-protected' => 'background-color: {{VALUE}}',
 				]
@@ -8331,11 +8350,9 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 	public function get_max_num_pages( $settings ) {
 		$query = new \WP_Query( $this->get_main_query_args() );
 		$max_num_pages = intval( ceil( $query->max_num_pages ) );
-
 		// Reset
 		wp_reset_postdata();
 
-		// $max_num_pages
 		return $max_num_pages;
 	}
 
@@ -8368,12 +8385,26 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		
 		$offset = ( $paged - 1 ) * $query_posts_per_page + $settings[ 'query_offset' ];
 
+		$ids_array = '';
+
+		if ($settings['query_exclude_products']) {
+			
+			$slug_args = [
+			    'post_type'      => 'product',
+			    'posts_per_page' => -1,
+			    'post_name__in'  => $settings[ 'query_exclude_products' ],
+			    'fields'         => 'ids' 
+			];
+			
+			$ids_array = get_posts( $slug_args );
+		}
+
 		// Dynamic
 		$args = [
 			'post_type' => 'product',
 			'tax_query' => $this->get_tax_query_args(),
 			'meta_query' => $this->get_meta_query_args(),
-			'post__not_in' => $settings[ 'query_exclude_products' ],
+			'post__not_in' => $ids_array,
 			'posts_per_page' => $settings['query_posts_per_page'],
 			'orderby' => 'date',
 			'paged' => $paged,
@@ -8420,7 +8451,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			$meta_query = WC()->query->get_meta_query();
 	
 			$this->my_upsells = $product->get_upsell_ids();
-			
+
 			if ( !empty($this->my_upsells) ) {
 				$args = array(
 					'post_type' => 'product',
@@ -8430,14 +8461,58 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					'posts_per_page' => $settings['query_posts_per_page'],
 					'orderby' => 'post__in',
 					'order' => $settings['order_direction'],
-					'paged' => $paged,
+					'paged' => 2,
 					'post__in' => $this->my_upsells,
 					'meta_query' => $meta_query
 				);
+				
+			} else {
+				$args['post_type'] = ['none'];
+			}
+			
+		}
+		if ( 'related-product' === $settings['query_selection'] ) {
+			// Get Product cat id 
+			global $product;
+			if ( ! $product ) {
+				return;
+			}
+			$current_product_id = $product->get_id();
+
+			$cats_array = array();
+			$terms = wp_get_post_terms( $product->get_id(), 'product_cat' );
+			foreach ( $terms as $term ) {
+				$children = get_term_children( $term->term_id, 'product_cat' );
+				if ( !sizeof( $children ) )
+				$cats_array[] = $term->term_id;
+			  }			  
+			$meta_query = WC()->query->get_meta_query();
+			$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+
+			if ( !empty($cats_array) ) {
+				$args = array(
+					'post_type' => 'product',
+					'post__not_in' => array( $current_product_id ),
+					'ignore_sticky_posts' => 1,
+					// 'no_found_rows' => false,
+					'posts_per_page' => $settings['query_posts_per_page'],
+					'orderby' => 'post__in',
+					'order' => $settings['order_direction'],
+					'paged'      => $paged,
+					'meta_query' => $meta_query,
+					'tax_query' => array(
+						array(
+							'taxonomy' => 'product_cat',
+							'field' => 'id',
+							'terms' => $cats_array,
+						),
+					),
+				);		
 			} else {
 				$args['post_type'] = ['none'];
 			}
 		}
+
 
 		if ( 'cross-sell' === $settings['query_selection'] ) {
 			// Get Product
@@ -8540,7 +8615,8 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 			$args = [
 				'post_type' => 'product',
-				'post__in' => $post_ids,
+				// 'post__in' => $post_ids,
+				'post_name__in' => $post_ids,
 				'posts_per_page' => $settings['query_posts_per_page'],
 				'orderby' => $settings[ 'query_randomize' ],
 				'paged' => $paged,
@@ -8553,11 +8629,11 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 			// Products Per Page
 			if ( is_product_category() ) {
-				$posts_per_page = intval(get_option('tmpcoder_woo_shop_cat_ppp', 6));
+				$posts_per_page = intval(tmpcoder_get_settings('tmpcoder_woo_shop_cat_ppp', 6));
 			} elseif ( is_product_tag() ) {
-				$posts_per_page = intval(get_option('tmpcoder_woo_shop_tag_ppp', 6));
+				$posts_per_page = intval(tmpcoder_get_settings('tmpcoder_woo_shop_tag_ppp', 6));
 			} else {
-				$posts_per_page = intval(get_option('tmpcoder_woo_shop_ppp', 6));
+				$posts_per_page = intval(tmpcoder_get_settings('tmpcoder_woo_shop_ppp', 6));
 			}
 
 			$args = $wp_query->query_vars;
@@ -8580,11 +8656,11 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				$args['orderby']  = 'meta_value_num';
 			} elseif ( 'price' === $_GET['orderby'] ) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$args['meta_key'] = '_price';
-				$args['order'] = $settings['order_direction'];
+				$args['order'] = 'ASC';
 				$args['orderby']  = 'meta_value_num';
 			} elseif ( 'price-desc' === $_GET['orderby'] ) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$args['meta_key'] = '_price';
-				$args['order'] = $settings['order_direction'];
+				$args['order'] = 'DESC';
 				$args['orderby']  = 'meta_value_num';
 			} elseif ( 'random' === $_GET['orderby'] ) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$args['orderby']  = 'rand';
@@ -8592,10 +8668,10 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				$args['orderby']  = 'date';
 			} else if ( 'title' === $_GET['orderby'] ){// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$args['orderby']  = 'title';
-				$args['order'] = $settings['order_direction'];
+				$args['order'] = 'ASC';
 			} else if ( 'title-desc' === $_GET['orderby'] ) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$args['orderby']  = 'title';
-				$args['order'] = $settings['order_direction'];
+				$args['order'] = 'DESC';
 			} else {
 				$args['order'] = $settings['order_direction'];
 				$args['orderby']  = 'menu_order';
@@ -8650,7 +8726,8 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					'operator' => 'IN',
 					'include_children' => true, // test this needed or not for hierarchy
 				]);
-			}
+			} 
+
 		// Grid Query
 		} else {
 			$settings = $this->get_settings();
@@ -8684,12 +8761,13 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					if ( ! empty($settings[ 'query_taxonomy_'. $tax ]) ) {
 						array_push( $tax_query, [
 							'taxonomy' => $tax,
-							'field' => 'id',
+							'field' => 'slug',
 							'terms' => $settings[ 'query_taxonomy_'. $tax ]
 						] );
 					}
 				}
 			}
+	
 		}
 
 		// Filter by rating.
@@ -8828,7 +8906,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		if ( has_post_thumbnail() ) {
 			echo '<div class="tmpcoder-grid-image-wrap" data-src="'. esc_url( $src ) .'"  data-img-on-hover="'. esc_attr($settings['secondary_img_on_hover']) .'" data-src-secondary="'. esc_url( $src2 ) .'">';
 				echo '<img src="'. esc_url( $src ) .'" alt="'. esc_attr( $alt ) .'" class="tmpcoder-anim-timing-'. esc_attr($settings[ 'image_effects_animation_timing']) .'">';
-				if ( 'yes' == $settings['secondary_img_on_hover'] ) {
+				if ( 'yes' == $settings['secondary_img_on_hover'] && !empty($src2)) {
 					echo '<img src="'. esc_url( $src2 ) . '" alt="'. esc_attr( $alt ) .'" class="tmpcoder-hidden-img tmpcoder-anim-timing-'. esc_attr($settings[ 'image_effects_animation_timing']) .'">';
 				}
 			echo '</div>';
@@ -8852,7 +8930,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 	public function render_product_title( $settings, $class ) {
 		$title_pointer = ! tmpcoder_is_availble() ? 'none' : $this->get_settings()['title_pointer'];
 		$title_pointer_animation = ! tmpcoder_is_availble() ? 'fade' : $this->get_settings()['title_pointer_animation'];
-		$pointer_item_class = (isset($this->get_settings()['title_pointer']) && 'none' !== $this->get_settings()['title_pointer']) ? 'class="tmpcoder-pointer-item"' : '';
+		$pointer_item_class = (isset($this->get_settings()['title_pointer']) && 'none' !== $this->get_settings()['title_pointer']) ? 'class=tmpcoder-pointer-item' : '';
 		$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
 
 		$class .= ' tmpcoder-pointer-'. $title_pointer;
@@ -8897,7 +8975,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		// Pointer Class
 		$categories_pointer = ! tmpcoder_is_availble() ? 'none' : $this->get_settings()['categories_pointer'];
 		$categories_pointer_animation = ! tmpcoder_is_availble() ? 'fade' : $this->get_settings()['categories_pointer_animation'];
-		$pointer_item_class = (isset($this->get_settings()['categories_pointer']) && 'none' !== $this->get_settings()['categories_pointer']) ? 'class="tmpcoder-pointer-item"' : '';
+		$pointer_item_class = (isset($this->get_settings()['categories_pointer']) && 'none' !== $this->get_settings()['categories_pointer']) ? 'class=tmpcoder-pointer-item' : '';
 
 		$class .= ' tmpcoder-pointer-'. $categories_pointer;
 		$class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $categories_pointer_animation;
@@ -8915,7 +8993,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 
 					echo '<span class="tmpcoder-grid-extra-icon-left">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html());
 					echo '</span>';
 				}
 
@@ -8935,7 +9013,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 
 					echo '<span class="tmpcoder-grid-extra-icon-right">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html());
 					echo '</span>';
 				}
 				// Text: After
@@ -8954,7 +9032,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		// Pointer Class
 		$tags_pointer = ! tmpcoder_is_availble() ? 'none' : $this->get_settings()['tags_pointer'];
 		$tags_pointer_animation = ! tmpcoder_is_availble() ? 'fade' : $this->get_settings()['tags_pointer_animation'];
-		$pointer_item_class = (isset($this->get_settings()['tags_pointer']) && 'none' !== $this->get_settings()['tags_pointer']) ? 'class="tmpcoder-pointer-item"' : '';
+		$pointer_item_class = (isset($this->get_settings()['tags_pointer']) && 'none' !== $this->get_settings()['tags_pointer']) ? 'class=tmpcoder-pointer-item' : '';
 
 		$class .= ' tmpcoder-pointer-'. $tags_pointer;
 		$class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $tags_pointer_animation;
@@ -8972,7 +9050,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 
 					echo '<span class="tmpcoder-grid-extra-icon-left">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html());
 					echo '</span>';
 				}
 
@@ -8992,7 +9070,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 
 					echo '<span class="tmpcoder-grid-extra-icon-right">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html());
 					echo '</span>';
 				}
 				// Text: After
@@ -9222,10 +9300,9 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				echo wp_kses_post(apply_filters( 'woocommerce_loop_add_to_cart_link', $button_HTML, $product ));
 			} else {
 				// Button HTML
-				echo wp_kses_post('<a '. implode( ' ', $attributes ) .'><span>'. $button_HTML .'</span></a>');
+				echo wp_kses('<a '. implode( ' ', $attributes ) .'><span>'. $button_HTML .'</span></a>', tmpcoder_wp_kses_allowed_html() );
 			}
 		
-
 			echo '</div>';
 		echo '</div>';
 	}
@@ -9258,7 +9335,12 @@ class TMPCODER_Woo_Grid extends Widget_Base {
         $user_id = get_current_user_id();
 		
 		if ($user_id > 0) {
-			$wishlist = get_user_meta( get_current_user_id(), 'tmpcoder_wishlist', true );
+			if (is_multisite()) {
+	            $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+	        } else {
+	            $wishlist_key = 'tmpcoder_wishlist';
+	        }
+			$wishlist = get_user_meta( get_current_user_id(), $wishlist_key, true );
 		} else {
 			$wishlist = $this->get_wishlist_from_cookie();
 		}
@@ -9273,11 +9355,11 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 		$wishlist_attributes = [
 			'data-wishlist-url' => get_option('tmpcoder_wishlist_page') ? get_option('tmpcoder_wishlist_page') : '',
-			'data-atw-popup="'. $settings['element_show_added_to_wishlist_popup']  .'"',
-			'data-atw-animation="'. $popup_notification_animation  .'"',
-			'data-atw-fade-out-in="'. $popup_notification_fade_out_in  .'"',
-			'data-atw-animation-time="'. $popup_notification_animation_duration  .'"',
-			'data-open-in-new-tab="'. $settings['element_open_links_in_new_tab'] .'"'
+			'data-atw-popup='. $settings['element_show_added_to_wishlist_popup'],
+			'data-atw-animation='. $popup_notification_animation,
+			'data-atw-fade-out-in='. $popup_notification_fade_out_in,
+			'data-atw-animation-time='. $popup_notification_animation_duration,
+			'data-open-in-new-tab='. $settings['element_open_links_in_new_tab']
 		];
 
 		$button_HTML = '';
@@ -9297,8 +9379,8 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		if ( 'yes' === $settings['show_text'] ) {
 			$add_to_wishlist_content .= ' <span>'. esc_html($settings['add_to_wishlist_text']) .'</span>';
 		} else {
-			$button_add_title = 'title="'. esc_attr($settings['add_to_wishlist_text']) .'"';
-			$button_remove_title = 'title="'. esc_attr($settings['remove_from_wishlist_text']) .'"';
+			$button_add_title = 'title='. esc_attr($settings['add_to_wishlist_text']);
+			$button_remove_title = 'title='. esc_attr($settings['remove_from_wishlist_text']);
 		}
 
 		if ( 'yes' === $settings['show_text'] ) {
@@ -9312,7 +9394,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			$add_button_hidden = in_array( $product->get_id(), $wishlist ) ? 'tmpcoder-button-hidden' : '';
 		
 			// '. implode( ' ', $wishlist_attributes ) .'
-			echo '<button class="tmpcoder-wishlist-add '. esc_attr($add_button_hidden) .'" '. esc_attr($button_add_title) .' data-product-id="' . esc_attr($product->get_id()) . '"'. ' ' . esc_attr(implode( ' ', $wishlist_attributes )) .' >'. wp_kses_post($add_to_wishlist_content) .'</button>';
+			echo '<button class="tmpcoder-wishlist-add '. esc_attr($add_button_hidden) .'" '. esc_attr($button_add_title) .' data-product-id=' . esc_attr($product->get_id()) . ''. ' ' . esc_attr(implode( ' ', $wishlist_attributes )) .' >'. wp_kses_post($add_to_wishlist_content) .'</button>';
 			echo '<button class="tmpcoder-wishlist-remove '. esc_attr($remove_button_hidden) .'" '. esc_attr($button_remove_title) .' data-product-id="' . esc_attr($product->get_id()) . '">'. wp_kses_post($remove_from_wishlist_content) .'</button>';
 
 			echo '</div>';
@@ -9347,7 +9429,12 @@ class TMPCODER_Woo_Grid extends Widget_Base {
         $user_id = get_current_user_id();
 		
 		if ($user_id > 0) {
-			$compare = get_user_meta(  $user_id, 'tmpcoder_compare', true );
+			if (is_multisite()) {
+		        $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+		    } else {
+		        $compare_key = 'tmpcoder_compare';
+		    }
+			$compare = get_user_meta(  $user_id, $compare_key, true );
 		
 			if ( ! $compare ) {
 				$compare = array();
@@ -9362,11 +9449,11 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 		$compare_attributes = [
 			'data-compare-url' => get_option('tmpcoder_compare_page') ? get_option('tmpcoder_compare_page') : '',
-			'data-atcompare-popup="'. $settings['element_show_added_to_compare_popup']  .'"',
-			'data-atcompare-animation="'. $popup_notification_animation  .'"',
-			'data-atcompare-fade-out-in="'. $popup_notification_fade_out_in  .'"',
-			'data-atcompare-animation-time="'. $popup_notification_animation_duration  .'"',
-			'data-open-in-new-tab="'. $settings['element_open_links_in_new_tab'] .'"'
+			'data-atcompare-popup='. $settings['element_show_added_to_compare_popup']  .'',
+			'data-atcompare-animation='. $popup_notification_animation  .'',
+			'data-atcompare-fade-out-in='. $popup_notification_fade_out_in  .'',
+			'data-atcompare-animation-time='. $popup_notification_animation_duration  .'',
+			'data-open-in-new-tab='. $settings['element_open_links_in_new_tab'] .''
 		];
 
 		$button_HTML = '';
@@ -9386,8 +9473,8 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		if ( 'yes' === $settings['show_text'] ) {
 			$add_to_compare_content .= ' <span>'. esc_html($settings['add_to_compare_text']) .'</span>';
 		} else {
-			$button_add_title = 'title="'. esc_attr($settings['add_to_compare_text']) .'"';
-			$button_remove_title = 'title="'. esc_attr($settings['remove_from_compare_text']) .'"';
+			$button_add_title = 'title='. $settings['add_to_compare_text'].'';
+			$button_remove_title = 'title='. esc_attr($settings['remove_from_compare_text']) .'';
 		}
 
 		if ( 'yes' === $settings['show_text'] ) {
@@ -9400,7 +9487,6 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			$remove_button_hidden = !in_array( $product->get_id(), $compare ) ? 'tmpcoder-button-hidden' : '';
 			$add_button_hidden = in_array( $product->get_id(), $compare ) ? 'tmpcoder-button-hidden' : '';
 		
-			// '. implode( ' ', $compare_attributes ) .'
 			echo '<button class="tmpcoder-compare-add '. esc_attr($add_button_hidden) .'" '. esc_attr($button_add_title) .' data-product-id="' . esc_attr($product->get_id()) . '"'. ' ' . esc_attr(implode( ' ', $compare_attributes )) .' >'. wp_kses_post($add_to_compare_content) .'</button>';
 			echo '<button class="tmpcoder-compare-remove '. esc_attr($remove_button_hidden) .'" '. esc_attr($button_remove_title) .' data-product-id="' . esc_attr($product->get_id()) . '">'. wp_kses_post($remove_from_compare_content) .'</button>';
 
@@ -10015,7 +10101,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 					    		echo '<span>'. esc_html($settings['pagination_last_text']) .'</span>';
 					    		echo wp_kses(tmpcoder_get_icon( $settings['pagination_fl_icon'], 'right' ), tmpcoder_wp_kses_allowed_html());
 					    	echo '</span>';
-				    	}
+				    	} 
 				    }
 
 				    echo '</div>';
@@ -10269,7 +10355,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 		$post_index = 0;
 
-		if ( ('upsell' === $settings['query_selection'] && '' !== $settings['grid_linked_products_heading']) || ('cross-sell' === $settings['query_selection'] && '' !== $settings['grid_linked_products_heading']) ) {
+		if ( ('upsell' === $settings['query_selection'] && '' !== $settings['grid_linked_products_heading']) || ('cross-sell' === $settings['query_selection'])  && '' !== $settings['grid_linked_products_heading'] || ('related-product' === $settings['query_selection'])  && '' !== $settings['grid_linked_products_heading']) {
 			echo '<div class="tmpcoder-grid-linked-products-heading">';
 				echo '<'. tag_escape($settings['grid_linked_products_heading_tag']) .'>'. esc_html( $settings['grid_linked_products_heading'] ) .'</'. tag_escape($settings['grid_linked_products_heading_tag']) .'>';
 			echo '</div>';
@@ -10278,7 +10364,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		// Grid Settings
 		if ( 'slider' !== $settings['layout_select'] ) {
 			
-			if ( 'upsell' !== $settings['query_selection'] && 'cross-sell' !== $settings['query_selection'] ) {
+			if ( 'upsell' !== $settings['query_selection'] && 'cross-sell' !== $settings['query_selection'] && 'related-product' !== $settings['query_selection'] ) {
 				// Sort & Results
 				$this->render_grid_sorting( $settings, $posts );
 
@@ -10364,12 +10450,12 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				// Slider Dots
 				echo '<div class="tmpcoder-grid-slider-dots"></div>';
 			}
-		}
+		}	
+		
 
 
 		// Pagination
 		$this->render_grid_pagination( $settings );
-
 		// No Posts Found
 		else:
 

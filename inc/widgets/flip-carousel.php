@@ -409,7 +409,7 @@ class TMPCODER_Flip_Carousel extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .flipster__button' => 'background-color: {{VALUE}}',
 				],
@@ -781,7 +781,7 @@ class TMPCODER_Flip_Carousel extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .flipster__nav__item:hover' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .flipster__nav__item--current' => 'background-color: {{VALUE}} !important',

@@ -376,21 +376,5 @@ class TMPCODER_Breadcrumb  extends Widget_Base{
         </div>
 
         <?php
-    }
-
-    protected function content_template(){
-        ?>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="page-banner text-center wow fadeInUp">
-                    <h1 class="sub-banner-title"><?php echo wp_kses(get_the_title(get_queried_object_id()), ['span','label','a']); ?></h1>
-                    <ul>
-                        <?php tmpcoder_breadcrumb(); ?> 
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <?php
-    }
-    
+    }    
 }

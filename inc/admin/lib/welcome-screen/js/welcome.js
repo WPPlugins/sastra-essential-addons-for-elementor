@@ -91,11 +91,48 @@ var welcomeScreenFunctions = {
         })
       }
     });
+  },
+
+  upgradeProNotice: function(){
+    jQuery('.tmpcoder-upgrade-pro-notice .tmpcoder-upgrade-pro-notice-dismiss').click( function(e) {
+
+        jQuery( ".tmpcoder-upgrade-pro-notice" ).slideUp( 700, function() {
+          jQuery(".tmpcoder-upgrade-pro-notice").remove();
+        });
+
+        var action = 'tmpcoder_upgrade_pro_notice_dismiss';
+        var _nonce_key = welcomeScreen.ajax_nonce;
+        var activate_pro_notice = jQuery(this).hasClass('activate-pro-notice');
+
+        jQuery.ajax({
+          url:welcomeScreen.ajax_url,
+            type: 'POST',
+            data: {
+                action: action,
+                nonce: _nonce_key,
+                activate_pro_notice: activate_pro_notice,
+            },
+        })
+        .done( function( response ) {
+
+            if (response.success == true)
+            {
+              console.log('Notice dismissed');   
+            }
+            else
+            {
+              console.log('Failed to dismiss notice');    
+            }
+        })
+        .fail( function( error ) {
+            console.log(error);
+        })
+    });
   }
 };
 
 jQuery( document ).ready( function() {
   welcomeScreenFunctions.desabledUnusedWidget();
   welcomeScreenFunctions.setGlobalFonts();
+  welcomeScreenFunctions.upgradeProNotice();
 });
-

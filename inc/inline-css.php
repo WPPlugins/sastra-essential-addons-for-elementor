@@ -101,6 +101,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		}
 		.elementor-button-wrapper .elementor-button,
 		.elementor-widget-tmpcoder-button .tmpcoder-button,
+		
 		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
 		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b {
 			color:var(--button-text-color); 
@@ -120,6 +121,13 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  	letter-spacing:var(--button-letter-spacing); 
 		  	border-radius:var(--button-border-radius); 
 		  	padding-top:var(--button-padding-top);
+		  	padding-right:var(--button-padding-right);
+		  	padding-left:var(--button-padding-left);
+		  	padding-bottom:var(--button-padding-bottom);
+		}
+		.elementor-widget-tmpcoder-button .tmpcoder-button:after
+		{
+			padding-top:var(--button-padding-top);
 		  	padding-right:var(--button-padding-right);
 		  	padding-left:var(--button-padding-left);
 		  	padding-bottom:var(--button-padding-bottom);
@@ -145,7 +153,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 			background-color: unset;
 		}
 		.elementor-button-wrapper .elementor-button:hover,
-		.elementor-widget-tmpcoder-button .tmpcoder-button:hover ,
+		.elementor-widget-tmpcoder-button .tmpcoder-button:hover ,		
 		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a:hover,
 		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-b:hover {
 			background-color:var(--theme-button-background-hover);  
@@ -156,6 +164,9 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		  	border-right-width:var(--button-border-hover-right);
 		  	border-bottom-width:var(--button-border-hover-bottom);
 		  	border-left-width:var(--button-border-hover-left);
+		}
+		.elementor-widget-tmpcoder-button .tmpcoder-button:hover:after{
+
 		}
 		.elementor-widget-tmpcoder-button .tmpcoder-button:hover .tmpcoder-button-icon{
 			fill:var(--button-text-hover-color);

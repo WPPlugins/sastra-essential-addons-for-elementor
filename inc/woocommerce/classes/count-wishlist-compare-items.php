@@ -54,7 +54,12 @@ class TMPCODER_Count_Wishlist_Compare_Items {
         $user_id = get_current_user_id();
         
         if ($user_id > 0) {
-            $wishlist = get_user_meta($user_id, 'tmpcoder_wishlist', true);
+            if (is_multisite()) {
+                $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+            } else {
+                $wishlist_key = 'tmpcoder_wishlist';
+            }
+            $wishlist = get_user_meta($user_id, $wishlist_key, true);
             if (!$wishlist) {
                 $wishlist = array();
             }
@@ -105,7 +110,12 @@ class TMPCODER_Count_Wishlist_Compare_Items {
         $user_id = get_current_user_id();
         
         if ($user_id > 0) {
-            $compare = get_user_meta($user_id, 'tmpcoder_compare', true);
+            if (is_multisite()) {
+                $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+            } else {
+                $compare_key = 'tmpcoder_compare';
+            }
+            $compare = get_user_meta($user_id, $compare_key, true);
             if (!$compare) {
                 $compare = array();
             }
@@ -142,7 +152,12 @@ class TMPCODER_Count_Wishlist_Compare_Items {
         ];
 
 		if ($user_id > 0) {
-			$compare = get_user_meta( get_current_user_id(), 'tmpcoder_compare', true );
+            if (is_multisite()) {
+                $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+            } else {
+                $compare_key = 'tmpcoder_compare';
+            }
+			$compare = get_user_meta( get_current_user_id(), $compare_key, true );
 		
 			if ( ! $compare ) {
 				$compare = array();
@@ -226,7 +241,7 @@ class TMPCODER_Count_Wishlist_Compare_Items {
                             break;
                         case 'text':
                             if( in_array(strtolower($row['label']), ['description', 'sku']) ) {
-                                echo esc_html($product->get_data()[strtolower($row['label'])]);
+                                echo wp_kses_post($product->get_data()[strtolower($row['label'])]);
                             } else if ( strtolower($row['label']) == 'name' ) {
                                 echo wp_kses_post('<a class="tmpcoder-compare-product-name" href="' . $product->get_permalink() . '">'. esc_html($product->get_data()[strtolower($row['label'])]) .'</a>');
 							} else if ( strtolower($row['label']) == 'price' ) {

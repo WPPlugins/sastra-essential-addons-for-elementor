@@ -407,7 +407,7 @@ class TMPCODER_Woo_Add_To_Cart extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-add-to-cart .qty-label:hover' => 'color: {{VALUE}}',
 				],
@@ -625,7 +625,7 @@ class TMPCODER_Woo_Add_To_Cart extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					
 					// '{{WRAPPER}} .tmpcoder-product-add-to-cart .tmpcoder-quantity-wrapper i:hover' => 'color: {{VALUE}}',
@@ -1202,7 +1202,7 @@ class TMPCODER_Woo_Add_To_Cart extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-add-to-cart .single_add_to_cart_button' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-product-add-to-cart a.added_to_cart' => 'background-color: {{VALUE}}',
@@ -2387,7 +2387,7 @@ class TMPCODER_Woo_Add_To_Cart extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .woocommerce-variation-price span' => 'color: {{VALUE}}'
 				],
@@ -2460,7 +2460,7 @@ class TMPCODER_Woo_Add_To_Cart extends Widget_Base {
 			[
 				'label'  => esc_html__( 'In Stock Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .woocommerce-variation-availability p.stock' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .woocommerce-variation-availability p.in-stock' => 'color: {{VALUE}}',

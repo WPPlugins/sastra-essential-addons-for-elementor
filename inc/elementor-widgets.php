@@ -66,7 +66,7 @@ if ( !class_exists('TemplatesWidgetRegister') ){
         
             add_action('elementor/widgets/register', [$this, 'tmpcoder_register_widgets'], 99);
 
-            add_action( 'wp_enqueue_scripts', [$this,'tmpcoder_enqueue_scripts'], 998 );
+            add_action( 'wp_enqueue_scripts', [$this, 'tmpcoder_enqueue_scripts'], 998 );
 
             add_action( 'elementor/controls/controls_registered', [ $this, 'register_custom_control' ] );
 
@@ -315,6 +315,11 @@ if ( !class_exists('TemplatesWidgetRegister') ){
 
             wp_enqueue_script( 'tmpcoder-lightgallery-js', TMPCODER_PLUGIN_URI . 'assets/grid-widgets/lib/lightgallery/lightgallery'.tmpcoder_script_suffix().'.js', [ 'jquery' ], tmpcoder_get_plugin_version(), true );
 
+            $get_reg_settins = get_option('tmpcoder_video_settings_options');
+            if ( !empty($get_reg_settins) ){
+                wp_enqueue_script( 'tmpcoder-player-vimeo-js', 'https://player.vimeo.com/api/player.js', '', tmpcoder_get_plugin_version(), true );
+            }
+
             /* Post/Product Style & Script End */
 
             // Posts Timeline
@@ -360,6 +365,8 @@ if ( !class_exists('TemplatesWidgetRegister') ){
                 'ajax_url' => admin_url( 'admin-ajax.php' ),
                 'resturl' => get_rest_url() . 'tmpcoderaddons/v1',
                 'nonce' => wp_create_nonce('sastra-addons'),
+                'addedToCartText' => esc_html__('was added to cart', 'sastra-essential-addons-for-elementor'),
+                'viewCart' => esc_html__('View Cart', 'sastra-essential-addons-for-elementor'),
                 'comparePageID' => get_option('tmpcoder_compare_page'),
                 'comparePageURL' => get_permalink(get_option('tmpcoder_compare_page')),
                 'wishlistPageID' => get_option('tmpcoder_wishlist_page'),

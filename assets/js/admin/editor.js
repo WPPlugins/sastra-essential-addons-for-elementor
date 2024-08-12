@@ -12,7 +12,9 @@
 			sectionClass = attrClass.substring( firstIndex, lastIndex );
 
 			setTimeout( function() {
-				$( '#elementor-panel-content-wrapper' ).scrollTop( $('.'+ sectionClass).offset().top - 100 );
+                if ( $('.'+ sectionClass).length != 0 ){
+				    $( '#elementor-panel-content-wrapper' ).scrollTop( $('.'+ sectionClass).offset().top - 100 );
+                }
 			}, 10 );
 		});
 
@@ -428,6 +430,12 @@
     $(document).on('change focus', '.elementor-control-cf7_templates [data-setting="cf7_templates"]', function(){
         $('.elementor-control-cf7_templates_label [data-setting="cf7_templates_label"]').val( $(this).find(":selected").text() );
     });
+
+ 	$(document).on('change focus', '.elementor-control-query_tax_selection [data-setting="query_tax_selection"]', function(){
+        $('.elementor-control-query_exclude_cats .elementor-control-type-tmpcoder-ajaxselect2').attr('data-query-slug', $('.elementor-control-query_tax_selection [data-setting="query_tax_selection"]').val());
+    });
+
+	$('.elementor-control-query_exclude_cats .elementor-control-type-tmpcoder-ajaxselect2').attr('data-query-slug', $(this).val());
 
 }( jQuery ) );
 

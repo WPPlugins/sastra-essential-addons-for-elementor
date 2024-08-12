@@ -390,8 +390,8 @@ class TMPCODER_Data_Table extends Widget_Base {
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'default' => '#fff',
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} i' => 'color: {{VALUE}}',
-					'{{WRAPPER}} {{CURRENT_ITEM}} svg' => 'fill: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .tmpcoder-header-icon i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} {{CURRENT_ITEM}} .tmpcoder-header-icon svg' => 'fill: {{VALUE}}'
 				],
 				'condition' => [
 					'header_icon' => 'yes',
@@ -653,22 +653,22 @@ class TMPCODER_Data_Table extends Widget_Base {
 					]
 				],
 				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'default' => [
-					'size' => 100,
-					'unit' => 'px'
-				],
-				'desktop_default' => [
-					'size' => 100,
-					'unit' => '%',
-				],
-				'tablet_default' => [
-					'size' => 100,
-					'unit' => '%',
-				],
-				'mobile_default' => [
-					'size' => 100,
-					'unit' => '%',
-				],
+				// 'default' => [
+				// 	'size' => 100,
+				// 	'unit' => 'px'
+				// ],
+				// 'desktop_default' => [
+				// 	'size' => 100,
+				// 	'unit' => '%',
+				// ],
+				// 'tablet_default' => [
+				// 	'size' => 100,
+				// 	'unit' => '%',
+				// ],
+				// 'mobile_default' => [
+				// 	'size' => 100,
+				// 	'unit' => '%',
+				// ],
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} img' => 'width: {{SIZE}}{{UNIT}} !important; height: auto !important;',
 				],
@@ -1078,7 +1078,7 @@ class TMPCODER_Data_Table extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} tr th' => 'background-color: {{VALUE}}',
 				],
@@ -1112,7 +1112,7 @@ class TMPCODER_Data_Table extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} tr th:hover' => 'background-color: {{VALUE}}',
 				],
@@ -1658,7 +1658,7 @@ class TMPCODER_Data_Table extends Widget_Base {
 			if (str_contains($url_ext2['dirname'], 'docs.google.com/spreadsheets')) {
 				$url = $settings['table_insert_url']['url'];
 			}
-			echo wp_kses_post($this->tmpcoder_parse_csv_to_table($url, $settings, $custom_pagination, $sorting_icon ));
+			$this->tmpcoder_parse_csv_to_table($url, $settings, $custom_pagination, $sorting_icon );
 		} else {
 			echo '<p class="tmpcoder-no-csv-file-found">'. esc_html__('Please provide a CSV file.', 'sastra-essential-addons-for-elementor') .'</p>';
 		}
@@ -1707,6 +1707,8 @@ class TMPCODER_Data_Table extends Widget_Base {
 
         $allowed_tags = array_merge( $kses_defaults, $svg_args );
 
+        global $wp_filesystem;
+
         // Load the WordPress filesystem.
         if ( ! function_exists( 'WP_Filesystem' ) ) {
             require_once ABSPATH . '/wp-admin/includes/file.php';
@@ -1745,7 +1747,7 @@ class TMPCODER_Data_Table extends Widget_Base {
 		$oddEven = '';
 		$csvcontents = explode( "\n", $handle );
     
-        // Loop through each line in the CSV
+        // Loop through each line in the CSV	
         foreach ( $csvcontents as $line ) {
             // Skip empty lines
             if ( empty( $line ) ) {
@@ -1820,7 +1822,7 @@ class TMPCODER_Data_Table extends Widget_Base {
 
 	public function render_th_icon_or_image($item, $i) {
 		if ( $item['header_icon'] === 'yes' && $item['header_icon_type'] === 'icon' ) {
-			$header_icon = '<span style="display: inline-block; vertical-align: middle;">'. $this->render_th_icon($item) . '</span>';
+			$header_icon = '<span class="tmpcoder-header-icon" style="display: inline-block; vertical-align: middle;">'. $this->render_th_icon($item) . '</span>';
 		}
 
 		if( $item['header_icon'] == 'yes' && $item['header_icon_type'] == 'image' ) {
@@ -1844,7 +1846,7 @@ class TMPCODER_Data_Table extends Widget_Base {
 
 	public function render_td_icon_or_image($table_td, $j) {
 		if ( $table_td[$j]['icon'] === 'yes' && $table_td[$j]['icon_type'] == 'icon' ) {
-			$tbody_icon = '<span style="display: inline-block; vertical-align: middle;">'. $this->render_td_icon($table_td, $j) . '</span>';
+			$tbody_icon = '<span class="tbl-heading-icon" style="display: inline-block; vertical-align: middle;">'. $this->render_td_icon($table_td, $j) . '</span>';
 		}
 
 		if ( $table_td[$j]['icon'] == 'yes' && $table_td[$j]['icon_type'] == 'image' ) { 

@@ -744,7 +744,7 @@ class TMPCODER_Post_Info extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-post-info-taxonomy a' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-post-info-taxonomy > span:not(.tmpcoder-post-info-text)' => 'color: {{VALUE}}',
@@ -969,8 +969,8 @@ class TMPCODER_Post_Info extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#333333',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-post-info li:not(.tmpcoder-post-info-custom-field) i' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .tmpcoder-post-info li:not(.tmpcoder-post-info-custom-field) svg' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-post-info li i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-post-info li svg' => 'fill: {{VALUE}}',
 				],
 				'separator' => 'after'
 			]

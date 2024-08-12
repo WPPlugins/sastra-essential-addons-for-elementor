@@ -17,6 +17,7 @@ jQuery(document).on('click','.import-demo-content', function(e){
     window.elementor_file_url = jQuery(this).closest('.plugin-card-plugin').find('.elementor-file-url').attr('data-file');
     window.widget_file_url = jQuery(this).closest('.plugin-card-plugin').find('.widget-file-url').attr('data-file');
     window.revslider_file_url = jQuery(this).closest('.plugin-card-plugin').find('.revslider-file-url').attr('data-file');
+    window.tmpcoder_cpt_data = jQuery(this).closest('.plugin-card-plugin').find('.tmpcoder-cpt-data').attr('data-file');
 
     if (!widget_file_url)
     {
@@ -88,6 +89,10 @@ const install_require_plugins = function()
         if ( false === requiredPlugins['woocommerce'] ) {
             installPluginViaAjax('woocommerce');
         }
+
+        if ( false === requiredPlugins['advanced-custom-fields'] ) {
+            installPluginViaAjax('advanced-custom-fields');
+        }
     }
 }
 
@@ -132,7 +137,7 @@ const reset_posts = function()
             set_progress_value(progres,1);
             jQuery('[name="importlist[preparing_data]"').prop('checked', true);
             jQuery('#prepare-data-loader').addClass('hide-import-img-loader');
-            import_xml(xml_file_url);
+            import_xml(xml_file_url, false, tmpcoder_cpt_data);
         }
     })
     .fail( function( error ) {
@@ -144,7 +149,7 @@ const reset_posts = function()
  * Import Site XML Data.
 */
 
-const import_xml = function(file_url,is_retry=false) {
+const import_xml = function(file_url, is_retry=false, tmpcoder_cpt_data='') {
 
     var wxr_url    = file_url;
     var import_data_action  = 'tmpcoder-plugin-import-prepare-xml';
@@ -175,16 +180,16 @@ const import_xml = function(file_url,is_retry=false) {
             {
                 var progres = getRandomInt(31,50);
                 set_progress_value(progres,2);
-                tmpcoder_wxr_import(response.data.url,is_retry);
+                tmpcoder_wxr_import(response.data.url+'&tmpcoder_cpt_data='+tmpcoder_cpt_data,is_retry);
             }
         }
         else
         {
             if (response.data)
             {
-				window.onbeforeunload = null;
+                window.onbeforeunload = null;
                 message_text.html(response.data+ ' <a href="">Close popup</a>');
-				message_text.addClass('notice notice-error');
+                message_text.addClass('notice notice-error');
                 jQuery('#install-content-loader').remove();
                 reference.text(reference.attr('data-id'));
                 jQuery('.import-demo-content').removeAttr('style');            
@@ -338,9 +343,9 @@ const import_redux_options  = function(redux_file_url) {
         {
             if (response.data)
             {
-				window.onbeforeunload = null;
+                window.onbeforeunload = null;
                 message_text.html(response.data+ ' <a href="">Close popup</a>');
-				message_text.addClass('notice notice-error');
+                message_text.addClass('notice notice-error');
                 jQuery('#install-content-loader').remove();
                 reference.text(reference.attr('data-id'));
                 jQuery('.import-demo-content').removeAttr('style');
@@ -412,9 +417,9 @@ const import_elementor_options = function(elementor_file_url){
         {
             if (response.data)
             {
-				window.onbeforeunload = null;
+                window.onbeforeunload = null;
                 message_text.html(response.data+ ' <a href="">Close popup</a>');
-				message_text.addClass('notice notice-error');
+                message_text.addClass('notice notice-error');
                 jQuery('#install-content-loader').remove();
                 reference.text(reference.attr('data-id'));
                 jQuery('.import-demo-content').removeAttr('style');
@@ -471,9 +476,9 @@ const reset_widget_data = function(callback){
         {
             if (response.data)
             {
-				window.onbeforeunload = null;
+                window.onbeforeunload = null;
                 message_text.html(response.data+ ' <a href="">Close popup</a>');
-				message_text.addClass('notice notice-error');
+                message_text.addClass('notice notice-error');
                 jQuery('#install-content-loader').remove();
                 reference.text(reference.attr('data-id'));
                 jQuery('.import-demo-content').removeAttr('style');
@@ -535,9 +540,9 @@ const import_widget_data = function(widget_file_url){
         {
             if (response.data)
             {
-				window.onbeforeunload = null;
+                window.onbeforeunload = null;
                 message_text.html(response.data+ ' <a href="">Close popup</a>');
-				message_text.addClass('notice notice-error');
+                message_text.addClass('notice notice-error');
                 jQuery('#install-content-loader').remove();
                 reference.text(reference.attr('data-id'));
                 jQuery('.import-demo-content').removeAttr('style');

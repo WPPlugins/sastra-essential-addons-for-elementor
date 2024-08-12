@@ -8,6 +8,7 @@
         /* for (const pair of formdata.entries()) {
             console.log(`${pair[0]}, ${pair[1]}`);
         } */
+
         $.ajax({
             type: 'POST',
             data: formdata,
@@ -23,10 +24,10 @@
               if ( json.success ){
                 if ( json.data.type == 'invalid' ){
                     
-                    /* if ( parentRef.find('.tmpcoder-error').length > 0 ){
+                     if ( parentRef.find('.tmpcoder-error').length > 0 ){
                         parentRef.find('.tmpcoder-error').remove();
                     }
-                    parentRef.find('.reg-input-wrapper').after('<div class="tmpcoder-notice tmpcoder-error">'+ json.data.message + '</div>'); */
+                    parentRef.find('.reg-input-wrapper').after('<div class="tmpcoder-notice tmpcoder-error">'+ json.data.message + '</div>'); 
                     $("#tmpcoder-reg-tabs").load(location.href + " #tmpcoder-reg-tabs>*");
                 }
                 else if ( json.data.type == 'reset' ){

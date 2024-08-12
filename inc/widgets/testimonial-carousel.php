@@ -2221,7 +2221,7 @@ class TMPCODER_Testimonial_Carousel extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-testimonial-arrow' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-testimonial-arrow svg' => 'fill: {{VALUE}};',
@@ -2264,7 +2264,7 @@ class TMPCODER_Testimonial_Carousel extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-testimonial-arrow:hover' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-testimonial-arrow:hover svg' => 'fill: {{VALUE}};',
@@ -2499,15 +2499,15 @@ class TMPCODER_Testimonial_Carousel extends Widget_Base {
 		$this->end_controls_tabs();
 
 		$this->add_responsive_control(
-			'dots_size',
+			'slider_dots_width',
 			[
-				'label' => esc_html__( 'Size', 'sastra-essential-addons-for-elementor' ),
+				'label' => esc_html__( 'Box Width', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px' ],
+				'size_units' => ['px',],
 				'range' => [
 					'px' => [
-						'min' => 5,
-						'max' => 50,
+						'min' => 1,
+						'max' => 100,
 					],
 				],				
 				'default' => [
@@ -2515,12 +2515,58 @@ class TMPCODER_Testimonial_Carousel extends Widget_Base {
 					'size' => 7,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-testimonial-dot' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-testimonial-dot' => 'width: {{SIZE}}{{UNIT}};',
 				],
-				'render_type' => 'template',
 				'separator' => 'before',
+				'render_type' => 'template'
 			]
 		);
+
+		$this->add_responsive_control(
+			'slider_dots_height',
+			[
+				'label' => esc_html__( 'Box Height', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px',],
+				'range' => [
+					'px' => [
+						'min' => 1,
+						'max' => 100,
+					],
+				],				
+				'default' => [
+					'unit' => 'px',
+					'size' => 7,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-testimonial-dot' => 'height: {{SIZE}}{{UNIT}};',
+				],
+				'render_type' => 'template'
+			]
+		);
+		// $this->add_responsive_control(
+		// 	'dots_size',
+		// 	[
+		// 		'label' => esc_html__( 'Size', 'sastra-essential-addons-for-elementor' ),
+		// 		'type' => Controls_Manager::SLIDER,
+		// 		'size_units' => ['px' ],
+		// 		'range' => [
+		// 			'px' => [
+		// 				'min' => 5,
+		// 				'max' => 50,
+		// 			],
+		// 		],				
+		// 		'default' => [
+		// 			'unit' => 'px',
+		// 			'size' => 7,
+		// 		],
+		// 		'selectors' => [
+		// 			'{{WRAPPER}} .tmpcoder-testimonial-dot' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+		// 		],
+		// 		'render_type' => 'template',
+		// 		'separator' => 'before',
+		// 	]
+		// );
 
 		$this->add_control(
 			'dots_border_type',
@@ -2896,10 +2942,6 @@ class TMPCODER_Testimonial_Carousel extends Widget_Base {
 		</div>
 
 	<?php
-	}
-
-	function tmpcoder_is_availble(){
-		return false;
 	}
 
 	function tmpcoder_get_icon( $icon, $dir ) {

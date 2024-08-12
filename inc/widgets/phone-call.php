@@ -458,8 +458,8 @@ class TMPCODER_Phone_Call extends Widget_Base {
 				'step' => 0.1,
 				'default' => 0.3,
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-pc-btn' => 'transition:all{{VALUE}}s ease-in-out 0s;',
-					'{{WRAPPER}} .tmpcoder-pc-btn svg' => 'transition:all{{VALUE}}s ease-in-out 0s;',
+					'{{WRAPPER}} .tmpcoder-pc-btn' => 'transition:all {{VALUE}}s ease-in-out 0s;',
+					'{{WRAPPER}} .tmpcoder-pc-btn svg' => 'transition:all {{VALUE}}s ease-in-out 0s;',
 				],
 				'separator' => 'before',
 			]

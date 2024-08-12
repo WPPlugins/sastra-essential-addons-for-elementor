@@ -174,7 +174,7 @@ class TMPCODER_Product_Mini_Cart extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-mini-cart-wrap' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} #tmpcoder-mini-cart' => 'text-align: {{VALUE}};',
 				]
 			]
 		);
@@ -461,7 +461,7 @@ class TMPCODER_Product_Mini_Cart extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-mini-cart-icon-count' => 'background-color: {{VALUE}}',
 				]
@@ -620,11 +620,11 @@ class TMPCODER_Product_Mini_Cart extends Widget_Base {
 		$this->add_render_attribute(
 			'mini_cart_attributes',
 			[
-				'data-animation' => (tmpcoder_is_availble() && isset($settings['mini_cart_entrance_speed'])) ? $settings['mini_cart_entrance_speed'] : ''
+				'data-animation' => (tmpcoder_is_availble() && isset($settings['mini_cart_entrance_speed'])) ? esc_html($settings['mini_cart_entrance_speed'], 'sastra-essential-addons-for-elementor') : ''
 			]
 		);
 
-        echo '<div class="tmpcoder-mini-cart-wrap woocommerce"' . esc_attr($this->get_render_attribute_string( 'mini_cart_attributes' ), 'sastra-essential-addons-for-elementor') . '>';
+        echo '<div id="tmpcoder-mini-cart" class="tmpcoder-mini-cart-wrap woocommerce"' . wp_kses_post($this->get_render_attribute_string( 'mini_cart_attributes' ) ) . '>';
 			echo '<span class="tmpcoder-mini-cart-inner">';
 				$this->render_mini_cart_toggle($settings);
 				if ( 'none' !== $settings['mini_cart_style'] ) {

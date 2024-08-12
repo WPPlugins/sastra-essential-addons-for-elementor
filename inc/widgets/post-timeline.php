@@ -851,7 +851,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 					'body[data-elementor-device-mode=mobile] {{WRAPPER}} .tmpcoder-wrapper .tmpcoder-both-sided-timeline .tmpcoder-left-aligned .tmpcoder-data-wrap:after' => 'border-right-color: {{VALUE}} !important; border-left-color: transparent !important;',
 					'{{WRAPPER}} .tmpcoder-centered .tmpcoder-one-sided-timeline .tmpcoder-right-aligned-aligned .tmpcoder-data-wrap:after' => 'border-right-color: {{VALUE}} !important; border-left-color: transparent !important;',
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'condition' => [
 					'show_custom_styles' => 'yes'
 				]
@@ -885,7 +885,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-centered {{CURRENT_ITEM}} .tmpcoder-one-sided-timeline .tmpcoder-right-aligned .tmpcoder-data-wrap:after' => 'border-right-color: {{VALUE}} !important; border-left-color: transparent !important;',
 					'{{WRAPPER}} .tmpcoder-wrapper {{CURRENT_ITEM}} .tmpcoder-one-sided-timeline-left .tmpcoder-left-aligned .tmpcoder-data-wrap:after' => 'border-left-color: {{VALUE}} !important',
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'condition' => [
 					'show_custom_styles' => 'yes'
 				]
@@ -2290,7 +2290,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 				'condition' => [
 					'timeline_layout!' => 'centered'
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 			]
 		);
 
@@ -2305,7 +2305,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 				'condition' => [
 					'timeline_layout' => 'centered',
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 			]
 		);
 
@@ -2320,7 +2320,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 				'condition' => [
 					'timeline_layout' => 'centered',
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 			]
 		);
 		
@@ -3562,7 +3562,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 				'condition' => [
 					'timeline_layout' => ['horizontal', 'horizontal-bottom']
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 			]
 		);
 
@@ -3571,7 +3571,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Line Fill Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-timeline-fill' => 'background-color: {{VALUE}} !important;',
 					'{{WRAPPER}} .tmpcoder-change-border-color' => 'border-color: {{VALUE}} !important;',
@@ -4253,7 +4253,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-wrapper span.tmpcoder-label' => 'color: {{VALUE}}',
 				],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 			]
 		);
 		
@@ -4479,7 +4479,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-button-prev i' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-button-next i' => 'color: {{VALUE}}',
@@ -4677,7 +4677,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-pagination a' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-pagination > div > span' => 'background-color: {{VALUE}}',
@@ -4714,7 +4714,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Loader Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-double-bounce .tmpcoder-child' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-wave .tmpcoder-rect' => 'background-color: {{VALUE}}',
@@ -4973,7 +4973,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 				if ( ! empty($settings[ 'query_taxonomy_'. $tax ]) ) {
 					array_push( $tax_query, [
 						'taxonomy' => $tax,
-						'field' => 'id',
+						'field' => 'slug',
 						'terms' => $settings[ 'query_taxonomy_'. $tax ]
 					] );
 				}
@@ -4999,11 +4999,25 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 
 		$posts_per_page =  (!tmpcoder_is_availble() && $settings['posts_per_page'] > 4) ? 4 : (empty($settings['posts_per_page']) ? 4 : $settings['posts_per_page']);
 
+		$ids_array = '';
+
+		if ($settings[ 'query_exclude_'. $settings[ 'timeline_post_types' ] ]) {
+			
+			$slug_args = [
+			    'post_type'      => $settings[ 'timeline_post_types' ],
+			    'posts_per_page' => -1,
+			    'post_name__in'  => !empty($settings[ 'query_exclude_'. $settings[ 'timeline_post_types' ] ]) ? $settings[ 'query_exclude_'. $settings[ 'timeline_post_types' ] ] : '',
+			    'fields'         => 'ids' 
+			];
+
+			$ids_array = get_posts( $slug_args );
+		}
+
 		// Dynamic
 		$args = [
 			'post_type' => $settings[ 'timeline_post_types' ],
 			'tax_query' => $this->get_tax_query_args(),
-			'post__not_in' => !empty($settings[ 'query_exclude_'. $settings[ 'timeline_post_types' ] ]) ? $settings[ 'query_exclude_'. $settings[ 'timeline_post_types' ] ] : '',
+			'post__not_in' => $ids_array,
 			'posts_per_page' =>  $posts_per_page,
 			'orderby' => $settings[ 'order_posts' ],
 			'order' => $settings['order_direction'],
@@ -5026,7 +5040,8 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 
 			$args = [
 				'post_type' => $settings[ 'timeline_post_types' ],
-				'post__in' => $post_ids,
+				// 'post__in' => $post_ids,
+				'post_name__in' => $post_ids,
 				'posts_per_page' => $posts_per_page,
 				'orderby' => '',  //  $settings[ 'query_randomize' ],
 				'paged' => $paged,
@@ -5697,7 +5712,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 
 		$this->pagination_type = !empty($settings['pagination_type']) ? $settings['pagination_type'] : '';
 		$this->pagination_max_pages = !empty($this->get_max_num_pages( $settings )) ? $this->get_max_num_pages( $settings ) : '';
-		$arrow_bgcolor = $settings['triangle_bgcolor'];
+		$arrow_bgcolor = isset($settings['triangle_bgcolor']) ? $settings['triangle_bgcolor'] : '';
 
 		$animation_settings = [	
 			'overlay_animation' => $settings['overlay_animation'], 

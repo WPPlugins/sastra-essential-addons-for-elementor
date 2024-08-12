@@ -154,7 +154,7 @@ class TMPCODER_Reading_Progress_Bar extends Widget_Base {
 			[
 				'label' => __( 'Fill Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'.tmpcoder-reading-progress-bar-container .tmpcoder-reading-progress-bar' => 'background-color: {{VALUE}};'
 				]

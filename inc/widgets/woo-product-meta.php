@@ -163,7 +163,7 @@ class TMPCODER_Product_Meta extends Widget_Base {
 			[
 				'label'     => esc_html__('Link Hover Color', 'sastra-essential-addons-for-elementor'),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#046BD2',
+				'default'   => '#5729d9',
 				'separator' => 'after',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-meta .product_meta :is(.posted_in a, .tagged_as a):hover' => 'color: {{VALUE}};',

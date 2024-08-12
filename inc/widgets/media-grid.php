@@ -987,6 +987,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 				'condition' => [
 					'layout_select' => 'slider',
 				],
+                'frontend_available' => true,
 			]
 		);
 
@@ -2533,6 +2534,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-above-content' => 'border-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-item-below-content' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-grid-item-below-content' => 'border-color: {{VALUE}}',
 				],
 			]
 		);
@@ -3663,7 +3665,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-item-author .inner-block a:hover' => 'color: {{VALUE}}',
 				],
@@ -4325,7 +4327,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-sep-style-2 .inner-block > span' => 'border-bottom-color: {{VALUE}}',
 				],
@@ -4539,7 +4541,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-tax-style-1 .inner-block a:hover' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-tax-style-1 .tmpcoder-pointer-item:before' => 'background-color: {{VALUE}}',
@@ -4821,7 +4823,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-tax-style-2 .inner-block a' => 'background-color: {{VALUE}}',
 				]
@@ -4869,7 +4871,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-tax-style-2 .inner-block a:hover' => 'background-color: {{VALUE}}',
 				]
@@ -5540,8 +5542,8 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					'size' => 7,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-grid-slider-dots-horizontal .tmpcoder-grid-slider-dot' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .tmpcoder-grid-slider-dots-vertical .tmpcoder-grid-slider-dot' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.tmpcoder-grid-slider-dots-horizontal .tmpcoder-grid-slider-dot' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.tmpcoder-grid-slider-dots-vertical .tmpcoder-grid-slider-dot' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 				'render_type' => 'template',
 				'separator' => 'before',
@@ -5697,7 +5699,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-filters li > a:hover' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-filters li > span:hover' => 'background-color: {{VALUE}}',
@@ -5979,7 +5981,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-pagination a' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-pagination > div > span' => 'background-color: {{VALUE}}',
@@ -6016,7 +6018,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Loader Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-double-bounce .tmpcoder-child' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-wave .tmpcoder-rect' => 'background-color: {{VALUE}}',
@@ -6072,7 +6074,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-grid-pagination a:hover' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-grid-pagination > div > span:not(.tmpcoder-disabled-arrow):hover' => 'background-color: {{VALUE}}',
@@ -6410,12 +6412,26 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			$query_order_by = 'post__in';
 		}
 
+		$ids_array = '';		
+
+		if ($settings[ 'query_exclude_attachment' ]) {
+			
+			$slug_args = [
+			    'post_type'      => 'attachment',
+			    'posts_per_page' => -1,
+			    'post_name__in'  => $settings[ 'query_exclude_attachment' ],
+			    'fields'         => 'ids' 
+			];
+
+			$ids_array = get_posts( $slug_args );
+		}
+
 		// Dynamic
 		$args = [
 			'post_type' => 'attachment',
         	'post_status' => 'inherit',
 			'tax_query' => $this->get_tax_query_args(),
-			'post__not_in' => $settings[ 'query_exclude_attachment' ],
+			'post__not_in' => $ids_array,
 			'posts_per_page' => $settings['query_posts_per_page'],
 			'orderby' => $query_order_by,
 			'author' => $author,
@@ -6555,7 +6571,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 
 		echo '<'. esc_attr($settings['element_title_tag']) .' class="'. esc_attr($class) .'">';
 			echo '<div class="inner-block">';
-				echo '<a '. esc_attr($pointer_item_class) .' href="'. esc_url( get_the_permalink() ) .'">';
+				echo '<a '. wp_kses_post($pointer_item_class) .' href="'. esc_url( get_the_permalink() ) .'">';
 					echo esc_html(wp_trim_words( get_the_title(), $settings['element_word_count'] ));
 				echo '</a>';
 			echo '</div>';
@@ -6592,9 +6608,9 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					ob_start();
 					\Elementor\Icons_Manager::render_icon($settings['element_extra_icon'], ['aria-hidden' => 'true']);
 					$extra_icon = ob_get_clean();
-		
+		 
 					echo '<span class="tmpcoder-grid-extra-icon-left">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 
@@ -6608,7 +6624,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-right">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 				// Text: After
@@ -6636,7 +6652,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-left">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 
@@ -6650,7 +6666,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-right">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 				// Text: After
@@ -6683,7 +6699,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-left">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 					if ( 'yes' === $settings['element_show_avatar'] ) {
@@ -6699,7 +6715,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-right">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 				echo '</a>';
@@ -6844,7 +6860,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-left">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 
@@ -6864,7 +6880,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 					$extra_icon = ob_get_clean();
 		
 					echo '<span class="tmpcoder-grid-extra-icon-right">';
-						echo wp_kses_post($extra_icon);
+					echo wp_kses($extra_icon, tmpcoder_wp_kses_allowed_html()); 
 				 	echo '</span>';
 				}
 				// Text: After
@@ -7039,8 +7055,8 @@ class TMPCODER_Media_Grid extends Widget_Base {
 
 		// All Filter
 		if ( 'yes' === $settings['filters_all'] && 'yes' !== $settings['filters_linkable'] ) {
-			echo '<li class="'. esc_attr($pointer_class) .'">';
-			echo wp_kses('<span data-filter="*" class="tmpcoder-active-filter '. esc_attr($pointer_item_class_name) .'">'. $left_icon . esc_html($settings['filters_all_text']) . $right_icon . $post_count .'</span>'. $right_separator, tmpcoder_wp_kses_allowed_html()); 
+			echo '<li class="'. wp_kses_post($pointer_class) .'">';
+			echo wp_kses('<span data-filter="*" class="tmpcoder-active-filter '. wp_kses_post($pointer_item_class_name) .'">'. $left_icon . esc_html($settings['filters_all_text']) . $right_icon . $post_count .'</span>'. $right_separator, tmpcoder_wp_kses_allowed_html()); 
 			echo '</li>';
 		}
 

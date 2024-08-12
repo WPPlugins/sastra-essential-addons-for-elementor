@@ -125,7 +125,8 @@ jQuery(document).ready(function( $ ) {
 				}
 
 				// Open Popup
-				openConditionsPopup( slug );
+				// openConditionsPopup( slug );
+				openConditionsPopup( id );
 				conditionPupup.addClass( 'editor-redirect' );
 			}, 500);
 		});
@@ -249,7 +250,6 @@ jQuery(document).ready(function( $ ) {
 				setTimeout(function(){
 					if ( $('.tmpcoder-my-templates-list li').length === 0 ) {
 						$('.tmpcoder-my-templates-list').append('<li class="tmpcoder-no-templates">You don\'t have any templates yet!</li>');
-						// $('.tmpcoder-no-templates').hide();
 					}
 				}, 500);
 			});
@@ -279,6 +279,7 @@ jQuery(document).ready(function( $ ) {
 	*/
 	// Open Popup
 	function changeTemplateConditions() {
+
 		$( '.tmpcoder-template-conditions' ).on( 'click', function() {
 			var template = $(this).attr('data-slug');
 			var template_conditions = $(this).attr('data-conditions');
@@ -305,7 +306,6 @@ jQuery(document).ready(function( $ ) {
 	function popupCloneConditions() {
 		// Clone
 		$('.tmpcoder-conditions-wrap').append( '<div class="tmpcoder-conditions">'+ $('.tmpcoder-conditions-sample').html() +'</div>' );
-		// $('.target_rule-builder-wrap').append( '<div class="tmpcoder-target-rule-condition">'+ $('.tmpcoder-target-rule-condition-sample').html() +'</div>' );
 
 		// Add Tab Class
 		// why removing and adding again ?
@@ -361,6 +361,7 @@ jQuery(document).ready(function( $ ) {
 	function popupAddConditions() {
 		$( '.tmpcoder-add-conditions' ).on( 'click', function() {
 			// Clone
+
 			popupCloneConditions();
 
 			// Reset
@@ -431,22 +432,56 @@ jQuery(document).ready(function( $ ) {
 		}
 	}
 
-
 	/*
 	** Popup: Open -------------------------
 	*/
 	function openConditionsPopup( template, template_conditions, current_object ) {
-		// Set Conditions
 
-		if (template_conditions != undefined)
-		{
-			$('.target_rule-condition').val(template_conditions);
-			var id = current_object.attr('data-id');
-			$('.tmpcoder-save-conditions').attr('data-id',id);
-		}
+        if (!current_object){
+        	var id = template;
+        }
+        else
+        {
+        	var id = current_object.attr('data-id');
+        }
+
+        $('.tmpcoder-save-conditions').attr('data-id', id);
+        var layout_type = $('.tmpcoder-layout-tabs .nav-tab-active').attr('data-title');
+		
+		// AJAX Data
+		var data = {
+			action: 'tmpcoder_select_popup_conditions',
+			nonce: TmpcoderPluginOptions.nonce,
+			template_id: id,
+            layout_type: layout_type,
+		};		
+
+		jQuery.ajax({
+	        url:ajaxurl,
+	        method:'POST',
+	        data:data,
+	        beforeSend: function() {
+	       		$('.tmpcoder-options-row-content').html($('.popup-loader-html').html());
+				$('.tmpcoder-options-row-content .welcome-backend-loader').fadeIn();
+				$('.tmpcoder-options-row-content .welcome-backend-loader img').css('position','absolute');
+				$('.tmpcoder-options-row-content').css('height','100px');
+				$('.tmpcoder-save-conditions').css('pointer-events','none');
+	        }
+	    })
+	    .done( function( response ) {
+	       	$('.tmpcoder-options-row-content').html(response);
+			$('.target_rule-add-exclusion-rule').addClass('tmpcoder-hidden');
+			window.cloneCondition();
+			window.deleteFunction();
+			window.targetField();
+			$('.tmpcoder-save-conditions').removeAttr('style');
+	    })
+	    .fail( function( error ) {
+	        console.log(error);
+	    })
 
 		// Open Popup
-		conditionPupup.fadeIn();
+		conditionPupup.fadeIn(); 
 	}
 
 	/*
@@ -525,7 +560,6 @@ jQuery(document).ready(function( $ ) {
 		});
 	}
 
-
 	/*
 	** Remove Conditions --------------------------
 	*/
@@ -590,7 +624,6 @@ jQuery(document).ready(function( $ ) {
 		return path;
 	}
 
-
 	/*
 	** Get Conditions -------------------------
 	*/
@@ -640,6 +673,11 @@ jQuery(document).ready(function( $ ) {
 			// Set Conditions
 			$('#tmpcoder_'+ currentTab +'_conditions').val( JSON.stringify(conditions) );
 
+            var specific_condition = [];
+            $('select.target_rule-specific-page').each(function(){
+                specific_condition.push( $(this).val() );
+            });
+
 			// AJAX Data
 			var data = {
 				action: 'tmpcoder_save_template_conditions',
@@ -651,8 +689,8 @@ jQuery(document).ready(function( $ ) {
             data['bsf-target-rules-location'] = {};
             data['bsf-target-rules-location']['rule'] = [];
             data['bsf-target-rules-location']['rule'] = conditions;
-            // data['bsf-target-rules-location']['specific'] = [];
-            // data['bsf-target-rules-location']['specific'] = specific_condition;
+            data['bsf-target-rules-location']['specific'] = [];
+            data['bsf-target-rules-location']['specific'] = specific_condition;
             data['bsf-target-rules-location'] = JSON.stringify(data['bsf-target-rules-location']);
 
 			data['tmpcoder_'+ currentTab +'_conditions'] = conditions;
@@ -665,7 +703,9 @@ jQuery(document).ready(function( $ ) {
 				conditionPupup.fadeOut();
 				remove_loader('save_btb');
 
-				$('#current-layout-'+TemplateID).attr('data-conditions',conditions);				
+				$('#current-layout-'+TemplateID).attr('data-conditions', JSON.stringify(conditions));
+                $('#current-layout-'+TemplateID).attr('data-specific', JSON.stringify(specific_condition));
+
 				// Set Active Class
 				for ( var key in conditions ) {
 					if ( conditions[key] && 0 !== conditions[key].length ) {
@@ -711,7 +751,6 @@ jQuery(document).ready(function( $ ) {
 
 		$('.welcome-backend-loader').fadeIn();
 		$('.tmpcoder-theme-welcome').css('opacity','0.5');
-
 
 		$.post( 'options.php', settings ).error(function() {
 			// alert('error');

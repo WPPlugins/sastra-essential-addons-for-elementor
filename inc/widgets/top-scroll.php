@@ -394,7 +394,7 @@ class TMPCODER_Back_To_Top extends Widget_Base {
 		[
 			'label' => esc_html__( 'Background', 'sastra-essential-addons-for-elementor' ),
 			'type' => Controls_Manager::COLOR,
-			'default' => '#046BD2',
+			'default' => '#5729d9',
 			'selectors' => [
 				'{{WRAPPER}} .tmpcoder-stt-btn' => 'background-color: {{VALUE}}',
 			],

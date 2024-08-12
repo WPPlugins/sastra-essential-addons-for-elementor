@@ -40,9 +40,11 @@ class TMPCODER_Templates_Loop {
 						continue;
 					}
 
-					$conditions = get_post_meta($user_template->ID, 'tmpcoder_target_include_locations',true);
+					$conditions2 = get_post_meta($user_template->ID, 'tmpcoder_target_include_locations',true);
 
-					$conditions = isset($conditions['rule'][0]) ? $conditions['rule'][0] : '';
+                    $conditions = isset($conditions2['rule']) ? wp_json_encode(array_values($conditions2['rule'])) : '';
+                    $specific_conditions = isset($conditions2['specific']) ? wp_json_encode($conditions2['specific']) : '';
+
 
 					$edit_url = str_replace( 'edit', 'elementor', get_edit_post_link( $user_template->ID ) );
 					$show_on_canvas = get_post_meta(tmpcoder_get_template_id($slug), 'tmpcoder_'. $template .'_show_on_canvas', true);
@@ -52,7 +54,7 @@ class TMPCODER_Templates_Loop {
 
 				        echo '<div class="tmpcoder-action-buttons">';
 							// Activate
-							echo '<span data-id="'.esc_attr($user_template->ID).'" id="current-layout-'.esc_attr($user_template->ID).'" class="tmpcoder-template-conditions button button-primary" data-conditions="'.esc_attr($conditions).'" data-slug="'. esc_attr($slug) .'" data-show-on-canvas="'. esc_attr($show_on_canvas) .'">'. esc_html__( 'Manage Conditions', 'sastra-essential-addons-for-elementor' ) .'</span>';
+							echo '<span data-id="'.esc_attr($user_template->ID).'" id="current-layout-'.esc_attr($user_template->ID).'" class="tmpcoder-template-conditions button button-primary" data-conditions="'.esc_attr($conditions).'" data-specific="'.esc_attr($specific_conditions).'" data-slug="'. esc_attr($slug) .'" data-show-on-canvas="'. esc_attr($show_on_canvas) .'">'. esc_html__( 'Manage Conditions', 'sastra-essential-addons-for-elementor' ) .'</span>';
 							// Edit
 							echo '<a href="'. esc_url($edit_url) .'" class="tmpcoder-edit-template button button-primary">'. esc_html__( 'Edit Template', 'sastra-essential-addons-for-elementor' ) .'</a>';
 
@@ -125,14 +127,17 @@ class TMPCODER_Templates_Loop {
 	/**
 	** Render Conditions Popup
 	*/
-	public static function render_conditions_popup( $canvas = false ) {
+	public static function render_conditions_popup( $canvas = false, $template_id= false ) {
 
-        
 		// Active Tab
 		$active_tab = isset( $_GET['layout_type'] ) ? sanitize_text_field( wp_unslash( $_GET['layout_type'] ) ) : 'type_header';// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$post_id = tmpcoder_get_post_id_by_meta_key_and_meta_value('tmpcoder_template_type', $active_tab);
-		
+
+		if ($template_id) {
+			$post_id = $template_id;
+		}
+
 	?>
 
     <div class="tmpcoder-condition-popup-wrap tmpcoder-admin-popup-wrap">
@@ -142,6 +147,11 @@ class TMPCODER_Templates_Loop {
                
                     <?php esc_html_e( 'Define the rules that establish how and where your Template appears on your website.', 'sastra-essential-addons-for-elementor' ); ?><br>
             </header>
+            <div class="popup-loader-html">
+	            <div class="welcome-backend-loader">
+	                <img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/backend-loader.gif'); ?>" alt="" width="80" height="80" />
+	            </div>
+            </div>
             <span class="close-popup dashicons dashicons-no-alt"></span>
             <table class="tmpcoder-options-table widefat">
 				<tbody>
@@ -153,6 +163,7 @@ class TMPCODER_Templates_Loop {
 								title="<?php esc_attr_e( 'Add locations for where this template should appear.', 'sastra-essential-addons-for-elementor' ); ?>"></i>
 						</td>
 						<td class="bsf-target-rules-row-content tmpcoder-options-row-content">
+
 							<?php
 							$include_locations = get_post_meta( $post_id, 'tmpcoder_target_include_locations', true );
 

@@ -694,6 +694,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'tablet_default' => 'yes',
 				'mobile_extra_default' => 'yes',
 				'mobile_default' => 'yes',
+				'frontend_available' => true,
 				'selectors_dictionary' => [
 					'' => 'none',
 					'yes' => 'inline-block'
@@ -777,6 +778,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'tablet_default' => 'yes',
 				'mobile_extra_default' => 'yes',
 				'mobile_default' => 'yes',
+				'frontend_available' => true,
 				'selectors_dictionary' => [
 					'' => 'none',
 					'yes' => 'inline-block'
@@ -922,6 +924,22 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'slider_content_overflow',
+			[
+				'label' => esc_html__( 'Overflow', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => [
+					'' => esc_html__( 'Default', 'sastra-essential-addons-for-elementor' ),
+					'hidden' => esc_html__( 'Hidden', 'sastra-essential-addons-for-elementor' )
+				],
+				'selectors' => [
+					'{{WRAPPER}} .elementor-widget-container' => 'overflow: {{VALUE}};',
+				]
+			]
+		);
+
 		$this->add_responsive_control(
 			'slider_height',
 			[
@@ -1039,6 +1057,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-slider-title' => 'display:{{VALUE}};',
 				],
 				'separator' => 'before',
+                'frontend_available' => true,
 			]
 		);
 
@@ -1081,6 +1100,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-slider-sub-title' => 'display:{{VALUE}};',
 				],
+                'frontend_available' => true,
 			]
 		);
 
@@ -1123,7 +1143,8 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-slider-description' => 'display:{{VALUE}};',
 				],
-				'separator' => 'after'
+				'separator' => 'after',
+                'frontend_available' => true,
 			]
 		);
 
@@ -1146,6 +1167,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-slider-arrow' => 'display:{{VALUE}} !important;',
 				],
+                'frontend_available' => true,
 			]
 		);
 
@@ -1171,6 +1193,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 					'slider_nav' => 'yes',
 				],
 				'separator' => 'after',
+                'frontend_available' => true,
 			]
 		);
 
@@ -1194,6 +1217,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-slider-dots' => 'display:{{VALUE}};',
 				],
 				'render_type' => 'template',
+                'frontend_available' => true,
 			]
 		);
 
@@ -1381,7 +1405,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'mobile_default' => 'center',
 				'selectors_dictionary' => [
 					'left' => 'float: left',
-					'center' => 'margin: 0 auto',
+					'center' => 'margin: 0 auto; float: unset;',
 					'right' => 'float: right'
 				],
 				'selectors' => [
@@ -1922,6 +1946,50 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'btn_icon_distance_1',
+			[
+				'label' => esc_html__( 'Icon Distance', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 50,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 12,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-slider-primary-btn i' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-slider-primary-btn svg' => 'margin-left: {{SIZE}}{{UNIT}}; height: auto;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'btn_icon_top_distance_1',
+			[
+				'label' => esc_html__( 'Icon Top Distance', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => -30,
+						'max' => 30,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 0,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-slider-primary-btn i' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-slider-primary-btn svg' => 'top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
 			'btn_padding_1',
 			[
 				'label' => esc_html__( 'Padding', 'sastra-essential-addons-for-elementor' ),
@@ -2201,6 +2269,50 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-slider-secondary-btn i' => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .tmpcoder-slider-secondary-btn svg' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'btn_icon_distance_2',
+			[
+				'label' => esc_html__( 'Icon Distance', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 50,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 12,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-slider-secondary-btn i' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-slider-secondary-btn svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'btn_icon_top_distance_2',
+			[
+				'label' => esc_html__( 'Icon Top Distance', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => -30,
+						'max' => 30,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 0,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-slider-secondary-btn i' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-slider-secondary-btn svg' => 'top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -2861,7 +2973,7 @@ class TMPCODER_Advanced_Slider extends Widget_Base {
 
 				$item['slider_content_type'] = 'custom';
 			}
-
+ 
 			// Load Template
 			if ( 'template' === $item['slider_content_type'] ) {
 

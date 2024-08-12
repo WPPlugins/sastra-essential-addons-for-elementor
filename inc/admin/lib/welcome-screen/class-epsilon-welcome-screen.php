@@ -173,11 +173,17 @@ class TMPCODER_Welcome_Screen {
         register_setting('tmpcoder-elements-settings', 'tmpcoder-sticky-section');
 
         // Element Toggle
+        if ( false == get_option( 'tmpcoder-element-toggle-all' ) ) {
+			add_option( 'tmpcoder-element-toggle-all',"on" );
+		}
 	    register_setting( 'tmpcoder-elements-settings', 'tmpcoder-element-toggle-all', [ 'default' => 'on' ]  );
 
 	    // Widgets
 	    foreach ( tmpcoder_get_registered_modules() as $title => $data ) {
 	        $slug = $data[0];
+        	if ( false == get_option( 'tmpcoder-element-'.$slug ) ) {
+				add_option( 'tmpcoder-element-'.$slug ,"on" );
+			}
 	        register_setting( 'tmpcoder-elements-settings', 'tmpcoder-element-'. $slug, [ 'default' => 'on' ] );
 	    }
 
@@ -189,6 +195,9 @@ class TMPCODER_Welcome_Screen {
 	    foreach ( array_merge($theme_builder_modules,$theme_builder_modules_pro) as $title => $data ) {
 	        $slug = $data[0];
 	        $slug = str_replace('-pro', '', $slug);
+        	if ( false == get_option( 'tmpcoder-element-'.$slug ) ) {
+				add_option( 'tmpcoder-element-'.$slug ,"on" );
+			}
 	        register_setting( 'tmpcoder-elements-settings', 'tmpcoder-element-'. $slug, [ 'default' => 'on' ] );
 	    }
 
@@ -199,7 +208,9 @@ class TMPCODER_Welcome_Screen {
 	    foreach ( array_merge($woo_modules, $woo_modules_pro) as $title => $data ) {
 	        $slug = is_array($data) ? $data[0] : $data;
 	        $slug = str_replace('-pro', '', $slug);
-
+			if ( false == get_option( 'tmpcoder-element-'.$slug ) ) {
+				add_option( 'tmpcoder-element-'.$slug ,"on" );
+			}
 	        register_setting( 'tmpcoder-elements-settings', 'tmpcoder-element-'. $slug, [ 'default' => 'on' ] );
 	    }
 	}
@@ -228,14 +239,14 @@ class TMPCODER_Welcome_Screen {
 		if ( is_admin() ) {
 			wp_enqueue_style(
 				'welcome-screen',
-				TMPCODER_PLUGIN_URI . '/inc/admin/lib/welcome-screen/css/welcome'.tmpcoder_script_suffix().'.css', 
+				TMPCODER_PLUGIN_URI . 'inc/admin/lib/welcome-screen/css/welcome'.tmpcoder_script_suffix().'.css', 
                 array(),  
                 tmpcoder_get_plugin_version()
 			);
 
 			wp_enqueue_script(
 				'welcome-screen',
-				TMPCODER_PLUGIN_URI . '/inc/admin/lib/welcome-screen/js/welcome'.tmpcoder_script_suffix().'.js',
+				TMPCODER_PLUGIN_URI . 'inc/admin/lib/welcome-screen/js/welcome'.tmpcoder_script_suffix().'.js',
 				array(
 					'jquery-ui-slider',
 				),
@@ -255,16 +266,6 @@ class TMPCODER_Welcome_Screen {
 					'body_class'               => 'appearance_page_' . $this->theme_slug . '-welcome',
 					'no_actions'               => esc_html__( 'Hooray! There are no required actions for you right now.', 'sastra-essential-addons-for-elementor' ),
 				)
-			);
-
-            wp_enqueue_script(
-				'tmpcoder-registration',
-				TMPCODER_PLUGIN_URI . '/inc/admin/lib/welcome-screen/js/registration'.tmpcoder_script_suffix().'.js',
-				array(
-					'jquery',
-                ),
-                tmpcoder_get_plugin_version(), 
-                false 
 			);
 		}
 	}
@@ -501,9 +502,12 @@ class TMPCODER_Welcome_Screen {
 			),
 		);
 
-		if (defined('TMPCODER_CURRENT_THEME_NAME') && TMPCODER_CURRENT_THEME_NAME != 'Sastra') {    
+		if (defined('TMPCODER_CURRENT_THEME_NAME') && TMPCODER_CURRENT_THEME_NAME != 'SastraWP') {    
 			unset($arr['global-options']);
 			unset($arr['prebuilt-demos']);
+		}
+		if (!class_exists('ReduxFramework')) {
+			unset($arr['global-options']);
 		}
 
 		if ( isset( $config['sections_exclude'] ) && ! empty( $config['sections_exclude'] ) ) {

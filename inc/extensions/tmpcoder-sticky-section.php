@@ -196,10 +196,10 @@ class TMPCODER_Sticky_Section {
                     'min' => -99,
 					'max' => 99999,
 					'step' => 1,
-                    'default' => 10,
+                    'default' => 999,
                     'selectors' => [
 						'{{WRAPPER}}' => 'z-index: {{VALUE}};',
-                        '.tmpcoder-hidden-header' => 'z-index: {{VALUE}};'
+                        '.tmpcoder-hidden-header' => 'z-index: {{VALUE}} !important;'
                     ],
 					'condition' => [
 						'enable_sticky_section' => 'yes'
@@ -289,7 +289,7 @@ class TMPCODER_Sticky_Section {
 				'data-tmpcoder-sticky-devices' => $settings['enable_on_devices'],
 				'data-tmpcoder-custom-breakpoints' => $settings['custom_breakpoints'],
 				'data-tmpcoder-active-breakpoints' => $this->breakpoints_manager_active(),
-				'data-tmpcoder-z-index' => $settings['tmpcoder_z_index'],
+				'data-tmpcoder-z-index' => isset($settings['tmpcoder_z_index']) ? $settings['tmpcoder_z_index'] : '',
 				'data-tmpcoder-sticky-hide' => isset($settings['sticky_hide']) ? $settings['sticky_hide'] : '',
 				'data-tmpcoder-replace-header' => isset($settings['sticky_replace_header']) ? $settings['sticky_replace_header'] : '',
 				'data-tmpcoder-animation-duration' => isset($settings['sticky_animation_duration']) ? $settings['sticky_animation_duration'] : '',

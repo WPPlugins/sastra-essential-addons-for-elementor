@@ -9,7 +9,7 @@
     background: #ecebeb;
     margin-bottom: 0;
 }
-.tmpcoder-target-rule-wrapper  .select2-container {
+.tmpcoder-target-rule-wrapper .select2-container {
     display: inline-block;
     position: relative;
     vertical-align: middle;
@@ -20,6 +20,7 @@
 .tmpcoder-target-rule-wrapper .select2-container--default .select2-selection--multiple {
     border: 1px solid #ddd;
     margin-top: 10px;
+    margin-left: 10px;
 }
 
 .tmpcoder-target-rule-wrapper .select2-container .select2-search--inline,
@@ -55,7 +56,7 @@
 .user_role-condition-delete {
     position: absolute;
     color: #999;
-    right: 0px;
+    right: -10px;
     top: 0px;
     font-size: 18px;
     line-height: 18px;
@@ -102,3 +103,7 @@
 .tmpcoder-hidden {
     display: none !important;
 }
+.tmpcoder-target-rule-selector-wrapper .tmpcoder-add-conditions {
+    margin-left: 10px;
+}
+.tmpcoder-options-row-heading i {vertical-align: sub;}

@@ -608,10 +608,7 @@ class TMPCODER_Post_Thumbnail extends Widget_Base {
         );
 
 		$this->end_controls_section();
-
-
 	}
-
 	
 	// Render Post Thumbnail
 	public function render_post_thumbnail( $settings, $id ) {
@@ -675,7 +672,7 @@ class TMPCODER_Post_Thumbnail extends Widget_Base {
 						}			
 					}
 
-					echo wp_kses_post('<a href="'.esc_url($link['url'], 'sastra-essential-addons-for-elementor').'" '.$attribute_value.' '.esc_attr($nofollow, 'sastra-essential-addons-for-elementor').' '.esc_attr($target, 'sastra-essential-addons-for-elementor').'><img src="'. esc_url( $src ) .'" alt="'. esc_attr( $caption ) .'"></a>');					
+					echo wp_kses_post('<a href="'.esc_url($link['url']).'" '.$attribute_value.' '.esc_attr($nofollow).' '.esc_attr($target).'><img src="'. esc_url( $src ) .'" alt="'. esc_attr( $caption ) .'"></a>');					
 				}
 				else
 				{
@@ -701,12 +698,133 @@ class TMPCODER_Post_Thumbnail extends Widget_Base {
 		}
 
 		$post_format = 'standard';
+		$post_id = get_the_ID();
 
-		echo '<div class="tmpcoder-featured-media-wrap" data-caption="'. esc_attr( $post_format ) .'">';
+		if(null !== tmpcoder_get_settings('tmpcoder_post_video_display_mode') && tmpcoder_get_settings('tmpcoder_post_video_display_mode') == 'video_vimeo_url'){
+			$meta_key = 'tmpcoder_vimeo_video_url';	
+		}
+		else
+		{
+			$meta_key = 'tmpcoder_custom_video_url';
+		}
 
-			$this->render_post_thumbnail( $settings, $thumb_id );
+		// get the meta value of video attachment
+		if(!empty($meta_key) && tmpcoder_is_availble() && '' !== tmpcoder_get_settings('tmpcoder_video_settings_options')){
 
-		echo '</div>';
+			if (tmpcoder_is_preview_mode()) {
+				$post_id = tmpcoder_get_last_post_id();
+				$meta_key = 'tmpcoder_featured_video_uploading';
+				$meta_ket = get_post_meta($post_id, $meta_key, true);
 
+				$meta_ket = get_post_meta($post_id, $meta_key, true);
+				$tmpcoder_currnt_pty = get_post_type($post_id);
+				$get_reg_settins = tmpcoder_get_settings('tmpcoder_video_settings_options');
+
+				if(!empty($get_reg_settins) && in_array($tmpcoder_currnt_pty, $get_reg_settins) && tmpcoder_is_availble()){
+
+					$autplyvideo = tmpcoder_get_settings("tmpcoder_post_autoplay_video") ? tmpcoder_get_settings("tmpcoder_post_autoplay_video") : 0;
+					$popupvideo = 1;
+
+					/* Vimeo Video */
+					if(null !== tmpcoder_get_settings('tmpcoder_post_video_display_mode') && tmpcoder_get_settings('tmpcoder_post_video_display_mode') == 'video_vimeo_url'){	
+
+						if(!empty(get_post_meta($post_id, 'tmpcoder_vimeo_video_url', true))){
+
+							$vimeovideoURL = get_post_meta($post_id, 'tmpcoder_vimeo_video_url', true);
+				
+							$vimimgid = (int) substr(wp_parse_url($vimeovideoURL, PHP_URL_PATH), 1);
+							$responsearry = wp_remote_get("http://vimeo.com/api/v2/video/$vimimgid.php");
+
+							$resp_body = unserialize(wp_remote_retrieve_body($responsearry));
+
+							/*Popup Video*/
+							if(!empty($popupvideo) && $popupvideo == 1){
+								echo wp_kses(                                    
+                                    '<div class="tmpcoder-model-popup pfvthumvido"><button class="pfv-vvideo-playbtton ytp-button" aria-label="Play" onclick="tmpcoder_vimeo_popup_open('.$post_id.','.$autplyvideo.');"><img src="'.esc_url(TMPCODER_PRO_PLUGIN_URI.'assets/images/play-video-icon.png').'" /></button><a href="javascript:void(0);" onclick="tmpcoder_vimeo_popup_open('.$post_id.','.$autplyvideo.');"><img class="vidthumimg" src="'.$resp_body[0]['thumbnail_large'].'"/></a>
+
+									<div id="tmpcoder_video_popup_lightbox_'.$post_id.'" class="pfv_vvideo_lightbox">
+									  <a class="boxclose" id="boxclose" onclick="tmpcoder_vimeo_popup_close('.$post_id.');"></a>
+									  <div style="padding:56.25% 0 0 0;position:relative;"><iframe id="pfviframeVideo_'.$post_id.'" src="https://player.vimeo.com/video/'.$vimimgid.'?autoplay='.$autplyvideo.'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+									</div>
+
+									<div id="tmpcoder_video_fadelayout_'.$post_id.'" class="pfv_video_fadelayout" onClick="tmpcoder_vimeo_popup_close('.$post_id.');">
+									</div>
+								</div>'
+                                , tmpcoder_wp_kses_allowed_html()
+                                );
+							}
+						}
+						else
+						{
+							echo '<div class="tmpcoder-featured-media-wrap" data-caption="'. esc_attr( $post_format ) .'">';
+								$this->render_post_thumbnail( $settings, $thumb_id );
+							echo '</div>';
+						}
+					}
+					else
+					{
+						if(!empty(get_post_meta($post_id, 'tmpcoder_custom_video_url', true))){
+							$videoURL = get_post_meta($post_id, 'tmpcoder_custom_video_url', true); 
+							// YouTube video url
+							if(!empty($videoURL)){
+
+								$urlArr = explode("v=", $videoURL);
+								if (isset($urlArr[1])) {
+									
+									if (strpos($urlArr[1], '&') !== false) {
+									    $filterValu = explode("&",$urlArr[1]);
+									    $youtubeVideoId = $filterValu[0];
+									}
+									else{
+										$youtubeVideoId = $urlArr[1];
+									}
+								}
+							}
+							
+							if (isset($youtubeVideoId)) {
+								
+								// Generate youtube thumbnail url
+								$thumbURL = 'http://img.youtube.com/vi/'.$youtubeVideoId.'/maxresdefault.jpg';
+								/* Popup Youtube Video */
+								if(!empty($popupvideo) && $popupvideo == 1){
+
+									echo '<div class="tmpcoder-model-popup pfvthumvido"><button class="pfv-vvideo-playbtton ytp-button" aria-label="Play" onclick="'.esc_attr('tmpcoder_youtube_lightbox_open('.$post_id.','.$autplyvideo.')').'"><img src="'.esc_url(TMPCODER_PRO_PLUGIN_URI.'assets/images/play-video-icon.png').'" /></button><a href="#" ><img class="vidthumimg" src="'.esc_url($thumbURL).'"/></a>
+
+											<div id="'.esc_attr('tmpcoder_video_popup_lightbox_'.$post_id).'" class="pfv_vvideo_lightbox">
+											  <a class="boxclose" id="boxclose" onclick="'.esc_attr('ytube_lightbox_close('.$post_id.')').'"></a>
+											  <iframe id="'.esc_attr('pfviframeVideo_'.$post_id).'" src="'.esc_url('https://www.youtube.com/embed/'.$youtubeVideoId).'" allow="autoplay;" style="height:480px;width:100%;"></iframe>				  
+											</div>
+											<div id="'.esc_attr('tmpcoder_video_fadelayout_'.$post_id).'" class="pfv_video_fadelayout" onClick="'.esc_attr('ytube_lightbox_close('.$post_id.')').'">
+											</div>
+										</div>';
+								}
+							}
+						}
+						else
+						{
+							echo '<div class="tmpcoder-featured-media-wrap" data-caption="'. esc_attr( $post_format ) .'">';
+								$this->render_post_thumbnail( $settings, $thumb_id );
+							echo '</div>';
+						}
+					}
+				}
+				else
+				{
+					echo '<div class="tmpcoder-featured-media-wrap" data-caption="'. esc_attr( $post_format ) .'">';
+						$this->render_post_thumbnail( $settings, $thumb_id );
+					echo '</div>';
+				}
+			}
+			else
+			{
+				the_post_thumbnail();
+			}
+		}
+		else
+		{
+			echo '<div class="tmpcoder-featured-media-wrap" data-caption="'. esc_attr( $post_format ) .'">';
+				$this->render_post_thumbnail( $settings, $thumb_id );
+			echo '</div>';
+		}
 	}
 }

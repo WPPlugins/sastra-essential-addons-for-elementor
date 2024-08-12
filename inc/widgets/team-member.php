@@ -529,8 +529,35 @@ class TMPCODER_Team_Member extends Widget_Base {
 					'size' => 100,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-member-media' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-member-media img' => 'max-width: {{SIZE}}{{UNIT}};',
 				],
+			]
+		);
+		$this->add_control(
+			'image_align',
+			[
+				'label' => esc_html__( 'Alignment', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::CHOOSE,
+				'default' => 'center',
+				'label_block' => false,
+				'options' => [
+					'left' => [
+						'title' => esc_html__( 'Left', 'sastra-essential-addons-for-elementor' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'sastra-essential-addons-for-elementor' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'right' => [
+						'title' => esc_html__( 'Right', 'sastra-essential-addons-for-elementor' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-member-media' => 'text-align: -webkit-{{VALUE}};',
+				],
+				'separator' => 'before',
 			]
 		);
 
@@ -1044,7 +1071,7 @@ class TMPCODER_Team_Member extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-member-social' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-member-social svg' => 'fill: {{VALUE}}',
@@ -1068,7 +1095,7 @@ class TMPCODER_Team_Member extends Widget_Base {
 			[
 				'label' => esc_html__( 'Border Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-member-social' => 'border-color: {{VALUE}}',
 				],
@@ -1383,7 +1410,7 @@ class TMPCODER_Team_Member extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-member-btn' => 'background-color: {{VALUE}}',
 				],
@@ -1395,7 +1422,7 @@ class TMPCODER_Team_Member extends Widget_Base {
 			[
 				'label' => esc_html__( 'Border Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-member-btn' => 'border-color: {{VALUE}}',
 				],

@@ -119,19 +119,21 @@ if (!function_exists('tmpcoder_elementor_add_theme_colors')) {
 		$labels         = tmpcoder_get_palette_labels();
 
 		if (isset($global_palette['palette'])) {
-			
+			$colors = array();
 			foreach ( $global_palette['palette'] as $key => $color ) {
 
 				$slug = $slugs[ $key ];
 				// Remove hyphens from slug.
 				$no_hyphens = str_replace( '-', '', $slug );
 
-				$data['colors'][ $no_hyphens ] = array(
+				$colors[ $no_hyphens ] = array(
 					'id'    => esc_attr( $no_hyphens ),
 					'title' => $labels[ $key ],
 					'value' => $color,
 				);
 			}
+            $precolors = $data['colors'];
+            $data['colors'] = array_merge($colors, $precolors);
 		}
 
 		$response->set_data( $data );

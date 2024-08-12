@@ -458,7 +458,7 @@ class TMPCODER_Countdown extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-countdown-item'
@@ -735,7 +735,7 @@ class TMPCODER_Countdown extends Widget_Base {
 			[
 				'label' => esc_html__( 'Separator Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-countdown-separator span' => 'background: {{VALUE}};',
 				],
@@ -943,6 +943,7 @@ class TMPCODER_Countdown extends Widget_Base {
 
 		$atts  = ' data-type="'. esc_attr( $settings['countdown_type'] ) .'"';
 		$atts .= ' data-show-again="'. esc_attr( $settings['evergreen_show_again_delay'] ) .'"';
+
 		$atts .= ' data-actions="'. esc_attr( $this->get_expired_actions_json( $settings ) ) .'"';
 
 		// Interval
@@ -952,7 +953,7 @@ class TMPCODER_Countdown extends Widget_Base {
 			$atts .= ' data-interval="'. esc_attr( $this->get_due_date_interval( $settings['due_date'] ) ) .'"';
 		}
 
-		return str_replace('"', '', $atts);
+		return $atts;
 	}
 
 	public function get_countdown_class( $settings ) {
@@ -1072,7 +1073,7 @@ class TMPCODER_Countdown extends Widget_Base {
 		$settings = $this->get_settings();
 		
 		// Render
-		echo '<div class="'. esc_attr($this->get_countdown_class( $settings )) .'"'. esc_attr($this->get_countdown_attributes( $settings )).'>';
+		echo '<div class="'. esc_attr($this->get_countdown_class( $settings )) .'"'. esc_attr(str_replace('"', '', $this->get_countdown_attributes( $settings ))).'>';
 			$this->render_countdown_items( $settings );
 		echo '</div>';
 

@@ -355,7 +355,7 @@ class TMPCODER_Business_Hours extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-business-hours-item-closed' => 'background-color: {{VALUE}}',
 				],

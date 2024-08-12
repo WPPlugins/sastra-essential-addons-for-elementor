@@ -193,7 +193,7 @@ class TMPCODER_Archive_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li, {{WRAPPER}} .tmpcoder-taxonomy-list li a' => 'color: {{VALUE}}',
 				],
@@ -421,7 +421,7 @@ class TMPCODER_Archive_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li i' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-taxonomy-list li svg' => 'fill: {{VALUE}}',

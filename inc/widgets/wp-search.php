@@ -504,7 +504,7 @@ class TMPCODER_Search extends Widget_Base {
             [
                 'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#046BD2',
+                'default' => '#5729d9',
                 'selectors' => [
                     '{{WRAPPER}} a.tmpcoder-view-result' => 'background-color: {{VALUE}};',
                 ],
@@ -516,7 +516,7 @@ class TMPCODER_Search extends Widget_Base {
             [
                 'label' => esc_html__( 'Background Color (Hover)', 'sastra-essential-addons-for-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#046BD2',
+                'default' => '#5729d9',
                 'selectors' => [
                     '{{WRAPPER}} a.tmpcoder-view-result:hover' => 'background-color: {{VALUE}};',
                 ],
@@ -1685,7 +1685,7 @@ class TMPCODER_Search extends Widget_Base {
             [
                 'type' => Controls_Manager::COLOR,
                 'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
-                'default' => '#046BD2',
+                'default' => '#5729d9',
                 'selectors' => [
                     '{{WRAPPER}} .tmpcoder-search-form-submit' => 'background-color: {{VALUE}};',
                 ],
@@ -1743,7 +1743,7 @@ class TMPCODER_Search extends Widget_Base {
             [
                 'type' => Controls_Manager::COLOR,
                 'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
-                'default' => '#046BD2',
+                'default' => '#5729d9',
                 'selectors' => [
                     '{{WRAPPER}} .tmpcoder-search-form-submit:hover' => 'background-color: {{VALUE}};',
                 ],

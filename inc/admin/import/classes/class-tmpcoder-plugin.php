@@ -138,8 +138,8 @@ if ( ! class_exists( 'Tmpcoder' ) ) :
                 delete_option(TMPCODER_THEME_OPTION_NAME);
 				$TMPCODER_THEME_OPTIONS_DATA_CLASS = TMPCODER_THEME_OPTIONS_DATA_CLASS;
 
-				if ( class_exists($TMPCODER_THEME_OPTIONS_DATA_CLASS) && function_exists('redux_options_update_theme_variable') ){
-					$theme_options = $TMPCODER_THEME_OPTIONS_DATA_CLASS::getAllData();
+				if ( class_exists($TMPCODER_THEME_OPTIONS_DATA_CLASS) && function_exists('tmpcoder_redux_options_update_theme_variable') ){
+					$theme_options = $TMPCODER_THEME_OPTIONS_DATA_CLASS::tmpcoder_get_all_data();
 
                     // https://devs.redux.io/configuration/api.html#available-methods
 					// Redux::all_instances();
@@ -157,7 +157,7 @@ if ( ! class_exists( 'Tmpcoder' ) ) :
 						}
 					}
 					if ( !empty($theme_options) ){
-						redux_options_update_theme_variable($theme_options, '', '');
+						tmpcoder_redux_options_update_theme_variable($theme_options, '', '');
 					}
                 }
             }

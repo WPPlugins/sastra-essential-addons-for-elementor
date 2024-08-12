@@ -916,6 +916,7 @@ button.close {
 /* Product Media 2 */
 .woocommerce-page div.product .tmpcoder-product-media-wrap .woocommerce-product-gallery {
     width: 100%;
+    margin: 0;
 }
 
 /* Gallery Slider Navigation */
@@ -1191,7 +1192,7 @@ button.close {
     position: fixed;
     display: block !important;
     width: 100%; 
-    z-index: 99999 !important;
+    z-index: 9999;
 }
 
 .tmpcoder-none-out {
@@ -1865,8 +1866,9 @@ header ~ *:not(footer) {
 }
 
 
-.lg-backdrop{z-index: 10140 !important;background: rgb(0 0 0 / .8)}
+.lg-backdrop{z-index: 10140 !important;background: rgb(0 0 0 / .8) !important;}
 .lg-outer{z-index: 10150 !important;}
+.lg-outer.lg-visible {z-index: 999999 !important;}
 .lg-sub-html, .lg-toolbar, .lg-outer .lg-thumb-outer{background-color: unset !important;}
 
 #add_to_wishlist_popup_1345_1_wrapper{z-index: 100001 !important;}
@@ -2265,7 +2267,7 @@ body .wlfmc-default-table:not(.is-elementor) .wlfmc-wishlist-footer tr.actions,b
 .tmpcoder-grid-extra-icon-right {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
-    display: inline-flex;
+    /* display: inline-flex; */
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
@@ -2351,3 +2353,38 @@ svg.tmpcoder-right-svg-icon {transform: rotate(180deg); -webkit-transform: rotat
 }
 
 
+/* Product media - thumbnail gallery */
+
+.elementor-widget-tmpcoder-product-media:not(.tmpcoder-product-media-thumbs-slider) .tmpcoder-product-media-wrap .flex-control-nav { 
+    display: grid;
+    grid-column-gap: 10px;
+    grid-row-gap: 10px;
+}
+.elementor-widget-tmpcoder-product-media:not(.tmpcoder-product-media-thumbs-slider) .tmpcoder-product-media-wrap .flex-control-thumbs { 
+    grid-template-columns: repeat(4, auto); 
+}
+
+.tmpcoder_youtube_video_lightbox {
+    display: none;
+}
+.pfv_video_fadelayout {
+    cursor: pointer;
+}
+
+
+.elementor-widget-tmpcoder-advanced-slider .tmpcoder-slider-content .tmpcoder-slider-btns i,
+.elementor-widget-tmpcoder-advanced-slider .tmpcoder-slider-content .tmpcoder-slider-btns svg {
+    position: relative;
+}
+
+.elementor-widget-tmpcoder-my-account-pro .login>p:nth-last-child(2) button {
+    float: unset;
+}
+
+section.tmpcoder-sticky-section-yes.tmpcoder-visibility-hidden {
+    position: relative !important;
+}
+
+.elementor-widget-tmpcoder-product-tabs .woocommerce-tabs .woocommerce-Tabs-panel ul {
+    list-style: disc inside none;
+}

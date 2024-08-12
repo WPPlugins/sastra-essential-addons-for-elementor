@@ -62,7 +62,12 @@ class TMPCODER_Check_Product {
         }
 
 		if ($user_id > 0) {
-			$wishlist = get_user_meta( $user_id, 'tmpcoder_wishlist', true );
+            if (is_multisite()) {
+                $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+            } else {
+                $wishlist_key = 'tmpcoder_wishlist';
+            }
+			$wishlist = get_user_meta( $user_id, $wishlist_key, true );
 		
 			if ( ! $wishlist ) {
 				$wishlist = array();
@@ -70,8 +75,9 @@ class TMPCODER_Check_Product {
 	
 		} else {
 			$wishlist = $this->get_wishlist_from_cookie();
+            
 		}
-        
+        print_r($wishlist);
         wp_send_json(in_array( intval($_POST['product_id']), $wishlist ));
         wp_die();
     }
@@ -89,7 +95,12 @@ class TMPCODER_Check_Product {
         }
 
 		if ($user_id > 0) {
-			$compare = get_user_meta( $user_id, 'tmpcoder_compare', true );
+            if (is_multisite()) {
+                $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+            } else {
+                $compare_key = 'tmpcoder_compare';
+            }
+			$compare = get_user_meta( $user_id, $compare_key, true );
 		
 			if ( ! $compare ) {
 				$compare = array();
@@ -113,7 +124,12 @@ class TMPCODER_Check_Product {
 		$user_id = get_current_user_id();
 
 		if ($user_id > 0) {
-			$wishlist = get_user_meta( $user_id, 'tmpcoder_wishlist', true );
+            if (is_multisite()) {
+                $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+            } else {
+                $wishlist_key = 'tmpcoder_wishlist';
+            }
+			$wishlist = get_user_meta( $user_id, $wishlist_key, true );
 	
 		} else {
 			$wishlist = $this->get_wishlist_from_cookie();
@@ -137,7 +153,12 @@ class TMPCODER_Check_Product {
 		$user_id = get_current_user_id();
 
 		if ($user_id > 0) {
-			$compare = get_user_meta( $user_id, 'tmpcoder_compare', true );
+            if (is_multisite()) {
+                $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+            } else {
+                $compare_key = 'tmpcoder_compare';
+            }
+			$compare = get_user_meta( $user_id, $compare_key, true );
 		} else {
 			$compare = $this->get_compare_from_cookie();
 		}

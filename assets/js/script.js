@@ -3,6 +3,11 @@
 
     var actionTargetProductId;
 
+    if ( typeof VideoLightBoxWidget != 'function' ) { 
+        window.VideoLightBoxWidget = function(){
+        }
+    }
+
     const hasRtl = function(){
         if (jQuery("body").hasClass("rtl"))
         {
@@ -1182,12 +1187,13 @@
         });
 
         var sliderIcons = $scope.find('.tmpcoder-gallery-slider-arrows-wrap');
-
         sliderIcons.remove();
 
-        if ( $scope.find('.woocommerce-product-gallery__trigger').length ) {
-            $scope.find('.woocommerce-product-gallery__trigger').remove();
-        }
+       $(document).ready(function($) {
+           if ( $scope.find('.woocommerce-product-gallery__trigger').length ) {
+                $scope.find('.woocommerce-product-gallery__trigger').remove();
+            }
+        });
 
         $scope.find('.flex-viewport').append(sliderIcons);
         
@@ -1337,44 +1343,45 @@
             var slideCount = 0;
             $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').attr('disabled', true);
 
+                      
+            // Calculate item width and margin once
+            var itemWidth = parseFloat($scope.find('.flex-control-nav li').css('width'));
+            var itemMargin = parseFloat($scope.find('.flex-control-nav li').css('margin-right'));
+            var totalItems = $scope.find('.flex-control-nav li').length;
+            var containerWidth = $scope.find('.flex-control-nav').parent().width();
+            var totalWidth = (itemWidth + itemMargin) * totalItems;
+
             $scope.find('.tmpcoder-thumbnail-slider-next-arrow').on('click', function() {
-                    // var currTrans =  $scope.find('.flex-control-nav').css('transform') != 'none' ? $scope.find('.flex-control-nav').css('transform').split(/[()]/)[1] : 0;
-                    // posx = currTrans ? currTrans.split(',')[4] : 0;
-                    if ( (slideCount + thumbsToScroll) < $scope.find('.flex-control-nav li').length - 1 ) {
-                        posx++;
-                        slideCount = slideCount + thumbsToScroll;
-                        $scope.find('.flex-control-nav').css('transform', 'translateX('+ (parseInt(-posx) * (parseInt($scope.find('.flex-control-nav li:last-child').css('width').slice(0, -2)) + parseInt($scope.find('.flex-control-nav li').css('margin-right'))) * thumbsToScroll) +'px)');
-                        if ( posx >= 1 ) {
-                            $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').attr('disabled', false);
-                        } else {
-                            $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').attr('disabled', true);
-                        }
-                    } else {
-                        posx = 0;
-                        slideCount = 0;
-                        $scope.find('.flex-control-nav').css('transform', `translateX(0)`);
-                        $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').attr('disabled', true);
-                    }
+                var maxPosx = Math.ceil((totalWidth - containerWidth) / ((itemWidth + itemMargin) * thumbsToScroll));
+
+                if (posx < maxPosx) {
+                    posx++;
+                    slideCount += thumbsToScroll;
+                    var translateXValue = Math.min(posx * (itemWidth + itemMargin) * thumbsToScroll, totalWidth - containerWidth);
+                    $scope.find('.flex-control-nav').css('transform', 'translateX(-' + translateXValue + 'px)');
+                    
+                    // Update previous arrow state
+                    $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').attr('disabled', posx <= 0);
+                    
+                    // Update next arrow state
+                    $scope.find('.tmpcoder-thumbnail-slider-next-arrow').attr('disabled', posx >= maxPosx);
+                }
             });
 
             $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').on('click', function() {
-                    if ( posx >= 1 ) {
-                        posx--;
-                        if ( posx == 0 ) {
-                            $(this).attr('disabled', true);
-                        }
-                        slideCount = slideCount - thumbsToScroll;
-                        $scope.find('.flex-control-nav').css('transform', 'translateX('+ parseInt(-posx) * (parseInt($scope.find('.flex-control-nav li').css('width').slice(0, -2)) + parseInt($scope.find('.flex-control-nav li').css('margin-right'))) * thumbsToScroll +'px)');
-                        if ( slideCount < $scope.find('.flex-control-nav li').length - 1 ) {
-                            $scope.find('.tmpcoder-thumbnail-slider-next-arrow').attr('disabled', false);
-                        } else {
-                            $scope.find('.tmpcoder-thumbnail-slider-next-arrow').attr('disabled', true);
-                        }
-                    } else {
-                        // slideCount = $scope.find('.flex-control-nav li').length - 1;
-                        // $scope.find('.flex-control-nav').css('transform', `translateX(0)`);
-                        $(this).attr('disabled', true);
-                    }
+                if (posx > 0) {
+                    posx--;
+                    slideCount -= thumbsToScroll;
+                    var translateXValue = posx * (itemWidth + itemMargin) * thumbsToScroll;
+                    $scope.find('.flex-control-nav').css('transform', 'translateX(-' + translateXValue + 'px)');
+                    
+                    // Update previous arrow state
+                    $scope.find('.tmpcoder-thumbnail-slider-prev-arrow').attr('disabled', posx <= 0);
+                    
+                    // Update next arrow state
+                    var maxPosx = Math.ceil((totalWidth - containerWidth) / ((itemWidth + itemMargin) * thumbsToScroll));
+                    $scope.find('.tmpcoder-thumbnail-slider-next-arrow').attr('disabled', posx >= maxPosx);
+                }
             });
 
         }
@@ -1962,8 +1969,8 @@
         var sliderClass = $scope.attr('class'),
             sliderColumnsDesktop = sliderClass.match(/tmpcoder-adv-slider-columns-\d/) ? sliderClass.match(/tmpcoder-adv-slider-columns-\d/).join().slice(-1) : 2,
             sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
-            sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? sliderClass.match(/columns--laptop\d/).join().slice(-1) : sliderColumnsDesktop,
-            sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? sliderClass.match(/columns--tablet\d/).join().slice(-1) : 2,
+            sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? sliderClass.match(/columns--laptop\d/).join().slice(-1) : 2,
+            sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? sliderClass.match(/columns--tablet\d/).join().slice(-1) : sliderColumnsDesktop,
             sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
             sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
             sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
@@ -3361,7 +3368,6 @@
     /* Post Grid Widget Js Start */
 
     const widgetPostGrid = function( $scope , $ ){
-
         var iGrid = $scope.find( '.tmpcoder-grid' );
         var loadedItems;
 
@@ -3378,7 +3384,7 @@
 
         // Settings
         var settings = iGrid.attr( 'data-settings' );
-        
+
         if ( $scope.find(".tmpcoder-grid-orderby form").length ) {
             var select = $scope.find(".tmpcoder-grid-orderby form");
             $scope.find(".orderby").on("change", function () {
@@ -3502,135 +3508,144 @@
             });
 
             // Infinite Scroll / Load More
-            if ( ( 'load-more' === settings.pagination_type || 'infinite-scroll' === settings.pagination_type ) && ( $scope.find( '.tmpcoder-grid-pagination' ).length && ! editorCheck() ) ) {
-                
-                var pagination = $scope.find( '.tmpcoder-grid-pagination' ),
-                    scopeClass = '.elementor-element-'+ $scope.attr( 'data-id' );
+            if ( 'load-more' === settings.pagination_type || 'infinite-scroll' === settings.pagination_type ) {
+                if ( $scope.find( '.tmpcoder-grid-pagination' ).length && ! editorCheck() ) {
+                    var pagination = $scope.find( '.tmpcoder-grid-pagination' ),
+                        scopeClass = '.elementor-element-'+ $scope.attr( 'data-id' );
 
-                var navClass = false,
-                    threshold = false;
+                    var navClass = false,
+                        threshold = false;
 
-                if ( 'infinite-scroll' === settings.pagination_type ) {
-                    threshold = 300;
-                    navClass = scopeClass +' .tmpcoder-load-more-btn';
-                }
-
-                iGrid.infiniteScroll({
-                    path: scopeClass +' .tmpcoder-grid-pagination a',
-                    hideNav: navClass,
-                    append: false,
-                    history: false,
-                    scrollThreshold: threshold,
-                    status: scopeClass +' .page-load-status',
-                    onInit: function() {
-                        this.on( 'load', function() {
-                            iGrid.removeClass( 'grid-images-loaded' );
-                        });
+                    if ( 'infinite-scroll' === settings.pagination_type ) {
+                        threshold = 300;
+                        navClass = scopeClass +' .tmpcoder-load-more-btn';
                     }
-                });
 
-                // Request
-                iGrid.on( 'request.infiniteScroll', function( event, path ) {
-                    pagination.find( '.tmpcoder-load-more-btn' ).hide();
-                    pagination.find( '.tmpcoder-pagination-loading' ).css( 'display', 'inline-block' );
-                });
-
-                // Load
-                var pagesLoaded = 0;
-
-                iGrid.on( 'load.infiniteScroll', function( event, response ) {
-                    pagesLoaded++;
-
-                    // get posts from response
-                    var items = $( response ).find( scopeClass ).find( '.tmpcoder-grid-item' );
-
-                    if ( $scope.find('.woocommerce-result-count').length ) {
-                        var resultCount = $scope.find('.woocommerce-result-count').text();
-                        var updatedResultCount = resultCount.replace( /\d\u2013\d+/, '1\u2013' + ( $scope.find('.tmpcoder-grid-item').length + items.length ) );
-                        $scope.find('.woocommerce-result-count').text(updatedResultCount);
-                    }
-                    
-                    iGrid.infiniteScroll( 'appendItems', items );
-                    iGrid.isotope( 'appended', items );
-
-                    items.imagesLoaded().progress( function( instance, image ) {
-                        isotopeLayout( settings );
-
-                        // Fix Layout
-                        setTimeout(function() {
-                            isotopeLayout( settings );
-                            isotopeFilters( settings );
-                        }, 10 );
-            
-                        setTimeout(function() {
-                            iGrid.addClass( 'grid-images-loaded' );
-                        }, 500 );
+                    iGrid.infiniteScroll({
+                        path: scopeClass +' .tmpcoder-grid-pagination a',
+                        hideNav: navClass,
+                        append: false,
+                        history: false,
+                        scrollThreshold: threshold,
+                        status: scopeClass +' .page-load-status',
+                        onInit: function() {
+                            this.on( 'load', function() {
+                                iGrid.removeClass( 'grid-images-loaded' );
+                            });
+                        }
                     });
 
-                    // Loading
-                    pagination.find( '.tmpcoder-pagination-loading' ).hide();
+                    // Request
+                    iGrid.on( 'request.infiniteScroll', function( event, path ) {
+                        pagination.find( '.tmpcoder-load-more-btn' ).hide();
+                        pagination.find( '.tmpcoder-pagination-loading' ).css( 'display', 'inline-block' );
+                    });
 
-                    if ( settings.pagination_max_pages - 1 !== pagesLoaded ) {
-                        if ( 'load-more' === settings.pagination_type ) {
-                            pagination.find( '.tmpcoder-load-more-btn' ).fadeIn();
+                    // Load
+                    var pagesLoaded = 0;
 
-                            if ( $scope.find('.tmpcoder-grid-filters').length ) {
-                                if ( '*' !== $scope.find('.tmpcoder-active-filter').attr('data-filter') ) {
-                                    if ( 0 < $scope.find('.tmpcoder-active-filter').length ) {
-                                        let dataFilterClass = $scope.find('.tmpcoder-active-filter').attr('data-filter').substring(1);
-                                        items.each(function() {
-                                            if ( !$(this).hasClass(dataFilterClass) ) {
-                                                loadedItems = false;
-                                            } else {
-                                                loadedItems = true;
-                                                return false;
+                    iGrid.on( 'load.infiniteScroll', function( event, response ) {
+                        pagesLoaded++;
+
+                        // get posts from response
+                        var items = $( response ).find( scopeClass ).find( '.tmpcoder-grid-item' );
+
+                        if ( $scope.find('.woocommerce-result-count').length ) {
+                            var resultCount = $scope.find('.woocommerce-result-count').text();
+                            var updatedResultCount = resultCount.replace( /\d\u2013\d+/, '1\u2013' + ( $scope.find('.tmpcoder-grid-item').length + items.length ) );
+                            $scope.find('.woocommerce-result-count').text(updatedResultCount);
+                        }
+                        
+                        iGrid.infiniteScroll( 'appendItems', items );
+                        iGrid.isotope( 'appended', items );
+
+                        items.imagesLoaded().progress( function( instance, image ) {
+                            isotopeLayout( settings );
+
+                            // Fix Layout
+                            setTimeout(function() {
+                                isotopeLayout( settings );
+                                isotopeFilters( settings );
+                            }, 10 );
+                
+                            setTimeout(function() {
+                                iGrid.addClass( 'grid-images-loaded' );
+                            }, 500 );
+                        });
+
+                        // Loading
+                        pagination.find( '.tmpcoder-pagination-loading' ).hide();
+
+                        if ( settings.pagination_max_pages - 1 !== pagesLoaded ) {
+                            if ( 'load-more' === settings.pagination_type ) {
+                                pagination.find( '.tmpcoder-load-more-btn' ).fadeIn();
+
+                                if ( $scope.find('.tmpcoder-grid-filters').length ) {
+                                    if ( '*' !== $scope.find('.tmpcoder-active-filter').attr('data-filter') ) {
+                                        if ( 0 < $scope.find('.tmpcoder-active-filter').length ) {
+                                            let dataFilterClass = $scope.find('.tmpcoder-active-filter').attr('data-filter').substring(1);
+                                            items.each(function() {
+                                                if ( !$(this).hasClass(dataFilterClass) ) {
+                                                    loadedItems = false;
+                                                } else {
+                                                    loadedItems = true;
+                                                    return false;
+                                                }
+                                            });
+                
+                                            if ( !loadedItems ) {
+                                                $scope.find( '.tmpcoder-grid' ).infiniteScroll( 'loadNextPage' );
                                             }
-                                        });
-            
-                                        if ( !loadedItems ) {
-                                            $scope.find( '.tmpcoder-grid' ).infiniteScroll( 'loadNextPage' );
                                         }
                                     }
                                 }
                             }
+                        } else {
+                            pagination.find( '.tmpcoder-pagination-finish' ).fadeIn( 1000 );
+                            pagination.delay( 2000 ).fadeOut( 1000 );
+                            setTimeout(function() {
+                                pagination.find( '.tmpcoder-pagination-loading' ).hide();
+                            }, 500 );
                         }
-                    } else {
-                        pagination.find( '.tmpcoder-pagination-finish' ).fadeIn( 1000 );
-                        pagination.delay( 2000 ).fadeOut( 1000 );
+
+                        // Init Likes
+                        // No need for this anymore
+                        // setTimeout(function() {
+                        //  postLikes( settings );
+                        // }, 300 );
+
+                        // Init Lightbox
+                        lightboxPopup( settings );
+                        VideoLightBoxWidget();
+
+                        // Fix Lightbox
+                        iGrid.data( 'lightGallery' ).destroy( true );
+                        iGrid.lightGallery( settings.lightbox );
+
+                        // Init Media Hover Link
+                        mediaHoverLink();
+
+                        // Init Post Sharing
+                        postSharing();
+
+                        lazyLoadObserver();
+
+                        // Maybe there is some other way
                         setTimeout(function() {
-                            pagination.find( '.tmpcoder-pagination-loading' ).hide();
-                        }, 500 );
-                    }
+                            setEqualHeight(settings);
+                            window.dispatchEvent(new Event('resize'));
+                        }, 500);
+                    });
 
-                    // Init Likes
-                    // No need for this anymore
-                    // setTimeout(function() {
-                    //  postLikes( settings );
-                    // }, 300 );
-
-                    // Init Lightbox
-                    lightboxPopup( settings );
-
-                    // Fix Lightbox
-                    iGrid.data( 'lightGallery' ).destroy( true );
-                    iGrid.lightGallery( settings.lightbox );
-
-                    // Init Media Hover Link
-                    mediaHoverLink();
-
-                    // Init Post Sharing
-                    postSharing();
-
-                    lazyLoadObserver();
-                    // Maybe there is some other way
-                    window.dispatchEvent(new Event('resize'));
-                });
-
-                pagination.find( '.tmpcoder-load-more-btn' ).on( 'click', function() {
-                    iGrid.infiniteScroll( 'loadNextPage' );
-                    return false;
-                });
-
+                    pagination.find( '.tmpcoder-load-more-btn' ).on( 'click', function() {
+                        iGrid.infiniteScroll( 'loadNextPage' );
+                        return false;
+                    });
+                } else {
+                    $scope.find( '.tmpcoder-load-more-btn' ).on( 'click', function() {
+                        alert( 'Load More is Disabled in the Editor! Please Preview this Page to see it in action' );
+                    });
+                }
             }
 
         // Slider
@@ -3640,15 +3655,16 @@
             settings = JSON.parse( iGrid.attr( 'data-slick' ) );
 
             var sliderClass = $scope.attr('class'),
-                sliderColumnsDesktop = sliderClass.match(/tmpcoder-grid-slider-columns-\d/) ? sliderClass.match(/tmpcoder-grid-slider-columns-\d/).join().slice(-1) : 2,
-                sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
-                sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? sliderClass.match(/columns--laptop\d/).join().slice(-1) : sliderColumnsDesktop,
-                sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? sliderClass.match(/columns--tablet\d/).join().slice(-1) : 2,
-                sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
-                sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
-                sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
+                sliderColumnsDesktop = sliderClass.match(/tmpcoder-grid-slider-columns-\d/) ? +sliderClass.match(/tmpcoder-grid-slider-columns-\d/).join().slice(-1) : 2,
+                sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? +sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
+                sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? +sliderClass.match(/columns--laptop\d/).join().slice(-1) : sliderColumnsDesktop,
+                sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? +sliderClass.match(/columns--tablet\d/).join().slice(-1) : 2,
+                sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? +sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
+                sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? +sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
+                sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? +sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
                 sliderRows = settings.sliderRows,
                 sliderSlidesToScroll = settings.sliderSlidesToScroll;
+
 
             // GOGA - add rows control and vertical gutter maybe
             iGrid.slick({
@@ -3714,6 +3730,8 @@
                 ],
             });
 
+            VideoLightBoxWidget();
+            
             var gridNavPrevArrow = $scope.find('.tmpcoder-grid-slider-prev-arrow');
             var gridNavNextArrow = $scope.find('.tmpcoder-grid-slider-next-arrow');
 
@@ -3726,7 +3744,7 @@
                             gridNavNextArrow.addClass('tmpcoder-adjust-slider-next-arrow');
                         }
                     });
-    
+
                     $(window).smartresize(function() {
                         if ( $(window).width() <= ($scope.outerWidth() + gridNavPrevArrow.outerWidth() + gridNavNextArrow.outerWidth() + positionSum) ) {
                             gridNavPrevArrow.addClass('tmpcoder-adjust-slider-prev-arrow');
@@ -3761,7 +3779,7 @@
                 });
             }
         }
-        
+
         checkWishlistAndCompare();
         addRemoveCompare();
         addRemoveWishlist();
@@ -3998,35 +4016,44 @@
                 var thisImgSrc;
                 let secondaryImg;
                 iGrid.find('.tmpcoder-grid-media-wrap').on('mouseover', function() {
-                        // img = $(this).find( 'img' );
-                        // thisImgSrc = img.attr('src');
-                        
-                        // secondaryImg = $(this).find('.tmpcoder-grid-image-wrap').data('src-secondary');
-                        
-                        // if ( isValidHttpUrl(secondaryImg) ) {
-                        //  img.attr( 'src', secondaryImg );
-                        // }
-                        
-                        if ( $(this).find('img:nth-of-type(2)').attr('src') !== undefined && $(this).find('img:nth-of-type(2)').attr('src') !== '' ) {
-                            // $(this).find('img:first-of-type').fadeOut(0).addClass('tmpcoder-hidden-img');
-                            // $(this).find('img:nth-of-type(2)').fadeIn(500).removeClass('tmpcoder-hidden-img');
+                    // img = $(this).find( 'img' );
+                    // thisImgSrc = img.attr('src');
+                    
+                    // secondaryImg = $(this).find('.tmpcoder-grid-image-wrap').data('src-secondary');
+                    
+                    // if ( isValidHttpUrl(secondaryImg) ) {
+                    //  img.attr( 'src', secondaryImg );
+                    // }
+                    
+                    if ( $(this).find('img:nth-of-type(2)').attr('src') !== undefined && $(this).find('img:nth-of-type(2)').attr('src') !== '' ) {
+                        // $(this).find('img:first-of-type').fadeOut(0).addClass('tmpcoder-hidden-img');
+                        // $(this).find('img:nth-of-type(2)').fadeIn(500).removeClass('tmpcoder-hidden-img');
+
+                        if ($(this).closest('[data-widget_type="tmpcoder-post-grid.default"]'))
+                        {
+                            $(this).find('.grid-main-image').addClass('tmpcoder-hidden-img');
+                            $(this).find('img:nth-of-type(2)').removeClass('tmpcoder-hidden-img');
+                        }
+                        else
+                        {
                             $(this).find('img:first-of-type').addClass('tmpcoder-hidden-img');
                             $(this).find('img:nth-of-type(2)').removeClass('tmpcoder-hidden-img');
                         }
-                    });
-    
-                    iGrid.find('.tmpcoder-grid-media-wrap').on('mouseleave', function() {
-                        // if ( secondaryImg == img.attr('src') ) {
-                        //  img.attr('src', thisImgSrc);
-                        // }
-    
-                        if ( $(this).find('img:nth-of-type(2)').attr('src') !== undefined && $(this).find('img:nth-of-type(2)').attr('src') !== '' ) {
-                            // $(this).find('img:nth-of-type(2)').fadeOut(0).addClass('tmpcoder-hidden-img');
-                            // $(this).find('img:first-of-type').fadeIn(500).removeClass('tmpcoder-hidden-img');
-                            $(this).find('img:nth-of-type(2)').addClass('tmpcoder-hidden-img');
-                            $(this).find('img:first-of-type').removeClass('tmpcoder-hidden-img');
-                        }
-                    });
+                    }
+                });
+
+                iGrid.find('.tmpcoder-grid-media-wrap').on('mouseleave', function() {
+                    // if ( secondaryImg == img.attr('src') ) {
+                    //  img.attr('src', thisImgSrc);
+                    // }
+
+                    if ( $(this).find('img:nth-of-type(2)').attr('src') !== undefined && $(this).find('img:nth-of-type(2)').attr('src') !== '' ) {
+                        // $(this).find('img:nth-of-type(2)').fadeOut(0).addClass('tmpcoder-hidden-img');
+                        // $(this).find('img:first-of-type').fadeIn(500).removeClass('tmpcoder-hidden-img');
+                        $(this).find('img:nth-of-type(2)').addClass('tmpcoder-hidden-img');
+                        $(this).find('img:first-of-type').removeClass('tmpcoder-hidden-img');
+                    }
+                });
             }
             
             function isValidHttpUrl(string) {
@@ -4548,7 +4575,7 @@
                     gutter: gutterHr
                 },
                 transitionDuration: transDuration,
-                percentPosition: true
+                    percentPosition: true
             });
         }
 
@@ -4587,7 +4614,7 @@
                     });
                 }, {});
                 
-                $scope.find('.tmpcoder-grid-image-wrap img:first-of-type').each(function() {
+                $scope.find('.tmpcoder-grid-image-wrap img:first-of-type, .tmpcoder-grid-video-wrap img:first-of-type').each(function() {
                     lazyLoadObserver.observe($(this)[0]);
                 });
             }, 100);
@@ -4708,7 +4735,6 @@
 
                     var url = window.location.pathname + window.location.search + filterHash;
                     url = TmpcodersanitizeURL(url);
-
                     window.location.href = url;
                 }
 
@@ -4760,6 +4786,7 @@
                 // Init Lightbox
                 iGrid.lightGallery( settings.lightbox );
             });
+
         }
 
         function checkWishlistAndCompare() {
@@ -4768,16 +4795,17 @@
             if ( iGrid.find('.tmpcoder-wishlist-add').length ) {
 
                 $.ajax({
-                    url: tmpcoder_plugin_script.ajax_url,
-                    type: 'POST',
-                    data: {
-                        action: 'check_product_in_wishlist_grid',
-                        nonce: tmpcoder_plugin_script.nonce,
-                    },
-                    success: function(response) {
-                        wishlistArray = response;
-                    }
+                        url: tmpcoder_plugin_script.ajax_url,
+                        type: 'POST',
+                        data: {
+                            action: 'check_product_in_wishlist_grid',
+                            nonce: tmpcoder_plugin_script.nonce,
+                        },
+                        success: function(response) {
+                                wishlistArray = response;
+                        }
                 });
+                
                 
                 iGrid.find('.tmpcoder-wishlist-add').each(function() {
                     var wishlistBtn = $(this);
@@ -4798,19 +4826,20 @@
                 var compareArray = [];
                 
                 $.ajax({
-                    url: tmpcoder_plugin_script.ajax_url,
-                    type: 'POST',
-                    data: {
-                        action: 'check_product_in_compare_grid',
-                        nonce: tmpcoder_plugin_script.nonce,
-                    },
-                    success: function(response) {
-                        compareArray = response;
-                    },
-                    error: function(error) {
-                        console.log(error);
-                    }
+                        url: tmpcoder_plugin_script.ajax_url,
+                        type: 'POST',
+                        data: {
+                            action: 'check_product_in_compare_grid',
+                            nonce: tmpcoder_plugin_script.nonce,
+                        },
+                        success: function(response) {
+                            compareArray = response;
+                        },
+                        error: function(error) {
+                            console.log(error);
+                        }
                 });
+            
                 
                 iGrid.find('.tmpcoder-compare-add').each(function() {
                     var compareBtn = $(this);
@@ -4875,7 +4904,7 @@
                                     popupImage,
                                     animationClass = 'tmpcoder-added-to-compare-default',
                                     removeAnimationClass;
-        
+
                                 if ( 'slide-left' === popupAnimation ) {
                                     animationClass = 'tmpcoder-added-to-compare-slide-in-left';
                                     removeAnimationClass = 'tmpcoder-added-to-compare-slide-out-left';
@@ -4891,7 +4920,7 @@
                                 } else {
                                     removeAnimationClass = 'tmpcoder-added-to-compare-popup-hide';
                                 }
-        
+
                                 if ( '' !== popupImageSrc ) {
                                     popupImage = '<div class="tmpcoder-added-tcomp-popup-img"><img src='+popupImageSrc+' alt="" /></div>';
                                 } else {
@@ -4900,7 +4929,7 @@
                                 
                                 if ( !($scope.find('.tmpcoder-grid').find('#tmpcoder-added-to-comp-'+product_id).length > 0) ) {
                                     $scope.find('.tmpcoder-grid').append('<div id="tmpcoder-added-to-comp-'+product_id+'" class="tmpcoder-added-to-compare-popup ' + animationClass + '">'+ popupImage +'<div class="tmpcoder-added-tc-title"><p>'+ popupText +' was added to Compare</p><p><a target='+ popupTarget +' href='+popupLink+'>View Compare</a></p></div></div>');
-        
+
                                     setTimeout(() => {
                                         $scope.find('#tmpcoder-added-to-comp-'+product_id).addClass(removeAnimationClass);
                                         setTimeout(() => {
@@ -4928,14 +4957,14 @@
                         type: 'POST',
                         data: {
                             action: 'remove_from_compare',
-                            product_id: product_id,
                             nonce: tmpcoder_plugin_script.nonce,
+                            product_id: product_id
                         },
                         success: function() {
                             $scope.find('.tmpcoder-compare-remove[data-product-id="' + product_id + '"]').hide();
                             $scope.find('.tmpcoder-compare-add[data-product-id="' + product_id + '"]').show();
                             $scope.find('.tmpcoder-compare-add[data-product-id="' + product_id + '"]').fadeTo(500, 1);
-                            changeActionTargetProductId(product_id);
+                             changeActionTargetProductId(product_id);
                             $(document).trigger('removed_from_compare');
                         }
                     });
@@ -4965,14 +4994,14 @@
                         type: 'POST',
                         data: {
                             action: 'add_to_wishlist',
-                            product_id: product_id,
                             nonce: tmpcoder_plugin_script.nonce,
+                            product_id: product_id
                         },
                         success: function() {
                             $scope.find('.tmpcoder-wishlist-add[data-product-id="' + product_id + '"]').hide();
                             $scope.find('.tmpcoder-wishlist-remove[data-product-id="' + product_id + '"]').show();
                             $scope.find('.tmpcoder-wishlist-remove[data-product-id="' + product_id + '"]').fadeTo(500, 1);
-                            changeActionTargetProductId(product_id);
+                             changeActionTargetProductId(product_id);
                             $(document).trigger('added_to_wishlist');
 
                             if ( 'sidebar' === event_target.data('atw-popup') ) {
@@ -4997,7 +5026,7 @@
                                     popupImage,
                                     animationClass = 'tmpcoder-added-to-wishlist-default',
                                     removeAnimationClass;
-        
+
                                 if ( 'slide-left' === popupAnimation ) {
                                     animationClass = 'tmpcoder-added-to-wishlist-slide-in-left';
                                     removeAnimationClass = 'tmpcoder-added-to-wishlist-slide-out-left';
@@ -5013,7 +5042,7 @@
                                 } else {
                                     removeAnimationClass = 'tmpcoder-added-to-wishlist-popup-hide';
                                 }
-        
+
                                 if ( '' !== popupImageSrc ) {
                                     popupImage = '<div class="tmpcoder-added-tw-popup-img"><img src='+popupImageSrc+' alt="" /></div>';
                                 } else {
@@ -5054,14 +5083,14 @@
                         type: 'POST',
                         data: {
                             action: 'remove_from_wishlist',
-                            product_id: product_id,
                             nonce: tmpcoder_plugin_script.nonce,
+                            product_id: product_id
                         },
                         success: function() {
                             $scope.find('.tmpcoder-wishlist-remove[data-product-id="' + product_id + '"]').hide();
                             $scope.find('.tmpcoder-wishlist-add[data-product-id="' + product_id + '"]').show();
                             $scope.find('.tmpcoder-wishlist-add[data-product-id="' + product_id + '"]').fadeTo(500, 1);
-                            changeActionTargetProductId(product_id);
+                             changeActionTargetProductId(product_id);
                             $(document).trigger('removed_from_wishlist');
                         }
                     });
@@ -5072,106 +5101,99 @@
                     $scope.find('.tmpcoder-wishlist-add[data-product-id="' + actionTargetProductId + '"]').show();
                     $scope.find('.tmpcoder-wishlist-add[data-product-id="' + actionTargetProductId + '"]').fadeTo(500, 1);
                 });
+
             }   
         }
-    } 
-
+    }
     /* Post Grid Widget Js End */
 
     /* Testimonial Carousel js start */
-
+    
     const widgetTestimonialCarousel = function( $scope , $ ) {
         var testimonialCarousel = $scope.find( '.tmpcoder-testimonial-carousel' );
         var settings = JSON.parse( testimonialCarousel.attr( 'data-slick' ) );
         
         // Slider Columns
         var sliderClass = $scope.attr('class'),
-            sliderColumnsDesktop = sliderClass.match(/tmpcoder-testimonial-slider-columns-\d/) ? sliderClass.match(/tmpcoder-testimonial-slider-columns-\d/).join().slice(-1) : 2,
-            sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
-            sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? sliderClass.match(/columns--laptop\d/).join().slice(-1) : sliderColumnsDesktop,
-            sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? sliderClass.match(/columns--tablet\d/).join().slice(-1) : 2,
-            sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
-            sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
-            sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
+            sliderColumnsDesktop = sliderClass.match(/tmpcoder-testimonial-slider-columns-\d/) ? +sliderClass.match(/tmpcoder-testimonial-slider-columns-\d/).join().slice(-1) : 2,
+            sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? +sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
+            sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? +sliderClass.match(/columns--laptop\d/).join().slice(-1) : sliderColumnsDesktop,
+            sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? +sliderClass.match(/columns--tablet\d/).join().slice(-1) : 2,
+            sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? +sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
+            sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? +sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
+            sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? +sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
             sliderSlidesToScroll = settings.sliderSlidesToScroll,
             dataSlideEffect = testimonialCarousel.attr('data-slide-effect');
 
-            testimonialCarousel.slick({
-                appendArrows: $scope.find('.tmpcoder-testimonial-controls'),
-                appendDots: $scope.find('.tmpcoder-testimonial-dots'),
-                customPaging: function (slider, i) {
-                    var slideNumber = (i + 1),
-                        totalSlides = slider.slideCount;
-                    return '<span class="tmpcoder-testimonial-dot"></span>';
-                },
-                slidesToShow: sliderColumnsDesktop,
-                responsive: [
-                        {
-                            breakpoint: 1e4,
-                            settings: {
-                                slidesToShow: sliderColumnsWideScreen,
-                                slidesToScroll: sliderSlidesToScroll > sliderColumnsWideScreen ? 1 : sliderSlidesToScroll,
-                                fade: 1 == sliderColumnsWideScreen && "fade" === dataSlideEffect
-                            }
-                        },
-                    {
-                        breakpoint: 10000,
-                        settings: {
-                            slidesToShow: sliderColumnsWideScreen,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsWideScreen ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsWideScreen && 'fade' === dataSlideEffect) ? true : false
-                        }
-                    },
-                    {
-                        breakpoint: 2399,
-                        settings: {
-                            slidesToShow: sliderColumnsDesktop,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsDesktop ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsDesktop && 'fade' === dataSlideEffect) ? true : false
-                        }
-                    },
-                    {
-                        breakpoint: 1221,
-                        settings: {
-                            slidesToShow: sliderColumnsLaptop,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsLaptop ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsLaptop && 'fade' === dataSlideEffect) ? true : false
-                        }
-                    },
-                    {
-                        breakpoint: 1200,
-                        settings: {
-                            slidesToShow: sliderColumnsTabletExtra,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsTabletExtra ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsTabletExtra && 'fade' === dataSlideEffect) ? true : false
-                        }
-                    },
-                    {
-                        breakpoint: 1024,
-                        settings: {
-                            slidesToShow: sliderColumnsTablet,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsTablet ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsTablet && 'fade' === dataSlideEffect) ? true : false
-                        }
-                    },
-                    {
-                        breakpoint: 880,
-                        settings: {
-                            slidesToShow: sliderColumnsMobileExtra,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsMobileExtra ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsMobileExtra && 'fade' === dataSlideEffect) ? true : false
-                        }
-                    },
-                    {
-                        breakpoint: 768,
-                        settings: {
-                            slidesToShow: sliderColumnsMobile,
-                            slidesToScroll: sliderSlidesToScroll > sliderColumnsMobile ? 1 : sliderSlidesToScroll,
-                            fade: (1 == sliderColumnsMobile && 'fade' === dataSlideEffect) ? true : false
-                        }
+        testimonialCarousel.slick({
+            appendArrows: $scope.find('.tmpcoder-testimonial-controls'),
+            appendDots: $scope.find('.tmpcoder-testimonial-dots'),
+            customPaging: function (slider, i) {
+                var slideNumber = (i + 1),
+                    totalSlides = slider.slideCount;
+
+                return '<span class="tmpcoder-testimonial-dot"></span>';
+            },
+            slidesToShow: sliderColumnsDesktop,
+            responsive: [
+                {
+                    breakpoint: 10000,
+                    settings: {
+                        slidesToShow: sliderColumnsWideScreen,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsWideScreen ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsWideScreen && 'fade' === dataSlideEffect) ? true : false
                     }
-                ],
-            });
+                },
+                {
+                    breakpoint: 2399,
+                    settings: {
+                        slidesToShow: sliderColumnsDesktop,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsDesktop ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsDesktop && 'fade' === dataSlideEffect) ? true : false
+                    }
+                },
+                {
+                    breakpoint: 1221,
+                    settings: {
+                        slidesToShow: sliderColumnsLaptop,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsLaptop ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsLaptop && 'fade' === dataSlideEffect) ? true : false
+                    }
+                },
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: sliderColumnsTabletExtra,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsTabletExtra ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsTabletExtra && 'fade' === dataSlideEffect) ? true : false
+                    }
+                },
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: sliderColumnsTablet,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsTablet ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsTablet && 'fade' === dataSlideEffect) ? true : false
+                    }
+                },
+                {
+                    breakpoint: 880,
+                    settings: {
+                        slidesToShow: sliderColumnsMobileExtra,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsMobileExtra ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsMobileExtra && 'fade' === dataSlideEffect) ? true : false
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: sliderColumnsMobile,
+                        slidesToScroll: sliderSlidesToScroll > sliderColumnsMobile ? 1 : sliderSlidesToScroll,
+                        fade: (1 == sliderColumnsMobile && 'fade' === dataSlideEffect) ? true : false
+                    }
+                }
+            ],
+        });
 
         // Show Arrows On Hover
         if ( $scope.hasClass( 'tmpcoder-testimonial-nav-fade' ) ) {
@@ -7624,3 +7646,4 @@
   // smartresize 
   jQuery.fn[sr] = function(fn){  return fn ? this.bind('resize', debounce(fn)) : this.trigger(sr); };
 })(jQuery,'smartresize');
+

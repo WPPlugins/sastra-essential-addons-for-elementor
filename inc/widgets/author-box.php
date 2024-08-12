@@ -318,7 +318,7 @@ class TMPCODER_Author_Box extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-author-box-image img' => 'width: {{SIZE}}px',
+					'{{WRAPPER}} .tmpcoder-author-box-image' => 'width: {{SIZE}}px !important',
 				],
 				'separator' => 'before',
 			]
@@ -423,7 +423,7 @@ class TMPCODER_Author_Box extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-author-box-name' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-author-box-name a' => 'color: {{VALUE}}',
@@ -641,7 +641,7 @@ class TMPCODER_Author_Box extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-author-box-btn' => 'background-color: {{VALUE}}',
 				]

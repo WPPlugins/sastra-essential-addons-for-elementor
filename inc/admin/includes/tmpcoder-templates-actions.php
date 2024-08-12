@@ -31,6 +31,37 @@ class TMPCODER_Templates_Actions {
 
 		// Save Conditions
 		add_action( 'wp_ajax_tmpcoder_save_template_conditions', [ $this, 'tmpcoder_save_template_conditions' ] );
+
+		// Select Conditions
+		add_action( 'wp_ajax_tmpcoder_select_popup_conditions', [ $this, 'tmpcoder_select_popup_conditions' ] );
+	}
+
+	/**
+	** Select Template Conditions
+	*/
+
+	public function tmpcoder_select_popup_conditions() {
+
+		if ( ! isset($_POST['nonce']) || !wp_verify_nonce( sanitize_text_field(wp_unslash($_POST['nonce'])), 'tmpcoder-plugin-options-js')  || !current_user_can( 'manage_options' ) ) {
+		  exit; // Get out of here, the nonce is rotten!
+		}
+
+		$template_id = isset($_POST['template_id']) ? sanitize_text_field(wp_unslash($_POST['template_id'])): false;
+
+		$include_locations = get_post_meta( $template_id, 'tmpcoder_target_include_locations', true );
+
+		TMPCODER_Target_Rules_Fields::target_rule_settings_field(
+			'bsf-target-rules-location',
+			[
+				'title'          => __( 'Display Rules', 'sastra-essential-addons-for-elementor' ),
+				'value'          => '[{"type":"basic-global","specific":null}]',
+				'tags'           => 'site,enable,target,pages',
+				'rule_type'      => 'display',
+				'add_rule_label' => __( 'Add Display Rule', 'sastra-essential-addons-for-elementor' ),
+			],
+			$include_locations
+		);
+		exit();
 	}
 
 	/**
@@ -56,12 +87,23 @@ class TMPCODER_Templates_Actions {
             $sanitized_post = array();
         }
 
+        if ( isset($sanitized_post['specific']) && !empty($sanitized_post['specific']) ){
+            $sanitized_post['specific'] = array_filter($sanitized_post['specific']);
+            if ( !empty($sanitized_post['specific']) ){
+                $specificArr = array();
+                foreach ($sanitized_post['specific'] as $key => $value) {
+                    $specificArr = array_merge($specificArr, $value);
+                }
+                $sanitized_post['specific'] = $specificArr;
+            }
+        }
+
         $tmpcoder_target_rules_array = array();
         $tmpcoder_target_rules_array['bsf-target-rules-location'] = $sanitized_post;
 
 		$target_locations = TMPCODER_Target_Rules_Fields::get_format_rule_value( $tmpcoder_target_rules_array, 'bsf-target-rules-location' );
 
-		update_post_meta( $post_id, 'tmpcoder_target_include_locations', $target_locations );
+        update_post_meta( $post_id, 'tmpcoder_target_include_locations', $target_locations );
 	}
 
 	/**
@@ -82,7 +124,8 @@ class TMPCODER_Templates_Actions {
         $data = $source->get_data([
         	'template_id' => $slug,
 			'kit_id' => $kit,
-			'section_id' => $section
+			'section_id' => $section,
+			'code' => '03DE8-0CE62-C7A95-893AA-91A8F',
         ]);
         
 		echo wp_json_encode($data);
@@ -225,10 +268,14 @@ class TMPCODER_Library_Source extends \Elementor\TemplateLibrary\Source_Base {
 			$url = TMPCODER_DEMO_IMPORT_API . 'prebuild-block/';
 		}
 
-		// Avoid Cache
+		$req_params = [];
+		$license_key = apply_filters('tmpcoder_request_param_pro_license_key', $req_params);
+		$license_key_params = isset( $license_key ) ? '&'.http_build_query( $license_key ) : '' ;
+
+		// Avoid apc_cache_info()
 		$randomNum = substr(str_shuffle("0123456789abcdefghijklmnopqrstvwxyzABCDEFGHIJKLMNOPQRSTVWXYZ"), 0, 7);
 		
-        $response = wp_remote_get($url . $template_id .'.json?='. $randomNum, [
+        $response = wp_remote_get($url . $template_id .'.json?='. $randomNum.$license_key_params, [
 			'timeout'   => 60,
 			'sslverify' => false,
             'user-agent' => 'templatescoder-user-agent',

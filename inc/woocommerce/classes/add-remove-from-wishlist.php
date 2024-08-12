@@ -33,11 +33,17 @@ class TMPCODER_Add_Remove_From_Wishlist {
         }
         $product_id = intval( $_POST['product_id'] );
         $user_id = get_current_user_id();
+
+        if (is_multisite()) {
+            $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+        } else {
+            $wishlist_key = 'tmpcoder_wishlist';
+        }
         
         // NEW CODE
         if ($user_id > 0) {
-            $wishlist = get_user_meta( get_current_user_id(), 'tmpcoder_wishlist', true );
-            $wishlist = get_user_meta($user_id, 'tmpcoder_wishlist', true);
+            // $wishlist = get_user_meta( get_current_user_id(), 'tmpcoder_wishlist', true );
+            $wishlist = get_user_meta($user_id, $wishlist_key, true);
             if (!$wishlist) {
                 $wishlist = array();
             }
@@ -53,7 +59,7 @@ class TMPCODER_Add_Remove_From_Wishlist {
         $wishlist[] = $product_id;
     
         if ($user_id > 0) {
-            update_user_meta($user_id, 'tmpcoder_wishlist', $wishlist);
+            update_user_meta($user_id, $wishlist_key, $wishlist);
         } else {
             $this->set_wishlist_to_cookie($wishlist);
         }
@@ -73,8 +79,14 @@ class TMPCODER_Add_Remove_From_Wishlist {
         $product_id = intval( $_POST['product_id'] );
         $user_id = get_current_user_id();
 
+        if (is_multisite()) {
+            $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+        } else {
+            $wishlist_key = 'tmpcoder_wishlist';
+        }
+
         if ($user_id > 0) {
-            $wishlist = get_user_meta($user_id, 'tmpcoder_wishlist', true);
+            $wishlist = get_user_meta($user_id, $wishlist_key, true);
             if (!$wishlist) {
                 $wishlist = array();
             }
@@ -85,7 +97,7 @@ class TMPCODER_Add_Remove_From_Wishlist {
         $wishlist = array_diff($wishlist, array($product_id));
     
         if ($user_id > 0) {
-            update_user_meta($user_id, 'tmpcoder_wishlist', $wishlist);
+            update_user_meta($user_id, $wishlist_key, $wishlist);
         } else {
             $this->set_wishlist_to_cookie($wishlist);
         }

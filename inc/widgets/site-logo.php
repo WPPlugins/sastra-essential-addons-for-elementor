@@ -51,7 +51,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Site Logo', 'header-footer-elementor' );
+		return __( 'Site Logo', 'sastra-essential-addons-for-elementor' );
 	}
 
 	/**
@@ -107,17 +107,17 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->start_controls_section(
 			'section_site_image',
 			[
-				'label' => __( 'Site Logo', 'header-footer-elementor' ),
+				'label' => __( 'Site Logo', 'sastra-essential-addons-for-elementor' ),
 			]
 		);
 
 		$this->add_control(
 			'site_logo_fallback',
 			[
-				'label'       => __( 'Custom Image', 'header-footer-elementor' ),
+				'label'       => __( 'Custom Image', 'sastra-essential-addons-for-elementor' ),
 				'type'        => Controls_Manager::SWITCHER,
-				'yes'         => __( 'Yes', 'header-footer-elementor' ),
-				'no'          => __( 'No', 'header-footer-elementor' ),
+				'yes'         => __( 'Yes', 'sastra-essential-addons-for-elementor' ),
+				'no'          => __( 'No', 'sastra-essential-addons-for-elementor' ),
 				'default'     => 'no',
 				'render_type' => 'template',
 			]
@@ -126,7 +126,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'custom_image',
 			[
-				'label'     => __( 'Add Image', 'header-footer-elementor' ),
+				'label'     => __( 'Add Image', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::MEDIA,
 				'dynamic'   => [
 					'active' => true,
@@ -144,26 +144,26 @@ class TMPCODER_Site_Logo extends Widget_Base {
 			Group_Control_Image_Size::get_type(),
 			[
 				'name'    => 'site_logo_size',
-				'label'   => __( 'Image Size', 'header-footer-elementor' ),
+				'label'   => __( 'Image Size', 'sastra-essential-addons-for-elementor' ),
 				'default' => 'medium',
 			]
 		);
 		$this->add_responsive_control(
 			'align',
 			[
-				'label'              => __( 'Alignment', 'header-footer-elementor' ),
+				'label'              => __( 'Alignment', 'sastra-essential-addons-for-elementor' ),
 				'type'               => Controls_Manager::CHOOSE,
 				'options'            => [
 					'left'   => [
-						'title' => __( 'Left', 'header-footer-elementor' ),
+						'title' => __( 'Left', 'sastra-essential-addons-for-elementor' ),
 						'icon'  => 'fa fa-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'header-footer-elementor' ),
+						'title' => __( 'Center', 'sastra-essential-addons-for-elementor' ),
 						'icon'  => 'fa fa-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'header-footer-elementor' ),
+						'title' => __( 'Right', 'sastra-essential-addons-for-elementor' ),
 						'icon'  => 'fa fa-align-right',
 					],
 				],
@@ -178,11 +178,11 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'caption_source',
 			[
-				'label'   => __( 'Caption', 'header-footer-elementor' ),
+				'label'   => __( 'Caption', 'sastra-essential-addons-for-elementor' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'no'  => __( 'No', 'header-footer-elementor' ),
-					'yes' => __( 'Yes', 'header-footer-elementor' ),
+					'no'  => __( 'No', 'sastra-essential-addons-for-elementor' ),
+					'yes' => __( 'Yes', 'sastra-essential-addons-for-elementor' ),
 				],
 				'default' => 'no',
 			]
@@ -191,10 +191,10 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'caption',
 			[
-				'label'       => __( 'Custom Caption', 'header-footer-elementor' ),
+				'label'       => __( 'Custom Caption', 'sastra-essential-addons-for-elementor' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
-				'placeholder' => __( 'Enter caption', 'header-footer-elementor' ),
+				'placeholder' => __( 'Enter caption', 'sastra-essential-addons-for-elementor' ),
 				'condition'   => [
 					'caption_source' => 'yes',
 				],
@@ -208,14 +208,14 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'link_to',
 			[
-				'label'   => __( 'Link', 'header-footer-elementor' ),
+				'label'   => __( 'Link', 'sastra-essential-addons-for-elementor' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'default',
 				'options' => [
-					'default' => __( 'Default', 'header-footer-elementor' ),
-					'none'    => __( 'None', 'header-footer-elementor' ),
-					'file'    => __( 'Media File', 'header-footer-elementor' ),
-					'custom'  => __( 'Custom URL', 'header-footer-elementor' ),
+					'default' => __( 'Default', 'sastra-essential-addons-for-elementor' ),
+					'none'    => __( 'None', 'sastra-essential-addons-for-elementor' ),
+					'file'    => __( 'Media File', 'sastra-essential-addons-for-elementor' ),
+					'custom'  => __( 'Custom URL', 'sastra-essential-addons-for-elementor' ),
 				],
 			]
 		);
@@ -223,12 +223,12 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'link',
 			[
-				'label'       => __( 'Link', 'header-footer-elementor' ),
+				'label'       => __( 'Link', 'sastra-essential-addons-for-elementor' ),
 				'type'        => Controls_Manager::URL,
 				'dynamic'     => [
 					'active' => true,
 				],
-				'placeholder' => __( 'https://your-link.com', 'header-footer-elementor' ),
+				'placeholder' => __( 'https://your-link.com', 'sastra-essential-addons-for-elementor' ),
 				'condition'   => [
 					'link_to' => 'custom',
 				],
@@ -239,13 +239,13 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'open_lightbox',
 			[
-				'label'     => __( 'Lightbox', 'header-footer-elementor' ),
+				'label'     => __( 'Lightbox', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'default',
 				'options'   => [
-					'default' => __( 'Default', 'header-footer-elementor' ),
-					'yes'     => __( 'Yes', 'header-footer-elementor' ),
-					'no'      => __( 'No', 'header-footer-elementor' ),
+					'default' => __( 'Default', 'sastra-essential-addons-for-elementor' ),
+					'yes'     => __( 'Yes', 'sastra-essential-addons-for-elementor' ),
+					'no'      => __( 'No', 'sastra-essential-addons-for-elementor' ),
 				],
 				'condition' => [
 					'link_to' => 'file',
@@ -256,7 +256,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'view',
 			[
-				'label'   => __( 'View', 'header-footer-elementor' ),
+				'label'   => __( 'View', 'sastra-essential-addons-for-elementor' ),
 				'type'    => Controls_Manager::HIDDEN,
 				'default' => 'traditional',
 			]
@@ -277,7 +277,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_site_logo_image',
 			[
-				'label' => __( 'Site logo', 'header-footer-elementor' ),
+				'label' => __( 'Site logo', 'sastra-essential-addons-for-elementor' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -285,7 +285,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_responsive_control(
 			'width',
 			[
-				'label'              => __( 'Width', 'header-footer-elementor' ),
+				'label'              => __( 'Width', 'sastra-essential-addons-for-elementor' ),
 				'type'               => Controls_Manager::SLIDER,
 				'default'            => [
 					'unit' => '%',
@@ -321,7 +321,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_responsive_control(
 			'space',
 			[
-				'label'              => __( 'Max Width', 'header-footer-elementor' ) . ' (%)',
+				'label'              => __( 'Max Width', 'sastra-essential-addons-for-elementor' ) . ' (%)',
 				'type'               => Controls_Manager::SLIDER,
 				'default'            => [
 					'unit' => '%',
@@ -357,7 +357,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'site_logo_background_color',
 			[
-				'label'     => __( 'Background Color', 'header-footer-elementor' ),
+				'label'     => __( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-site-logo-set .tmpcoder-site-logo-container' => 'background-color: {{VALUE}};',
@@ -368,16 +368,16 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'site_logo_image_border',
 			[
-				'label'       => __( 'Border Style', 'header-footer-elementor' ),
+				'label'       => __( 'Border Style', 'sastra-essential-addons-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'none',
 				'label_block' => false,
 				'options'     => [
-					'none'   => __( 'None', 'header-footer-elementor' ),
-					'solid'  => __( 'Solid', 'header-footer-elementor' ),
-					'double' => __( 'Double', 'header-footer-elementor' ),
-					'dotted' => __( 'Dotted', 'header-footer-elementor' ),
-					'dashed' => __( 'Dashed', 'header-footer-elementor' ),
+					'none'   => __( 'None', 'sastra-essential-addons-for-elementor' ),
+					'solid'  => __( 'Solid', 'sastra-essential-addons-for-elementor' ),
+					'double' => __( 'Double', 'sastra-essential-addons-for-elementor' ),
+					'dotted' => __( 'Dotted', 'sastra-essential-addons-for-elementor' ),
+					'dashed' => __( 'Dashed', 'sastra-essential-addons-for-elementor' ),
 				],
 				'selectors'   => [
 					'{{WRAPPER}} .tmpcoder-site-logo-container .tmpcoder-site-logo-img' => 'border-style: {{VALUE}};',
@@ -387,7 +387,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'site_logo_image_border_size',
 			[
-				'label'      => __( 'Border Width', 'header-footer-elementor' ),
+				'label'      => __( 'Border Width', 'sastra-essential-addons-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -409,7 +409,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'site_logo_image_border_color',
 			[
-				'label'     => __( 'Border Color', 'header-footer-elementor' ),
+				'label'     => __( 'Border Color', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'global'    => [
 					'default' => Global_Colors::COLOR_PRIMARY,
@@ -427,7 +427,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_responsive_control(
 			'image_border_radius',
 			[
-				'label'              => __( 'Border Radius', 'header-footer-elementor' ),
+				'label'              => __( 'Border Radius', 'sastra-essential-addons-for-elementor' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', '%' ],
 				'selectors'          => [
@@ -453,14 +453,14 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->start_controls_tab(
 			'normal',
 			[
-				'label' => __( 'Normal', 'header-footer-elementor' ),
+				'label' => __( 'Normal', 'sastra-essential-addons-for-elementor' ),
 			]
 		);
 
 		$this->add_control(
 			'opacity',
 			[
-				'label'     => __( 'Opacity', 'header-footer-elementor' ),
+				'label'     => __( 'Opacity', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -488,13 +488,13 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->start_controls_tab(
 			'hover',
 			[
-				'label' => __( 'Hover', 'header-footer-elementor' ),
+				'label' => __( 'Hover', 'sastra-essential-addons-for-elementor' ),
 			]
 		);
 		$this->add_control(
 			'opacity_hover',
 			[
-				'label'     => __( 'Opacity', 'header-footer-elementor' ),
+				'label'     => __( 'Opacity', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -511,7 +511,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'background_hover_transition',
 			[
-				'label'     => __( 'Transition Duration', 'header-footer-elementor' ),
+				'label'     => __( 'Transition Duration', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -536,7 +536,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'hover_animation',
 			[
-				'label' => __( 'Hover Animation', 'header-footer-elementor' ),
+				'label' => __( 'Hover Animation', 'sastra-essential-addons-for-elementor' ),
 				'type'  => Controls_Manager::HOVER_ANIMATION,
 			]
 		);
@@ -557,7 +557,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_caption',
 			[
-				'label'     => __( 'Caption', 'header-footer-elementor' ),
+				'label'     => __( 'Caption', 'sastra-essential-addons-for-elementor' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'caption_source!' => 'none',
@@ -568,7 +568,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'text_color',
 			[
-				'label'     => __( 'Text Color', 'header-footer-elementor' ),
+				'label'     => __( 'Text Color', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -583,7 +583,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_control(
 			'caption_background_color',
 			[
-				'label'     => __( 'Background Color', 'header-footer-elementor' ),
+				'label'     => __( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .widget-image-caption' => 'background-color: {{VALUE}};',
@@ -613,7 +613,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_responsive_control(
 			'caption_padding',
 			[
-				'label'              => __( 'Padding', 'header-footer-elementor' ),
+				'label'              => __( 'Padding', 'sastra-essential-addons-for-elementor' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', 'em', '%' ],
 				'selectors'          => [
@@ -625,7 +625,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		$this->add_responsive_control(
 			'caption_space',
 			[
-				'label'              => __( 'Spacing', 'header-footer-elementor' ),
+				'label'              => __( 'Spacing', 'sastra-essential-addons-for-elementor' ),
 				'type'               => Controls_Manager::SLIDER,
 				'range'              => [
 					'px' => [

@@ -31,7 +31,7 @@ $featuredList = array();
     );
     array_push($featuredList, $featuredArr);
 
-    if (get_template() == 'sastra') {
+    if (get_template() == 'sastrawp') {
         $featuredArr = array(
             'title' => __( 'Prebuilt Websites', 'sastra-essential-addons-for-elementor' ),
             'icon' => 'prebuilt-websites.svg',
@@ -59,11 +59,11 @@ $featuredList = array();
         'action_link' => admin_url('admin.php?page=sastra-welcome&tab=widgets'),
         'description' => __( 'Turn off your widgets to optimize your website speed.', 'sastra-essential-addons-for-elementor' ),
         'target' => '',
-        'extra_class' => ((function_exists('get_template') && get_template() == 'sastra') ? 'set-box' : ''),
+        'extra_class' => ((function_exists('get_template') && get_template() == 'sastrawp') ? 'set-box' : ''),
     );
     array_push($featuredList, $featuredArr);
 
-    if (get_template() == 'sastra') {
+    if (get_template() == 'sastrawp' && class_exists('ReduxFramework')) {
         $featuredArr = array(
             'title' => __( 'Global Options', 'sastra-essential-addons-for-elementor' ),
             'icon' => 'global-setting.svg',

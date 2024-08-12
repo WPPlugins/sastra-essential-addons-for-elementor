@@ -635,7 +635,7 @@ class TMPCODER_Progress_Bar extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'condition' => [
 					'circle_prline_bg_type' => 'color',
 					'layout' => 'circle',

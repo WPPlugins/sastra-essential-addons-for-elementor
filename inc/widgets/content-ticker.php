@@ -1091,7 +1091,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ticker-heading' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-ticker-heading::before' => 'border-right-color: {{VALUE}};background-color: {{VALUE}};',
@@ -1153,7 +1153,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ticker-heading:hover' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-ticker-heading:hover:before' => 'border-right-color: {{VALUE}};background-color: {{VALUE}};',
@@ -1490,7 +1490,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#555555',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-ticker-title a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .tmpcoder-ticker-title, .tmpcoder-ticker-title a' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-ticker-title:after' => 'color: {{VALUE}};',
 				],
 			]
@@ -1595,7 +1595,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ticker-arrow' => 'background-color: {{VALUE}};',
 				],
@@ -1831,11 +1831,25 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 
 		in_array( $settings[ 'query_source' ], ['pro-pd', 'pro-ft', 'pro-sl'] ) ? $settings[ 'query_source' ] = 'post' : '';
 
+		$ids_array = '';
+
+		if (isset($settings[ 'query_exclude_'. $settings[ 'query_source' ] ])) {
+
+			$slug_args = [
+			    'post_type'      => $settings[ 'query_source' ],
+			    'posts_per_page' => -1,
+			    'post_name__in'  => isset($settings[ 'query_exclude_'. $settings[ 'query_source' ] ]) ? $settings[ 'query_exclude_'. $settings[ 'query_source' ] ] : '',
+			    'fields'         => 'ids' 
+			];
+
+			$ids_array = get_posts( $slug_args );
+		}
+
 		// Dynamic
 		$args = [
 			'post_type' => $settings[ 'query_source' ],
 			'tax_query' => $this->get_tax_query_args(),
-			'post__not_in' => isset($settings[ 'query_exclude_'. $settings[ 'query_source' ] ]) ? $settings[ 'query_exclude_'. $settings[ 'query_source' ] ] : '',
+			'post__not_in' => $ids_array,
 			'posts_per_page' => $settings['query_posts_per_page'],
 			'orderby' => $settings[ 'post_orderby' ],
 			'order' => $settings[ 'post_order' ],
@@ -1853,7 +1867,8 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 
 			$args = [
 				'post_type' => $settings[ 'query_source' ],
-				'post__in' => $post_ids,
+				// 'post__in' => $post_ids,
+				'post_name__in' => $post_ids,
 				'orderby' => $settings[ 'post_orderby' ],
 				'order' => $settings[ 'post_order' ],
 			];
@@ -1935,7 +1950,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 				if ( ! empty($settings[ 'query_taxonomy_'. $tax ]) ) {
 					array_push( $tax_query, [
 						'taxonomy' => $tax,
-						'field' => 'id',
+						'field' => 'slug',
 						'terms' => $settings[ 'query_taxonomy_'. $tax ]
 					] );
 				}
@@ -2154,7 +2169,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 				
 				<?php
 
-				if ( ! tmpcoder_is_availble() ) {
+				if ( !tmpcoder_is_availble() ) {
 					$settings['type_select'] = 'slider';
 				}
 

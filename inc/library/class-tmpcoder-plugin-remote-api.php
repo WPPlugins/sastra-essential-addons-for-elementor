@@ -18,7 +18,7 @@ class TMPCODER_Remote_Api {
             'plugin_version'   => TMPCODER_PLUGIN_VER,
         );
 
-        $req_params = apply_filters('tmpcoder_request_param_pro_demos', $req_params);
+        $req_params = apply_filters('tmpcoder_request_param_pro_license_key', $req_params);
         
         $options = array(
             'timeout'    => ( ( defined('DOING_CRON') && DOING_CRON ) ? 30 : 3 ),
@@ -41,12 +41,17 @@ class TMPCODER_Remote_Api {
 
     static function get_latest_updates_notice_banner(){
 
+        $theme = (is_object(wp_get_theme()->parent())) ? wp_get_theme()->parent() : wp_get_theme();
+
         $req_params = array(
             'action'    => 'latest_updates_notice_banner',
             'theme'     => TMPCODER_CURRENT_THEME_NAME,
             'version'   => TMPCODER_CURRENT_THEME_VERSION,
             'plugin'   => 'sastra-essential-addons-for-elementor',
             'plugin_version'   => TMPCODER_PLUGIN_VER,
+            'sastrawp_installed' => ( wp_get_theme('sastrawp')->exists() ? '1' : '0'),
+            'sastrawp_activated' => ( $theme->get_stylesheet() == 'sastrawp' && wp_get_theme('sastrawp')->exists() ? '1' : '0' ),
+            'sastra_addons_pro_installed' => (function_exists('tmpcoder_is_sastra_addons_pro_installed') && tmpcoder_is_sastra_addons_pro_installed() ? '1' : '0' ),
         );
 
         $req_params = apply_filters('tmpcoder_request_param_pro_updates_notice_banner', $req_params);

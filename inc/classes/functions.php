@@ -739,11 +739,14 @@ function tmpcoder_get_post_sharing_icon( $args = [] ) {
 		$sharing_url = 'https://web.skype.com/share?url='. $args['url'];
 		$network_title = esc_html__( 'Skype', 'sastra-essential-addons-for-elementor' );
 	} elseif ( 'whatsapp' === $args['network'] ) {
-		if ( 'yes' === $args['show_whatsapp_title'] && 'yes' == $args['show_whatsapp_excerpt'] ) {
+		$show_title = isset($args['show_whatsapp_title']) && 'yes' === $args['show_whatsapp_title'];
+		$show_excerpt = isset($args['show_whatsapp_excerpt']) && 'yes' === $args['show_whatsapp_excerpt'];
+	
+		if ( $show_title && $show_excerpt ) {
 			$sharing_url = 'https://api.whatsapp.com/send?text=*'. $args['title'] .'*%0a'. wp_strip_all_tags($args['text']) .'%0a'. $args['url'];
-		} else if ( 'yes' === $args['show_whatsapp_title'] ) {
+		} else if ( 'yes' === $show_title ) {
 			$sharing_url = 'https://api.whatsapp.com/send?text=*'. $args['title'] .'*%0a'. $args['url'];
-		} else if ( 'yes' === $args['show_whatsapp_excerpt'] ) {
+		} else if ( 'yes' === $show_excerpt ) {
 			$sharing_url = 'https://api.whatsapp.com/send?text=*'. wp_strip_all_tags($args['text']) .'%0a'. $args['url'];
 		} else {
 			$sharing_url = 'https://api.whatsapp.com/send?text='. $args['url'];
@@ -1161,19 +1164,19 @@ if (!function_exists('tmpcoder_get_template_id')) {
 	}
 }
 
-if (!function_exists('tmpcoder_is_theme_builder_template')) {
+// if (!function_exists('tmpcoder_is_theme_builder_template')) {
 	
-	function tmpcoder_is_theme_builder_template(){
+// 	function tmpcoder_is_theme_builder_template(){
 
-		$current_page = get_post(get_the_ID());
+// 		$current_page = get_post(get_the_ID());
 
-		if ( $current_page ) {
-			return strpos($current_page->post_name, 'user-archive') !== false || strpos($current_page->post_name, 'user-single') !== false || strpos($current_page->post_name, 'user-product') !== false;
-		} else {
-			return false;
-		}
-	} 
-}
+// 		if ( $current_page ) {
+// 			return strpos($current_page->post_name, 'user-archive') !== false || strpos($current_page->post_name, 'user-single') !== false || strpos($current_page->post_name, 'user-product') !== false;
+// 		} else {
+// 			return false;
+// 		}
+// 	} 
+// }
 
 add_action( 'wp_enqueue_scripts', 'tmpcoder_redirect_upgrade_page_script');
 add_action( 'admin_enqueue_scripts', 'tmpcoder_redirect_upgrade_page_script');
@@ -1190,59 +1193,6 @@ function tmpcoder_redirect_upgrade_page_script() {
             $( 'ul#adminmenu a[href*=\"#purchasepro\"]' ).css('color', 'orangered');
         });";
         wp_add_inline_script( 'tmpcoder-redirect-url-utils-script', $utils_script );
-    }
-}
-
-if ( ! class_exists( 'TmpcoderSiteSettings' ) ):
-    class TmpcoderSiteSettings {
-        static public function is( $key, $compare ) {
-            $value = static::get( $key );
-            return $value === $compare;
-        }
-        static public function not( $key, $compare ) {
-            $value = static::get( $key );
-            return $value !== $compare;
-        }
-        static public function has( $key ) {
-            $value = static::get( $key );
-            return ! empty( $value );
-        }
-        static public function get( $key ) {
-            global ${TMPCODER_THEME_OPTION_NAME};
-            if ( ! isset( ${TMPCODER_THEME_OPTION_NAME} ) ) {
-                return null;
-            }
-            return isset( ${TMPCODER_THEME_OPTION_NAME}[ $key ] ) ? ${TMPCODER_THEME_OPTION_NAME}[ $key ] : null;
-        }
-        static public function getAllData() {
-            global ${TMPCODER_THEME_OPTION_NAME};
-            if ( ! isset( ${TMPCODER_THEME_OPTION_NAME} ) ) {
-                return null;
-            }
-            return ${TMPCODER_THEME_OPTION_NAME};
-        }
-    }
-endif;
-
-if ( !function_exists('tmpcoder_get_theme_logo') ){
-    function tmpcoder_get_theme_logo(){
-        if ( class_exists('TmpcoderSiteSettings') ){
-            $site_logo = ( TmpcoderSiteSettings::has('tmpcoder_logo_image') ) ? TmpcoderSiteSettings::get('tmpcoder_logo_image')['url'] : '';
-            return $site_logo;
-        }else{
-            return '';
-        }
-    }
-}
-
-if ( !function_exists('tmpcoder_get_theme_text') ){
-    function tmpcoder_get_theme_text(){
-        if ( class_exists('TmpcoderSiteSettings') ){
-            $site_logo = ( TmpcoderSiteSettings::has('tmpcoder_get_theme_text') ) ? TmpcoderSiteSettings::get('tmpcoder_get_theme_text') : '';
-            return $site_logo;
-        }else{
-            return '';
-        }
     }
 }
 
@@ -1654,7 +1604,14 @@ function tmpcoder_disabled_unused_elements( $post_id = '', $tmpcoder_widgets_lis
 add_filter( 'loop_shop_per_page', 'tmpcoder_shop_products_per_page', 20 );
 
 function tmpcoder_shop_products_per_page( $cols ) {
-  return get_option('tmpcoder_woo_shop_ppp', 6);
+ 
+	if( is_product_category() ){
+		return get_option('tmpcoder_woo_shop_cat_ppp', 6);
+	} else if(is_product_tag()){
+		return get_option('tmpcoder_woo_shop_tag_ppp', 6);
+	} else {
+	 	return get_option('tmpcoder_woo_shop_ppp', 6);
+	}
 }
 
 /**
@@ -1699,6 +1656,8 @@ function tmpcoder_form_wp_kses_allowed_html( $allowed_tags, $context ) {
             ),
             'textarea' => array(
                 'name' => true,
+                'style' => true,
+                'with' => true,
                 'id' => true,
             ),
             'button' => array(
@@ -1726,17 +1685,26 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
     function tmpcoder_wp_kses_allowed_html(){
         $kses_defaults = wp_kses_allowed_html( 'post' );
         $svg_args = array(
+            'iframe'   => array(
+        		'id' => true,
+        		'src' => true,
+        		'style' => true,
+        		'class' => true,
+                'frameborder' => true,
+                'allow' => true,
+                'allowfullscreen' => true,
+        	),
             'style'   => array(),
             'script'   => array(),
             'svg'   => array(
-            'version' => true,
-            'style' => true,
-            'xmlns:xlink' => true,
-            'id' => true,
-                'data-*' => true,
-            'x' => true,
-            'y' => true,
-            'xml:space' => true,
+	            'version' => true,
+	            'style' => true,
+	            'xmlns:xlink' => true,
+	            'id' => true,
+	            'data-*' => true,
+	            'x' => true,
+	            'y' => true,
+	            'xml:space' => true,
 	            'class'           => true,
 	            'aria-hidden'     => true,
 	            'aria-labelledby' => true,
@@ -1747,9 +1715,9 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
 	            'viewbox'         => true, // <= Must be lower case!
             ),
             'g'     => array( 
-            'fill' => true,
-            'id' => true,
-            'class' => true,
+	            'fill' => true,
+	            'id' => true,
+	            'class' => true,
             ),
             'title' => array( 'title' => true ),
             'path'  => array( 
@@ -1759,6 +1727,8 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
                 'stroke' => true,
                 'stroke-miterlimit' => true,
                 'stroke-width' => true,
+                'fill-rule' => true,
+                'transform' => true,
             ),
             'line'  => array ( 
                 'id'        => true,
@@ -1768,8 +1738,8 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
                 'y2'        => true
             ),
             'polygon' => array(
-            'class' => true,
-            'points' => true,
+	            'class' => true,
+	            'points' => true,
             ),
 
             'form' => array(
@@ -1787,6 +1757,7 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
                 'type' => true,
                 'name' => true,
                 'value' => true,
+                'title' => true,
                 'id' => true,
                 'class' => true,
                 'placeholder' => true,
@@ -1794,6 +1765,19 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
                 'size' => true,
                 'aria-*' => true,
                 'data-*' => true,
+                'tmpcoder-query-type' => true,
+                'tmpcoder-taxonomy-type' => true,
+                'number-of-results' => true,
+                'ajax-search' => true,
+                'show-description' => true,
+                'number-of-words' => true,
+                'show-ajax-thumbnails' => true,
+                'show-view-result-btn' => true,
+                'view-result-text' => true,
+                'no-results' => true,
+                'exclude-without-thumb' => true,
+                'link-target' => true,
+                'ajax-search-img-size' => true,
             ),
             'select' => array(
                 'name' => true,
@@ -1809,11 +1793,20 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
             ),
             'option' => array(
                 'value' => true,
+                'data-*' => true,
+                'aria-*' => true,
+            ),
+            'optgroup' => array(
+                'value' => true,
+                'label' => true,
                 'data-' => true,
                 'aria-*' => true,
             ),
             'textarea' => array(
                 'name' => true,
+                'with' => true,
+                'style' => true,
+                'rows' => true,
                 'id' => true,
                 'class' => true,
                 'data-*' => true,
@@ -1834,13 +1827,16 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
                 'aria-*' => true,
                 'size' => true,
                 'aria-invalid' => true,
+                'onclick' => true,
             ),
 
         );
         $allowed_tags = array_merge( $kses_defaults, $svg_args );
 
         $allowed_tags['a']['nofollow'] = true;
+        $allowed_tags['a']['onclick'] = true;
         $allowed_tags['div']['layout-settings'] = true;
+        $allowed_tags['div']['onClick'] = true;
 
         // Parallax section support
         $allowed_tags['section']['speed-data'] = true;
@@ -1958,21 +1954,26 @@ if (!function_exists('tmpcoder_render_svg_icon')) {
 	} 
 }
 
-add_action( 'init', 'tmpcoder_disable_default_woo_pages_creation', 2 );
+add_action( 'admin_init', 'tmpcoder_disable_default_woo_pages_creation', 2 );
 /**
 ** Prevent WooCommerce creating default pages
 */
 function tmpcoder_disable_default_woo_pages_creation() {
-    add_filter( 'woocommerce_create_pages', '__return_empty_array' );
+	
+	$screen = get_current_screen();
+	
+	if ( !isset($_GET['action']) ) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    	add_filter( 'woocommerce_create_pages', '__return_empty_array' );
+	}
 }
 
 /* Set global fonts in all widgets [START] */
 
-add_action('redux/field/'.TMPCODER_THEME_OPTION_NAME.'/fieldset/after/'.TMPCODER_THEME_OPTION_NAME, 'tmpcoder_add_globle_option');
+add_action('redux/field/'.TMPCODER_THEME_OPTION_NAME.'/fieldset/after/'.TMPCODER_THEME_OPTION_NAME, 'tmpcoder_add_global_option');
 
-function tmpcoder_add_globle_option($data){
+function tmpcoder_add_global_option($data){
 
-    if (get_template() == 'sastra') {
+    if (get_template() == 'sastrawp') {
 
         if (isset($data['id']) && $data['id'] == 'heading_6') {
 
@@ -2027,3 +2028,83 @@ function tmpcoder_add_globle_option($data){
 }
 
 /* set global fonts in all widgets [END] */
+
+
+/**
+** Upgrade to pro version notice dismiss handler
+*/
+function tmpcoder_upgrade_pro_notice_handle() {
+
+   if ( ! current_user_can('install_plugins') ) {
+        wp_send_json_error( esc_html__('Invalid User', 'sastra-essential-addons-for-elementor') );
+    }
+
+    if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'welcome_nonce') ) {
+    	exit; // Get out of here, the nonce is rotten!
+    }
+
+    $activate_pro_notice = sanitize_text_field(wp_unslash($_POST['activate_pro_notice']));
+
+	if ( $activate_pro_notice == 'true' ){
+		set_transient('tmpcoder_activate_pro_notice_dismissed_' . get_current_user_id(), true, 24 * HOUR_IN_SECONDS);
+		$output = [];
+	    $output['tmpcoder_activate_to_pro_notice_dismiss'] = 'success';
+	    wp_send_json_success($output);
+	}else{
+		set_transient('tmpcoder_upgrade_pro_notice_dismissed_' . get_current_user_id(), true, 24 * HOUR_IN_SECONDS);
+	    $output = [];
+	    $output['tmpcoder_upgrade_to_pro_notice_dismiss'] = 'success';
+	    wp_send_json_success($output);
+	}
+}
+add_action('wp_ajax_tmpcoder_upgrade_pro_notice_dismiss', 'tmpcoder_upgrade_pro_notice_handle');
+	
+add_filter('option_page_capability_tmpcoder-settings', 'tmpcoder_set_settings', 10, 3);
+
+if (!function_exists('tmpcoder_set_settings')) {
+	
+	function tmpcoder_set_settings($capability)
+	{	
+		if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'tmpcoder-settings-options') ) {
+            exit; // Get out of here, the nonce is rotten!
+        }
+
+        $options = $_POST;
+		$post_id = tmpcoder_get_post_id_by_meta_key_and_meta_value('tmpcoder_registerd_settings');
+
+		if ($post_id) {
+			update_post_meta($post_id, 'tmpcoder_registerd_settings', $options);
+		}
+		else
+		{
+			global $user_ID;
+			$new_post = array(
+			'post_title'  => 'Tmpcoder Registerd Settings',
+			'post_status' => 'publish',
+			'post_author' => $user_ID,
+			'post_type'   => 'theme-advanced-hook',
+			);
+
+			$post_id = wp_insert_post($new_post);
+			$tmpcoder_registerd_settings = tmpcoder_get_settings();
+			update_post_meta($post_id, 'tmpcoder_registerd_settings', $options);
+		}
+	} 
+}
+
+if (!function_exists('tmpcoder_get_settings')) {
+	
+	function tmpcoder_get_settings($option_name="", $default_value="")
+	{
+		$post_id = tmpcoder_get_post_id_by_meta_key_and_meta_value('tmpcoder_registerd_settings');
+
+		if ($post_id) {
+			$post_meta = get_post_meta($post_id, 'tmpcoder_registerd_settings',true);
+			if (isset($post_meta[$option_name])) {
+				return $post_meta[$option_name];
+			}
+		} else {
+			return $default_value;
+		}
+	} 
+}

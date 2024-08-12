@@ -346,7 +346,7 @@ class TMPCODER_Post_Navigation extends Widget_Base {
             [
                 'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#046BD2',
+                'default' => '#5729d9',
                 'selectors' => [
                     '{{WRAPPER}} .tmpcoder-post-navigation i' => 'color: {{VALUE}}',
                     '{{WRAPPER}} .tmpcoder-post-navigation svg path' => 'color: {{VALUE}}',
@@ -651,7 +651,7 @@ class TMPCODER_Post_Navigation extends Widget_Base {
             [
                 'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#046BD2',
+                'default' => '#5729d9',
                 'selectors' => [
                     '{{WRAPPER}} .tmpcoder-post-nav-labels span' => 'color: {{VALUE}}',
                 ],

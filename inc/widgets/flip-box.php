@@ -535,7 +535,7 @@ class TMPCODER_Flip_Box extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-flip-box-front',

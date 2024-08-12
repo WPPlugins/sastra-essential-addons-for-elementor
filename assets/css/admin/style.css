@@ -1,6 +1,6 @@
 /* Hide welcome notice start */
     
-.tmpcoder-notice{display: none!important;}
+.tmpcoder-notice:not(.tmpcoder-error):not(.tmpcoder-success){display: none!important;}
 
 /* Hide welcome notice end */
 
@@ -1816,8 +1816,8 @@ body.sastra-addons_page_sastra_addon_global_settings .redux-container .redux-sid
 
 .sastra-addons_page_sastra_addon_global_settings .tmpcoder-condition-popup-wrap .target_rule-add-rule-wrap a {
   color: #fff !important;
-  border-color: #046BD2 !important;
-  background: #046BD2 !important;
+  border-color: #5729d9 !important;
+  background: #5729d9 !important;
   vertical-align: top !important;
 }
 
@@ -2086,8 +2086,11 @@ body.sastra-addons_page_sastra_addon_global_settings .redux-container .redux-sid
 /* ----------------------- System Info Tab Css  End ----------------------- */
 
 .tmpcoder-notice-banner {
-    background: #ffffff;
     margin-top: 10px;
+}
+.tmpcoder-notice-banner .tmpcoder-license-expiration-notice {
+    margin-right: 0;
+    margin-top: 0;
 }
 .toplevel_page_sastra-welcome .tmpcoder-notice-banner,
 .sastra-addons_page_sastra_addon_global_settings .tmpcoder-notice-banner,
@@ -2104,31 +2107,119 @@ body:not(.sastra-addons_page_tmpcoder-import-demo):not(.toplevel_page_sastra-wel
 }
 
 
+/*========= Upgrade to Pro & License expiration notice [START] =========*/
 
-/*============= Upgrade to Pro notice [START] =============*/
-
-.tmpcoder-upgrade-pro-notice {
-    border-left-color: #0073aa;
-    background-color: #ffffff;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 4px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+.tmpcoder-upgrade-pro-notice-dismissible {
+    padding-inline-end: 38px;
 }
-.tmpcoder-upgrade-pro-notice h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    color: #0073aa;
+.tmpcoder-upgrade-pro-notice-extended,
+.tmpcoder-license-expiration-notice-extended {
+    --e-notice-is-extended: 1;
 }
-.tmpcoder-upgrade-pro-notice p {
+.tmpcoder-upgrade-pro-notice,
+.tmpcoder-license-expiration-notice {
+    position: relative;
+    display: flex;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    border: 1px solid #c4c7ca;
+    border-inline-start-width: 4px;
+    box-shadow: 0 1px 5px rgba(0,0,0,.18);
+    margin: 5px 20px 5px 2px;
+    margin-top: 22px;
+}
+#screen-meta-links+.tmpcoder-upgrade-pro-notice,
+#screen-meta-links+.tmpcoder-license-expiration-notice,
+#screen-meta-links+.tmpcoder-notice-banner {
+    margin-top: 40px !important;
+}
+.tmpcoder-upgrade-pro-notice-dismiss:hover:before {
+    color: #000000;
+    background: #d9d9d9;
+}
+.tmpcoder-upgrade-pro-notice::before,
+.tmpcoder-license-expiration-notice::before {
+    display: block;
+    content: "";
+    position: absolute;
+    inset-inline-start: -4px;
+    inset-block-start: -1px;
+    inset-block-end: -1px;
+    width: 4px;
+    background-color: #5729d9;
+}
+.tmpcoder-upgrade-pro-notice-dismiss {
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 0.8125rem;
+    text-align: center;
+    background: none;
+    display: block;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 1px;
+    border: none;
     margin: 0;
-    font-size: 14px;
-    color: #333;
+    padding: 9px;
+    cursor: pointer;
+    font-style: normal;
 }
-.tmpcoder-upgrade-pro-notice .tmpcoder-upgrade-pro-button {
+.tmpcoder-upgrade-pro-notice-dismiss:before {
+    font-family: eicons;
     display: inline-block;
-    margin-left: 10px;
-    padding: 6px 12px;
+    content: "\e87f";
+    color: #b1a9a9;
+    width: 20px;
+    border-radius: 20px;
+    speak: none;
+    text-align: center;
+}
+.tmpcoder-upgrade-pro-notice-aside,
+.tmpcoder-license-expiration-notice-aside {
+    overflow: hidden;
+    background-color: rgba(82, 76, 255, 0.05);
+    width: calc(1* 50px);
+    text-align: center;
+    padding-block-start: 15px;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+.tmpcoder-upgrade-pro-notice-icon-wrapper,
+.tmpcoder-license-expiration-notice-icon-wrapper {
+    display: inline-block;
+    font-size: 0.625rem;
+    max-height: 1.5rem;
+    width: 1.5rem;
+    line-height: 1.5rem;
+    border-radius: 100px;
+    background: #5729d9;
+    color: #fff;
+    text-shadow: 0 0 3px, 0 0 1px, 0 0 1px;
+}
+.tmpcoder-upgrade-pro-notice-icon-wrapper img,
+.tmpcoder-license-expiration-notice-icon-wrapper img {
+    max-width: 24px;
+}
+.tmpcoder-upgrade-pro-notice-content,
+.tmpcoder-license-expiration-notice-content {
+    padding: 20px;
+}
+.tmpcoder-upgrade-pro-notice h3,
+.tmpcoder-license-expiration-notice h3 {
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    margin: 0;
+    color: #1d2327
+}
+.tmpcoder-upgrade-pro-notice-actions,
+.tmpcoder-license-expiration-notice-actions {
+    display: flex;
+}
+.tmpcoder-upgrade-pro-notice .tmpcoder-upgrade-pro-button,
+.tmpcoder-license-expiration-notice .tmpcoder-license-renew-button {
+    display: inline-block;
+    padding: 5px 12px;
     font-size: 14px;
     line-height: 20px !important;
     color: #fff;
@@ -2138,9 +2229,23 @@ body:not(.sastra-addons_page_tmpcoder-import-demo):not(.toplevel_page_sastra-wel
     text-decoration: none;
     border-radius: 3px;
 }
-.tmpcoder-upgrade-pro-notice .tmpcoder-upgrade-pro-button:hover {
-    background-color: #ffffff;
+.tmpcoder-upgrade-pro-notice .tmpcoder-upgrade-pro-button:hover,
+.tmpcoder-upgrade-pro-notice .tmpcoder-upgrade-pro-button:focus,
+.tmpcoder-license-expiration-notice .tmpcoder-license-renew-button:hover,
+.tmpcoder-license-expiration-notice .tmpcoder-license-renew-button:focus {
+    background-color: #ffffff !important;
     color : #5729d9;
     border-color: #5729d9;
+    box-shadow: unset !important;
 }
-/*============= Upgrade to Pro notice [END] =============*/
+/*========= Upgrade to Pro & License expiration notice [END] =========*/
+
+.tmpcoder-settings .pvfdisplymod input:before {
+    background-color: #5729d9;
+}
+.tmpcoder-settings .pvfdisplymod input:focus {
+    border-color: #5729d9;
+}
+.tmpcoder-settings .pvfdisplymod label {
+    cursor: pointer;
+}

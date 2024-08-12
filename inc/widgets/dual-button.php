@@ -784,7 +784,7 @@ class TMPCODER_Dual_Button extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-button-a'
@@ -939,7 +939,7 @@ class TMPCODER_Dual_Button extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-button-b'

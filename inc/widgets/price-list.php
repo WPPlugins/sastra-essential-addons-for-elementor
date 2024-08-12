@@ -335,7 +335,7 @@ class TMPCODER_Price_List extends Widget_Base {
 			[
 				'type' => Controls_Manager::COLOR,
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-price-list-title' => 'color: {{VALUE}};',
 				],
@@ -489,7 +489,7 @@ class TMPCODER_Price_List extends Widget_Base {
 			[
 				'type' => Controls_Manager::COLOR,
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-price-list-price' => 'color: {{VALUE}};',
 				],

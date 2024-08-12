@@ -725,61 +725,61 @@
 
 /* Image Effects */
 
-.tmpcoder-slide.tmpcoder-effect-dir-top:hover img {
+.tmpcoder-slide.tmpcoder-effect-dir-top:hover div > img {
 	-webkit-transform: translateY(-100%);
 	    -ms-transform: translateY(-100%);
 	        transform: translateY(-100%);
 }
 
-.tmpcoder-slide.tmpcoder-effect-dir-bottom:hover img {
+.tmpcoder-slide.tmpcoder-effect-dir-bottom:hover div > img {
 	-webkit-transform: translateY(100%);
 	    -ms-transform: translateY(100%);
 	        transform: translateY(100%);
 }
 
-.tmpcoder-slide.tmpcoder-effect-dir-right:hover img {
+.tmpcoder-slide.tmpcoder-effect-dir-right:hover div > img {
 	-webkit-transform: translateX(100%);
 	    -ms-transform: translateX(100%);
 	        transform: translateX(100%);
 }
 
-.tmpcoder-slide.tmpcoder-effect-dir-left:hover img {
+.tmpcoder-slide.tmpcoder-effect-dir-left:hover div > img {
 	-webkit-transform: translateX(-100%);
 	    -ms-transform: translateX(-100%);
 	        transform: translateX(-100%);
 }
 
-.tmpcoder-zoom-in.tmpcoder-effect-size-small:hover img {
+.tmpcoder-zoom-in.tmpcoder-effect-size-small:hover div > img {
 	-webkit-transform: scale(1.1);
 	    -ms-transform: scale(1.1);
 	        transform: scale(1.1);
 }
 
-.tmpcoder-zoom-in.tmpcoder-effect-size-medium:hover img {
+.tmpcoder-zoom-in.tmpcoder-effect-size-medium:hover div > img {
 	-webkit-transform: scale(1.3);
 	    -ms-transform: scale(1.3);
 	        transform: scale(1.3);
 }
 
-.tmpcoder-zoom-in.tmpcoder-effect-size-large:hover img {
+.tmpcoder-zoom-in.tmpcoder-effect-size-large:hover div > img {
 	-webkit-transform: scale(1.5);
 	    -ms-transform: scale(1.5);
 	        transform: scale(1.5);
 }
 
-.tmpcoder-zoom-out.tmpcoder-effect-size-small img {
+.tmpcoder-zoom-out.tmpcoder-effect-size-small > div > img {
 	-webkit-transform: scale(1.1);
 	    -ms-transform: scale(1.1);
 	        transform: scale(1.1);
 }
 
-.tmpcoder-zoom-out.tmpcoder-effect-size-medium img {
+.tmpcoder-zoom-out.tmpcoder-effect-size-medium > div > img {
 	-webkit-transform: scale(1.3);
 	    -ms-transform: scale(1.3);
 	        transform: scale(1.3);
 }
 
-.tmpcoder-zoom-out.tmpcoder-effect-size-large img {
+.tmpcoder-zoom-out.tmpcoder-effect-size-large > div > img {
 	-webkit-transform: scale(1.5);
 	    -ms-transform: scale(1.5);
 	        transform: scale(1.5);
@@ -793,32 +793,32 @@
 	        transform: scale(1);
 }
 
-.tmpcoder-grayscale-in.tmpcoder-effect-size-small:hover img {
+.tmpcoder-grayscale-in.tmpcoder-effect-size-small:hover div > img {
 	-webkit-filter: grayscale(0.3);
 	filter: grayscale(0.3);
 }
 
-.tmpcoder-grayscale-in.tmpcoder-effect-size-medium:hover img {
+.tmpcoder-grayscale-in.tmpcoder-effect-size-medium:hover div > img {
 	-webkit-filter: grayscale(0.6);
 	filter: grayscale(0.6);
 }
 
-.tmpcoder-grayscale-in.tmpcoder-effect-size-large:hover img {
+.tmpcoder-grayscale-in.tmpcoder-effect-size-large:hover div > img {
 	-webkit-filter: grayscale(1);
 	filter: grayscale(1);
 }
 
-.tmpcoder-grayscale-out.tmpcoder-effect-size-small img {
+.tmpcoder-grayscale-out.tmpcoder-effect-size-small > div > img {
 	-webkit-filter: grayscale(0.3);
 	filter: grayscale(0.3);
 }
 
-.tmpcoder-grayscale-out.tmpcoder-effect-size-medium img {
+.tmpcoder-grayscale-out.tmpcoder-effect-size-medium > div > img {
 	-webkit-filter: grayscale(0.6);
 	filter: grayscale(0.6);
 }
 
-.tmpcoder-grayscale-out.tmpcoder-effect-size-large img {
+.tmpcoder-grayscale-out.tmpcoder-effect-size-large > div > img {
 	-webkit-filter: grayscale(1);
 	filter: grayscale(1);
 }
@@ -830,39 +830,39 @@
 	filter: grayscale(0);
 }
 
-.tmpcoder-blur-in.tmpcoder-effect-size-small:hover img {
+.tmpcoder-blur-in.tmpcoder-effect-size-small:hover div > img {
 	-webkit-filter: blur(1px);
 	filter: blur(1px);
 }
 
-.tmpcoder-blur-in.tmpcoder-effect-size-medium:hover img {
+.tmpcoder-blur-in.tmpcoder-effect-size-medium:hover div > img {
 	-webkit-filter: blur(3px);
 	filter: blur(3px);
 }
 
-.tmpcoder-blur-in.tmpcoder-effect-size-large:hover img {
+.tmpcoder-blur-in.tmpcoder-effect-size-large:hover div > img {
 	-webkit-filter: blur(5px);
 	filter: blur(5px);
 }
 
-.tmpcoder-blur-out.tmpcoder-effect-size-small img {
+.tmpcoder-blur-out.tmpcoder-effect-size-small > div > img {
 	-webkit-filter: blur(1px);
 	filter: blur(1px);
 }
 
-.tmpcoder-blur-out.tmpcoder-effect-size-medium img {
+.tmpcoder-blur-out.tmpcoder-effect-size-medium > div > img {
 	-webkit-filter: blur(3px);
 	filter: blur(3px);
 }
 
-.tmpcoder-blur-out.tmpcoder-effect-size-large img {
+.tmpcoder-blur-out.tmpcoder-effect-size-large > div > img {
 	-webkit-filter: blur(5px);
 	filter: blur(5px);
 }
 
-.tmpcoder-blur-out.tmpcoder-effect-size-small:hover img,
-.tmpcoder-blur-out.tmpcoder-effect-size-medium:hover img,
-.tmpcoder-blur-out.tmpcoder-effect-size-large:hover img {
+.tmpcoder-blur-out.tmpcoder-effect-size-small:hover div > img,
+.tmpcoder-blur-out.tmpcoder-effect-size-medium:hover div > img,
+.tmpcoder-blur-out.tmpcoder-effect-size-large:hover div > img {
 	-webkit-filter: blur(0px);
 	filter: blur(0px);
 }
@@ -1084,7 +1084,6 @@
 	-ms-transform: scale(1.2) translateY(8%);
 	transform: scale(1.2) translateY(8%);
 }
-
 
 /* Border Animations*/
 

@@ -1031,7 +1031,7 @@ class TMPCODER_Pricing_Table extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-pricing-table-icon' => 'color: {{VALUE}};',
 				],

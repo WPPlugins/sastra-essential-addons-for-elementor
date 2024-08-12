@@ -287,7 +287,7 @@ class TMPCODER_OnepageNav extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-onepage-nav'
@@ -467,7 +467,7 @@ class TMPCODER_OnepageNav extends Widget_Base {
 				'default' => '#ffffff',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-onepage-nav-item i' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .tmpcoder-onepage-nav-item svg' => 'color: {{VALUE}};', // GOGA - shesacvlelia mgoni
+					'{{WRAPPER}} .tmpcoder-onepage-nav-item svg' => 'fill: {{VALUE}};', // GOGA - shesacvlelia mgoni
 				],
 			]
 		);

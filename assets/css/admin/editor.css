@@ -25,9 +25,9 @@
     font-size: 10px;
     font-weight: bold;
     color: #ffffff;
-    background-image: -o-linear-gradient(#046BD2, #046BD2);
-    background-image: -webkit-gradient(linear, left top, left bottom, from(#046BD2), to(#046BD2));
-    background-image: linear-gradient(#046BD2, #046BD2);
+    background-image: -o-linear-gradient(#5729d9, #5729d9);
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#5729d9), to(#5729d9));
+    background-image: linear-gradient(#5729d9, #5729d9);
     width: 19px;
     height: 19px;
     line-height: 19px;
@@ -63,9 +63,9 @@
     font-size: 10px;
     font-weight: bold;
     color: #ffffff;
-    background-image: -o-linear-gradient(#046BD2, #046BD2);
-    background-image: -webkit-gradient(linear, left top, left bottom, from(#046BD2), to(#046BD2));
-    background-image: linear-gradient(#046BD2, #046BD2);*/
+    background-image: -o-linear-gradient(#5729d9, #5729d9);
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#5729d9), to(#5729d9));
+    background-image: linear-gradient(#5729d9, #5729d9);*/
     /*-webkit-box-shadow: 0 0 2px 2px #b8c7ff;
     box-shadow: 0 0 2px 2px #b8c7ff;*/
     /*width: 19px;
@@ -374,7 +374,7 @@
 
 #elementor-panel__editor__help__link[href^="https://sastraessentialaddons.com/support/"]:hover {
   color: #fff;
-  background: #046BD2;
+  background: #5729d9;
 }
 
 #elementor-panel__editor__help__link[href^="https://sastraessentialaddons.com/support/"] i {

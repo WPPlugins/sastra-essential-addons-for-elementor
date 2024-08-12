@@ -227,7 +227,7 @@ class TMPCODER_Page_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .tmpcoder-page-list-item-badge' => 'background-color: {{VALUE}}',
 				],
@@ -407,7 +407,7 @@ class TMPCODER_Page_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Title Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-page-list-item a' => 'color: {{VALUE}}',
 				],
@@ -482,7 +482,7 @@ class TMPCODER_Page_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Title Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-page-list-item a:hover' => 'color: {{VALUE}}',
 				],
@@ -602,7 +602,7 @@ class TMPCODER_Page_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-page-list-item-badge' => 'background-color: {{VALUE}}',
 				],
@@ -734,7 +734,7 @@ class TMPCODER_Page_List extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-page-list i' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-page-list svg' => 'fill: {{VALUE}}'
@@ -863,8 +863,8 @@ class TMPCODER_Page_List extends Widget_Base {
 						echo wp_kses_post('<li '. $this->get_render_attribute_string('page_list_item'. $key) .'>');
 						echo (isset($item['page_list_item_icon']) && '' !== $item['page_list_item_icon']['value']) ? '<span class="tmpcoder-page-list-item-icon">'. wp_kses($icon, tmpcoder_wp_kses_allowed_html()) .'</span>' : '';
                         	echo '<div>';
-                                echo '<a class="'. esc_attr($pointer_item_class) .'" href='. esc_url(get_the_permalink($item['query_page_selection'])) .' target='. esc_attr($target) .'>';
-                                    echo esc_html(get_the_title($item['query_page_selection']));
+                                echo '<a class="'. esc_attr($pointer_item_class) .'" href='. esc_url(get_the_permalink(get_page_by_path($item['query_page_selection']))) .' target='. esc_attr($target) .'>';
+                                    echo esc_html(get_the_title(get_page_by_path($item['query_page_selection'])));
                                 echo '</a>';
                                 if ( isset($item['page_list_item_sub_title']) && '' !== $item['page_list_item_sub_title']  ) {
                                     echo '<p>'. esc_html($item['page_list_item_sub_title']) .'</p>';

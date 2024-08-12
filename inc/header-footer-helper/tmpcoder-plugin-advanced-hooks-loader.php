@@ -200,7 +200,7 @@ if ( ! class_exists( 'TMPCODER_Advanced_Hooks_Loader' ) ) {
 		 */
 		public function column_content( $column, $post_id ) {
 
-			if ( 'elementor_hf_display_rules' == $column ) {
+			if ( 'tmpcoder_display_rules' == $column ) {
 
 				$locations = get_post_meta( $post_id, 'tmpcoder_target_include_locations', true );
 				if ( ! empty( $locations ) ) {
@@ -362,7 +362,7 @@ if ( ! class_exists( 'TMPCODER_Advanced_Hooks_Loader' ) ) {
 		 */
 		public function column_headings( $columns ) {
 			unset( $columns['date'] );
-			$columns['elementor_hf_display_rules'] = __( 'Display Rules', 'sastra-essential-addons-for-elementor' );
+			$columns['tmpcoder_display_rules'] = __( 'Display Rules', 'sastra-essential-addons-for-elementor' );
 			$columns['date']                       = __( 'Date', 'sastra-essential-addons-for-elementor' );
 			return $columns;
 		}

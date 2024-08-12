@@ -460,7 +460,7 @@ class TMPCODER_Offcanvas extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-offcanvas-trigger' => 'background-color: {{VALUE}}',
 				],
@@ -534,7 +534,9 @@ class TMPCODER_Offcanvas extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#ffffff',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-offcanvas-trigger:hover' => 'color: {{VALUE}}'
+					'{{WRAPPER}} .tmpcoder-offcanvas-trigger:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-offcanvas-trigger:hover svg' => 'fill: {{VALUE}}'
+
 				],
 			]
 		);
@@ -544,7 +546,7 @@ class TMPCODER_Offcanvas extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-offcanvas-trigger:hover' => 'background-color: {{VALUE}}',
 				],

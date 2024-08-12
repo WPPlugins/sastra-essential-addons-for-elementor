@@ -297,6 +297,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                     'Compare Button' => ['compare-button-pro', TMPCODER_PURCHASE_PRO_URL.'#purchasepro?ref=tmpcoder-plugin-backend-elements-woo-compare-btn-widgets-upgrade-expert#purchasepro', '', 'pro', '', '', 'compare-button.svg'],
                     'Mini Compare' => ['mini-compare-pro', TMPCODER_PURCHASE_PRO_URL.'#purchasepro?ref=tmpcoder-plugin-backend-elements-woo-compare-mini-widgets-upgrade-expert#purchasepro', '', 'pro', '', '', 'mini-compare.svg'],
                     'Compare Table' => ['compare-pro', TMPCODER_PURCHASE_PRO_URL.'#purchasepro?ref=tmpcoder-plugin-backend-elements-woo-compare-widgets-upgrade-expert#purchasepro', '', 'pro', '', '', 'compare-table.svg'],
+                    'Product Notice' => ['product-notice-pro', TMPCODER_PURCHASE_PRO_URL.'#purchasepro?ref=tmpcoder-plugin-backend-elements-woo-notice-widgets-upgrade-expert#purchasepro', '', 'pro', '', '', 'product-notice.svg'],
+                    'Cart Page' => ['page-cart', TMPCODER_PURCHASE_PRO_URL.'#purchasepro?ref=tmpcoder-plugin-backend-elements-woo-notice-widgets-upgrade-expert#purchasepro', 'cart-page', 'pro', '', '', 'cart-page.svg'],
+                    'Checkout Page' => ['page-checkout', TMPCODER_PURCHASE_PRO_URL.'#purchasepro?ref=tmpcoder-plugin-backend-elements-woo-notice-widgets-upgrade-expert#purchasepro', 'checkout-page', 'pro', '', '', 'checkout-page.svg'],
                 ];
 
                 foreach ( array_merge($woocommerce_builder_modules, $premium_woo_modules) as $title => $data ) {
@@ -312,7 +315,6 @@ if ( ! defined( 'ABSPATH' ) ) {
                     $live_demo_text = esc_html__('Live Demo', 'sastra-essential-addons-for-elementor');
                     $docs_url = isset($data[2]) && !empty($data[2]) ? $data[2] : '';
                     $docs_text = esc_html__('Docs', 'sastra-essential-addons-for-elementor');
-
 
                     if ( 'pro' === $data[3] && !tmpcoder_is_availble() ) {
                         $class = 'tmpcoder-pro-element';

@@ -1,6 +1,5 @@
 <?php
 namespace TMPCODER\Widgets;
-
 use Elementor;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
@@ -497,9 +496,10 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-button' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-title-text' => 'color: {{VALUE}}'
 				]
 			]
 		);
@@ -570,6 +570,7 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 				'step' => 0.1,
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-advanced-accordion button.tmpcoder-acc-button' => 'transition: all {{VALUE}}s ease-in-out;',
+					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-title-text' => 'transition: all {{VALUE}}s ease-in-out;',
 				]
 			]
 		);
@@ -589,7 +590,8 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-button:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-button:hover .tmpcoder-acc-title-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-title-text:hover' => 'color: {{VALUE}}'
 				]
 			]
 		);
@@ -640,6 +642,7 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-button.tmpcoder-acc-active' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-button.tmpcoder-acc-active .tmpcoder-acc-title-text' => 'color: {{VALUE}}'
 				]
 			]
 		);
@@ -721,6 +724,30 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 					'{{WRAPPER}}.tmpcoder-advanced-accordion-icon-no-box .tmpcoder-acc-item-title .tmpcoder-acc-title-text' => 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.tmpcoder-advanced-accordion-icon-side-box .tmpcoder-acc-item-title .tmpcoder-acc-title-text' => 'margin-left: calc({{accordion_title_icon_box_width.SIZE}}{{accordion_title_icon_box_width.UNIT}} + {{SIZE}}{{UNIT}});',
 					'{{WRAPPER}}.tmpcoder-advanced-accordion-icon-side-curve .tmpcoder-acc-item-title .tmpcoder-acc-title-text' => 'margin-left: calc({{accordion_title_icon_box_width.SIZE}}{{accordion_title_icon_box_width.UNIT}} + {{accordion_title_icon_after_box_width.SIZE}}{{accordion_title_icon_after_box_width.UNIT}} + {{SIZE}}{{UNIT}});',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'tab_title_right_distance',
+			[
+				'label' => esc_html__( 'Title Right Distance', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px'],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 50,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 5,
+				],
+				'selectors' => [
+					'{{WRAPPER}}.tmpcoder-advanced-accordion-icon-no-box .tmpcoder-acc-item-title .tmpcoder-acc-title-text' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.tmpcoder-advanced-accordion-icon-side-box .tmpcoder-acc-item-title .tmpcoder-acc-title-text' => 'margin-right: calc({{accordion_title_icon_box_width.SIZE}}{{accordion_title_icon_box_width.UNIT}} + {{SIZE}}{{UNIT}});',
+					'{{WRAPPER}}.tmpcoder-advanced-accordion-icon-side-curve .tmpcoder-acc-item-title .tmpcoder-acc-title-text' => 'margin-right: calc({{accordion_title_icon_box_width.SIZE}}{{accordion_title_icon_box_width.UNIT}} + {{accordion_title_icon_after_box_width.SIZE}}{{accordion_title_icon_after_box_width.UNIT}} + {{SIZE}}{{UNIT}});',
 				],
 			]
 		);
@@ -856,7 +883,7 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 			[
 				'label' => esc_html__( 'Icon Box Bg Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-advanced-accordion .tmpcoder-acc-button .tmpcoder-acc-icon-box' => 'background-color: {{VALUE}}',
 				],

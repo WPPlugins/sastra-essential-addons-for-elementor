@@ -487,7 +487,7 @@ class TMPCODER_Advanced_Text extends Widget_Base {
 			[
 				'label' => esc_html__( 'Text Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-anim-text' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-highlighted-text' => 'color: {{VALUE}}',
@@ -512,7 +512,7 @@ class TMPCODER_Advanced_Text extends Widget_Base {
 			[
 				'label' => esc_html__( 'Typing Text Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-anim-text-selected ' => 'color: {{VALUE}}',
 				],
@@ -594,7 +594,7 @@ class TMPCODER_Advanced_Text extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-highlighted-text path' => 'stroke: {{VALUE}};',
 				],

@@ -260,9 +260,9 @@ class TMPCODER_Feature_List extends Widget_Base {
 					'{{WRAPPER}}.tmpcoder-feature-list-left .tmpcoder-feature-list-icon-wrap' => 'margin-right: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.tmpcoder-feature-list-right .tmpcoder-feature-list-icon-wrap' => 'margin-left: {{SIZE}}{{UNIT}};',
 				],
-				'condition' => [
-					'list_layout!' => 'center'
-				]
+				// 'condition' => [
+				// 	'list_layout!' => 'center'
+				// ]
 			]
 		);
 
@@ -819,6 +819,18 @@ class TMPCODER_Feature_List extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'feature_list_title_hover_color',
+			[
+				'label'  => esc_html__( 'Hover Color', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-feature-list-title:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-feature-list-title a.tmpcoder-feature-list-url:hover' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
@@ -860,7 +872,8 @@ class TMPCODER_Feature_List extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#6E6B6B',
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-feature-list-description' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-feature-list-description,
+					.tmpcoder-feature-list-description a' => 'color: {{VALUE}}',
 				],
 			]
 		);

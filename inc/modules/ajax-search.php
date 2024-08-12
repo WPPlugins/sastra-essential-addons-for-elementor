@@ -85,6 +85,10 @@ if ( ! defined( 'ABSPATH' ) ) {
             } 
         }
 
+        // $demo = !tmpcoder_is_availble() ? $all_post_types : array( sanitize_text_field(wp_unslash($_POST['tmpcoder_query_type'])) );
+        // print_r($demo);
+        // exit();
+
         $the_query = new \WP_Query( 
             [
                 'posts_per_page' => ( isset($_POST['tmpcoder_number_of_results']) ? sanitize_text_field(wp_unslash($_POST['tmpcoder_number_of_results'])) : 0), 
@@ -103,6 +107,11 @@ if ( ! defined( 'ABSPATH' ) ) {
                 'post_status' => 'publish'
             ]
         );
+
+        // echo "<pre>";
+        // print_r($the_query);
+        // echo "</pre>";
+        // exit();
         
         if( $the_query->have_posts() ) :
             $number_of_queried_posts = $the_query->found_posts;

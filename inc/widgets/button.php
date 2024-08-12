@@ -140,10 +140,10 @@ class TMPCODER_Button extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-button::before' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;-webkit-animation-duration: {{VALUE}}s;animation-duration: {{VALUE}}s;',
 					'{{WRAPPER}} .tmpcoder-button::after' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;-webkit-animation-duration: {{VALUE}}s;animation-duration: {{VALUE}}s;',
 					'{{WRAPPER}} .tmpcoder-button::after' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;-webkit-animation-duration: {{VALUE}}s;animation-duration: {{VALUE}}s;',
-					'{{WRAPPER}} .tmpcoder-button .tmpcoder-button-icon' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;',
+					/*'{{WRAPPER}} .tmpcoder-button .tmpcoder-button-icon' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;',
 					'{{WRAPPER}} .tmpcoder-button .tmpcoder-button-icon svg' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;',
 					'{{WRAPPER}} .tmpcoder-button .tmpcoder-button-text' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;-webkit-animation-duration: {{VALUE}}s;animation-duration: {{VALUE}}s;',
-					'{{WRAPPER}} .tmpcoder-button .tmpcoder-button-content' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;-webkit-animation-duration: {{VALUE}}s;animation-duration: {{VALUE}}s;',
+					'{{WRAPPER}} .tmpcoder-button .tmpcoder-button-content' => '-webkit-transition-duration: {{VALUE}}s; transition-duration: {{VALUE}}s;-webkit-animation-duration: {{VALUE}}s;animation-duration: {{VALUE}}s;',*/
 				],
 			]
 		);
@@ -208,15 +208,16 @@ class TMPCODER_Button extends Widget_Base {
 						'max' => 500,
 					],
 				],
-				'size_units' => [ '%', 'px' ],
-				'default' => [
+				/*'default' => [
 					'unit' => 'px',
 					'size' => 160,
-				],
+				],*/
+				'size_units' => [ '%', 'px' ],
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-button-wrap' => 'max-width: {{SIZE}}{{UNIT}};',
 				],
 				'separator' => 'before',
+				'frontend_available' => true,
 			]
 		);
 
@@ -444,7 +445,7 @@ class TMPCODER_Button extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-button'
@@ -514,7 +515,8 @@ class TMPCODER_Button extends Widget_Base {
 				],
 				'selector' => '	{{WRAPPER}} [class*="elementor-animation"]:hover,
 								{{WRAPPER}} .tmpcoder-button::before,
-								{{WRAPPER}} .tmpcoder-button::after',
+								{{WRAPPER}} .tmpcoder-button::after,
+								{{WRAPPER}} .tmpcoder-button:hover',
 			]
 		);
 
@@ -689,9 +691,15 @@ class TMPCODER_Button extends Widget_Base {
 			$this->add_render_attribute( 'button_attribute', 'id', $settings['button_id']  );
 		}
 
+		$this->add_render_attribute( 'button_class_attribute', 'class', 'tmpcoder-button-wrap elementor-clearfix'  );
+
+		if ( '' !== $settings['button_width']['size'] ) {
+			$this->add_render_attribute( 'button_class_attribute', 'class', 'tmpcoder-button-custom-width'  );
+		}
+
 		?>
 
-		<div class="tmpcoder-button-wrap elementor-clearfix">
+		<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'button_class_attribute' ) ); ?> >
 		<?php echo wp_kses_post('<'.esc_html($btn_element).' '.$this->get_render_attribute_string( 'button_attribute' ).'>');
         ?>	
 			<span class="tmpcoder-button-content">

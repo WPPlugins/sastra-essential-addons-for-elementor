@@ -503,7 +503,7 @@ class TMPCODER_Mailchimp extends Widget_Base {
 			[
 				'label' => esc_html__( 'Icon Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-mailchimp-header i' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-mailchimp-header svg' => 'fill: {{VALUE}}',
@@ -1037,7 +1037,7 @@ class TMPCODER_Mailchimp extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .tmpcoder-mailchimp-subscribe-btn'

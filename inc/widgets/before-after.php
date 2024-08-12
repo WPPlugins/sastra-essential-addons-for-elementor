@@ -264,7 +264,7 @@ class TMPCODER_Before_After extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Line Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ba-divider-icons:before' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-ba-divider-icons:after' => 'background-color: {{VALUE}}',
@@ -290,7 +290,7 @@ class TMPCODER_Before_After extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Icon Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ba-divider-icons' => 'background-color: {{VALUE}}',
 				],
@@ -302,7 +302,7 @@ class TMPCODER_Before_After extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Icon Border Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ba-divider-icons' => 'border-color: {{VALUE}}',
 				],
@@ -579,7 +579,7 @@ class TMPCODER_Before_After extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-ba-label > div' => 'background-color: {{VALUE}}',
 				]

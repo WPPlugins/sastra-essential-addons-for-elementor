@@ -193,7 +193,7 @@ class TMPCODER_Image_Hotspots extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .tmpcoder-hotspot-content' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} {{CURRENT_ITEM}}.tmpcoder-hotspot-anim-glow:before' => 'background-color: {{VALUE}}',
@@ -392,6 +392,9 @@ class TMPCODER_Image_Hotspots extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-hotspot-item' => '{{VALUE}}',
+				],
+                'condition' => [
+					'hotspot_animation' => 'glow',
 				],
 				'separator' => 'before'
 				
@@ -607,7 +610,7 @@ class TMPCODER_Image_Hotspots extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-hotspot-content' => 'background-color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-hotspot-anim-glow:before' => 'background-color: {{VALUE}}',

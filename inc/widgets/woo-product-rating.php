@@ -309,7 +309,15 @@ class TMPCODER_Product_Rating extends Widget_Base {
         $settings = $this->get_settings_for_display();
         global $product;
 
-        $product = wc_get_product();
+        // Get Product
+		if( tmpcoder_is_preview_mode() ){
+        	$lastId  = tmpcoder_get_last_product_id();
+			$product = wc_get_product($lastId);
+        }
+        else
+        {
+			$product = wc_get_product();
+        }
 
         if ( empty( $product ) ) {
             return;

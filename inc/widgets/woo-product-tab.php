@@ -302,7 +302,7 @@ class TMPCODER_Product_Tabs extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-tabs .woocommerce-tabs ul.tabs li:hover a' => 'color: {{VALUE}}',
 				],
@@ -373,7 +373,7 @@ class TMPCODER_Product_Tabs extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-tabs .woocommerce-tabs ul.tabs li.active a' => 'color: {{VALUE}}',
 				],
@@ -1897,7 +1897,7 @@ class TMPCODER_Product_Tabs extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} #respond .comment-form .form-submit input#submit' => 'background-color: {{VALUE}}',
 				],

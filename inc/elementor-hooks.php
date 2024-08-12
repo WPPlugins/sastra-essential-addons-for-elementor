@@ -27,7 +27,7 @@ if ( !class_exists('TMPCODER_Elementor_Hooks') ){
                 $element->start_controls_section(
                     'image_carousel_style_section', // Unique ID for the section
                     [
-                        'label' => __( 'Addons Style Options', 'text-domain' ),
+                        'label' => __( 'Addons Style Options', 'sastra-essential-addons-for-elementor' ),
                         'tab' => \Elementor\Controls_Manager::TAB_STYLE,
                     ]
                 );

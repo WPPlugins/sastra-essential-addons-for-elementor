@@ -142,7 +142,7 @@ class TMPCODER_Product_Stock extends Widget_Base {
 			[
 				'label'     => esc_html__('Icon Color', 'sastra-essential-addons-for-elementor'),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#046BD2',
+				'default'   => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-product-stock .out-of-stock i' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-product-stock .out-of-stock svg' => 'fill: {{VALUE}};'

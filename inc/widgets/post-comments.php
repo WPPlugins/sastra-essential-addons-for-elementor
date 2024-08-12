@@ -970,7 +970,7 @@ class TMPCODER_Post_Comments extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Link Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-comment-content a' => 'color: {{VALUE}}',
 				],
@@ -1030,7 +1030,7 @@ class TMPCODER_Post_Comments extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-comment-reply a' => 'color: {{VALUE}}',
 				],
@@ -2074,7 +2074,7 @@ class TMPCODER_Post_Comments extends Widget_Base {
 			[
 				'label'  => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-submit-comment' => 'background-color: {{VALUE}}',
 				]

@@ -315,7 +315,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 						'icon' => 'eicon-h-align-right',
 					]
 				],
-				'prefix_class' => 'tmpcoder-main-menu-align-%s',
+				'prefix_class' => 'tmpcoder-main-mega-menu-align-%s',
 				'separator' => 'before',
 			]
 		);
@@ -726,7 +726,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 				// 	'type' => Color::get_type(),
 				// 	'value' => Color::COLOR_4,
 				// ],
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-nav-menu .tmpcoder-menu-item:hover,
 					{{WRAPPER}} .tmpcoder-nav-menu .tmpcoder-menu-item:hover .tmpcoder-mega-menu-icon,
@@ -743,7 +743,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 			[
 				'label' => esc_html__( 'Pointer Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}}.tmpcoder-pointer-line-fx .tmpcoder-menu-item:before,
 					 {{WRAPPER}}.tmpcoder-pointer-line-fx .tmpcoder-menu-item:after' => 'background-color: {{VALUE}};',
@@ -921,8 +921,8 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 					'{{WRAPPER}} .tmpcoder-nav-menu > .menu-item' => 'margin-left: {{SIZE}}{{UNIT}}; margin-right: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-menu' => 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-mega-menu' => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.tmpcoder-main-menu-align-left .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-icon' => 'right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.tmpcoder-main-menu-align-right .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-icon' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.tmpcoder-main-mega-menu-align-left .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-icon' => 'right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.tmpcoder-main-mega-menu-align-right .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-icon' => 'left: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
 					'menu_layout!' => 'vertical',
@@ -966,7 +966,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-nav-menu-horizontal .tmpcoder-nav-menu .tmpcoder-sub-mega-menu' => 'transform: translateY({{SIZE}}{{UNIT}});',
-					'{{WRAPPER}}.tmpcoder-main-menu-align-center .tmpcoder-nav-menu-horizontal .tmpcoder-mega-menu-pos-default.tmpcoder-mega-menu-width-custom .tmpcoder-sub-mega-menu' => 'transform: translate(-50%, {{SIZE}}{{UNIT}});',
+					'{{WRAPPER}}.tmpcoder-main-mega-menu-align-center .tmpcoder-nav-menu-horizontal .tmpcoder-mega-menu-pos-default.tmpcoder-mega-menu-width-custom .tmpcoder-sub-mega-menu' => 'transform: translate(-50%, {{SIZE}}{{UNIT}});',
 					'{{WRAPPER}} .tmpcoder-nav-menu-horizontal .tmpcoder-nav-menu > li > .tmpcoder-sub-menu' => 'transform: translateY({{SIZE}}{{UNIT}});',
 					'{{WRAPPER}} .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-menu' => 'transform: translateX({{SIZE}}{{UNIT}});',
 					'{{WRAPPER}} .tmpcoder-nav-menu-vertical .tmpcoder-nav-menu > li > .tmpcoder-sub-mega-menu' => 'transform: translateX({{SIZE}}{{UNIT}});',
@@ -1255,7 +1255,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-sub-menu .tmpcoder-sub-menu-item:hover,
 					 {{WRAPPER}} .tmpcoder-sub-menu .tmpcoder-sub-menu-item.tmpcoder-active-menu-item' => 'background-color: {{VALUE}};',
@@ -1295,7 +1295,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-sub-menu .tmpcoder-sub-menu-item' => 'padding-left: {{SIZE}}{{UNIT}}; padding-right: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .tmpcoder-sub-menu .tmpcoder-sub-icon' => 'right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.tmpcoder-main-menu-align-right .tmpcoder-nav-menu-vertical .tmpcoder-sub-menu .tmpcoder-sub-icon' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.tmpcoder-main-mega-menu-align-right .tmpcoder-nav-menu-vertical .tmpcoder-sub-menu .tmpcoder-sub-icon' => 'left: {{SIZE}}{{UNIT}};',
 				]
 			]
 		);
@@ -1477,7 +1477,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 			[
 				'label' => esc_html__( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-mobile-toggle:hover' => 'border-color: {{VALUE}};',
 					'{{WRAPPER}} .tmpcoder-mobile-toggle:hover .tmpcoder-mobile-toggle-text' => 'color: {{VALUE}};',
@@ -1972,7 +1972,7 @@ class TMPCODER_Mega_Menu extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-mobile-menu-item:hover,
 					{{WRAPPER}} .tmpcoder-mobile-sub-menu-item:hover,

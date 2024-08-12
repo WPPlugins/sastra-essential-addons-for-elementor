@@ -535,7 +535,7 @@
 					nonce: TmpcoderLibFrontJs.nonce,
 					slug: template,
 					kit: kitID,
-					section: sectionSlug
+					section: sectionSlug,
 				};
 
 				// Update via AJAX

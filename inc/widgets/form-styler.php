@@ -79,7 +79,18 @@ class TMPCODER_Form_Styler extends Widget_Base {
 
 			if ( ! empty($cf7_post_type) && ! is_wp_error($cf7_post_type) ) {
 				foreach( $cf7_post_type as $template ) {
-                    $cf7_templates[ $template->ID ] = $template->post_title;
+
+					$hash = get_post_meta($template->ID,'_hash',true);
+
+					if (!empty($hash)) {
+                    	$hash = substr($hash,0,7);
+					}
+					else
+					{
+						$hash = $template->ID;
+					}
+                    
+                    $cf7_templates[ $hash ] = $template->post_title;
 				}
 			} else {
 				$cf7_templates['empty'] = esc_html__( 'No Forms Found!', 'sastra-essential-addons-for-elementor' );
@@ -1731,7 +1742,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				'types' => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'color' => [
-						'default' => '#046BD2',
+						'default' => '#5729d9',
 					],
 				],
 				'selector' => '{{WRAPPER}} .wpcf7-submit, {{WRAPPER}} .submit-wrap .ninja-forms-field, {{WRAPPER}} .submit-wrap .ninja-forms-field, {{WRAPPER}} .wpforms-submit, {{WRAPPER}} .wpforms-page-next, {{WRAPPER}} .wpforms-page-previous, {{WRAPPER}} .caldera-grid .btn-default, {{WRAPPER}} .caldera-grid .cf2-dropzone button'
@@ -2089,7 +2100,7 @@ class TMPCODER_Form_Styler extends Widget_Base {
 			[
 				'label' => esc_html__( 'Active Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#046BD2',
+				'default' => '#5729d9',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-custom-chk-radio .wpcf7-checkbox input:checked + .wpcf7-list-item-label:before' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .tmpcoder-custom-chk-radio .wpcf7-radio input:checked + .wpcf7-list-item-label:before' => 'color: {{VALUE}}',
@@ -2250,6 +2261,25 @@ class TMPCODER_Form_Styler extends Widget_Base {
 				'condition' => [
 					// 'plugin_select' => 'caldera'
 				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'notice_margin',
+			[
+				'label' => esc_html__( 'Margin', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default' => [
+					'top' => 0,
+					'right' => 0,
+					'bottom' => 0,
+					'left' => 0,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-forms-container .wpcf7-response-output' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'separator' => 'after'
 			]
 		);
 

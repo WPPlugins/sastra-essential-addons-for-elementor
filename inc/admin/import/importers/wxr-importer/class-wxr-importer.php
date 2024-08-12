@@ -157,6 +157,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 */
 		protected $featured_images = array();
 
+        /**
+		 * Secondary Images
+		 *
+		 * @var array
+		 */
+		protected $secondary_images = array();
+
 		/**
 		 * Logger instance.
 		 *
@@ -419,15 +426,19 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 
 			return $authors;
 		}
-
+		
 		/**
 		 * The main controller for the actual import stage.
 		 *
 		 * @param string $file Path to the WXR file for importing.
 		 */
-		public function import( $file ) {
+		public function import( $file, $tmpcoder_cpt_data='' ) {
 			add_filter( 'import_post_meta_key', array( $this, 'is_valid_meta_key' ) );
 			add_filter( 'http_request_timeout', array( &$this, 'bump_request_timeout' ) );
+
+			if (!empty($tmpcoder_cpt_data)) {
+				$this->tmpcoder_register_tmp_post_types($tmpcoder_cpt_data);
+			}
 
 			$result = $this->import_start( $file );
 			if ( is_wp_error( $result ) ) {
@@ -602,10 +613,43 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				$this->replace_attachment_urls_in_content();
 			}
 			// phpcs:disable
-			// $this->remap_featured_images();
+			$this->remap_featured_images();
 			// phpcs:enable
 			$this->import_end();
 		}
+
+		public function tmpcoder_register_tmp_post_types($custom_post_type){
+
+			if (!empty($custom_post_type)) {
+				
+				$custom_post_type = json_decode(stripslashes($custom_post_type),true);
+				if (!empty($custom_post_type)) {
+
+					foreach ($custom_post_type as $post_type => $value) {
+										
+						// Register custom post type
+						register_post_type($value['post'], array(
+							'public' => true,
+							'has_archive' => true,
+							'show_in_nav_menus' => true,
+							'supports' => array('title', 'editor', 'thumbnail')
+						));
+						
+						if (isset($value['tax']) && !empty($value['tax'])) {
+							
+							foreach ($value['tax'] as $key => $tax_val) {
+								register_taxonomy($tax_val, $value['post'], array(
+									'public' => true,
+									'show_in_nav_menus' => true,
+									'hierarchical' => true
+								));
+							}
+						}
+					}
+				}
+			}
+		}
+
 
 		/**
 		 * Log an error instance to the logger.
@@ -885,7 +929,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 
 			$post_type_object = get_post_type_object( $data['post_type'] );
 
-			// Is this type even valid?
+			// Is this type even valid ?
 			if ( ! $post_type_object ) {
 				$this->logger->warning(
 					sprintf(
@@ -1048,6 +1092,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( '1' === $data['is_sticky'] ) {
 				stick_post( $post_id );
 			}
+
+            // Map pre-import ID to local ID.
+			$this->processed_posts[ intval( $post['post_id'] ) ] = (int) $post_id;
 
 			// map pre-import ID to local ID.
 			$this->mapping['post'][ $original_id ] = (int) $post_id;
@@ -1332,6 +1379,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					// if the post has a featured image, take note of this in case of remap.
 					if ( '_thumbnail_id' === $key ) {
 						$this->featured_images[ $post_id ] = (int) $value;
+					}
+                    if ( 'tmpcoder_secondary_image_id' === $key ) {
+						$this->secondary_images[ $post_id ] = (int) $value;
 					}
 				}
 			}
@@ -2177,6 +2227,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$this->post_process_menu_item( $post_id );
 				}
 
+                if ( get_post_type( $post_id ) == 'attachment' && isset($data['post_parent']) && $data['post_parent'] != "" && $post_id != "" ){
+                    // features images set
+                    // update_post_meta( $data['post_parent'], '_thumbnail_id', $post_id );
+                }
+
 				// Do we have updates to make?
 				if ( empty( $data ) ) {
 					$this->logger->debug(
@@ -2375,21 +2430,31 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		}
 
 		/**
-		 * Update _thumbnail_id meta to new, imported attachment IDs
-		 */
-		public function remap_featured_images() {
-			// cycle through posts that have a featured image.
-			foreach ( $this->featured_images as $post_id => $value ) {
-				if ( isset( $this->processed_posts[ $value ] ) ) {
-					$new_id = $this->processed_posts[ $value ];
+         * Update _thumbnail_id meta to new, imported attachment IDs
+         */
+        private function remap_featured_images() {
+            // Cycle through posts that have a featured image.
+            foreach ( $this->featured_images as $post_id => $value ) {
+                if ( isset( $this->processed_posts[ $value ] ) ) {
+                    $new_id = $this->processed_posts[ $value ];
+                    // Only update if there's a difference.
+                    if ( $new_id !== $value ) {
+                        update_post_meta( $post_id, '_thumbnail_id', $new_id );
+                    }
+                }
+            }
 
-					// only update if there's a difference.
-					if ( $new_id !== $value ) {
-						update_post_meta( $post_id, '_thumbnail_id', $new_id );
-					}
-				}
-			}
-		}
+            // Cycle through posts that have a secondary image.
+            foreach ( $this->secondary_images as $post_id => $value ) {
+                if ( isset( $this->processed_posts[ $value ] ) ) {
+                    $new_id = $this->processed_posts[ $value ];
+                    // Only update if there's a difference.
+                    if ( $new_id !== $value ) {
+                        update_post_meta( $post_id, 'tmpcoder_secondary_image_id', $new_id );
+                    }
+                }
+            }
+        }
 
 		/**
 		 * Decide if the given meta key maps to information we will want to import
@@ -2480,7 +2545,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			}
 
 			// Still nothing, try post_exists, and cache it.
-			$exists                              = post_exists( $data['post_title'], $data['post_content'], $data['post_date'], $data['post_type'] );
+			$exists = post_exists( $data['post_title'], $data['post_content'], $data['post_date'], $data['post_type'] );
 			$this->exists['post'][ $exists_key ] = $exists;
 
 			return $exists;

@@ -34,9 +34,15 @@ class TMPCODER_Add_Remove_From_Compare {
         $product_id = intval( $_POST['product_id'] );
         $user_id = get_current_user_id();
 
+        if (is_multisite()) {
+            $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+        } else {
+            $compare_key = 'tmpcoder_compare';
+        }
+
         // NEW CODE
         if ($user_id > 0) {
-            $compare = get_user_meta($user_id, 'tmpcoder_compare', true);
+            $compare = get_user_meta($user_id, $compare_key, true);
             if (!$compare) {
                 $compare = array();
             }
@@ -52,7 +58,7 @@ class TMPCODER_Add_Remove_From_Compare {
         $compare[] = $product_id;
     
         if ($user_id > 0) {
-            update_user_meta($user_id, 'tmpcoder_compare', $compare);
+            update_user_meta($user_id, $compare_key, $compare);
         } else {
             $this->set_compare_to_cookie($compare);
         }
@@ -70,11 +76,16 @@ class TMPCODER_Add_Remove_From_Compare {
             return;
         }
         $product_id = intval( $_POST['product_id'] );
-        
         $user_id = get_current_user_id();
+        
+        if (is_multisite()) {
+            $compare_key = 'tmpcoder_compare_'.get_current_blog_id();
+        } else {
+            $compare_key = 'tmpcoder_compare';
+        }
 
         if ($user_id > 0) {
-            $compare = get_user_meta($user_id, 'tmpcoder_compare', true);
+            $compare = get_user_meta($user_id, $compare_key, true);
             if (!$compare) {
                 $compare = array();
             }
@@ -85,7 +96,7 @@ class TMPCODER_Add_Remove_From_Compare {
         $compare = array_diff($compare, array($product_id));
     
         if ($user_id > 0) {
-            update_user_meta($user_id, 'tmpcoder_compare', $compare);
+            update_user_meta($user_id, $compare_key, $compare);
         } else {
             $this->set_compare_to_cookie($compare);
         }

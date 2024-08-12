@@ -46,7 +46,13 @@ class TMPCODER_Update_Mini_Wishlist {
         $user_id = get_current_user_id();
         
         if ($user_id > 0) {
-            $wishlist = get_user_meta($user_id, 'tmpcoder_wishlist', true);
+            if (is_multisite()) {
+                $wishlist_key = 'tmpcoder_wishlist_'.get_current_blog_id();
+            } else {
+                $wishlist_key = 'tmpcoder_wishlist';
+            }
+            $wishlist = get_user_meta($user_id, $wishlist_key, true);
+            
             if (!$wishlist) {
                 $wishlist = array();
             }

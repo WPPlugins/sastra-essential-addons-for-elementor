@@ -90,6 +90,7 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		        'sastra-essential-addons-for-elementor/sastra-essential-addons-for-elementor.php',
 		        'sastra-addons-pro/sastra-addons-pro.php',
 		        'contact-form-7/wp-contact-form-7.php',
+		        'advanced-custom-fields/acf.php',
 		        'woocommerce/woocommerce.php',
 		        'redux-framework/redux-framework.php',
 		        'mailchimp-for-wp/mailchimp-for-wp.php',
@@ -114,8 +115,8 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		    $theme = get_option('stylesheet');
 
 		    // Activate Sastra Theme
-		    if ( 'sastra' !== $theme ) {
-		        switch_theme( 'sastra' );
+		    if ( 'sastrawp' !== $theme ) {
+		        switch_theme( 'sastrawp' );
 		    }
 		}
 
@@ -132,7 +133,7 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		    $theme = get_option('stylesheet');
 
 		    // Activate Sastra Theme
-	        switch_theme( 'sastra' );
+	        switch_theme( 'sastrawp' );
 	        set_transient( 'sastra_activation_notice', true );
 		}
 
@@ -157,6 +158,10 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		        } elseif ( 'redux-framework' == $_POST['plugin'] ) {
 		            if ( !is_plugin_active( 'redux-framework/redux-framework.php' ) ) {
 		                activate_plugin( 'redux-framework/redux-framework.php' );
+		            }
+		        } elseif ( 'advanced-custom-fields' == $_POST['plugin'] ) {
+		            if ( !is_plugin_active( 'advanced-custom-fields/acf.php' ) ) {
+		                activate_plugin( 'advanced-custom-fields/acf.php' );
 		            }
 		        }
 		    }
@@ -192,6 +197,12 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 			}
 
 			$wxr_url = ( isset( $_REQUEST['wxr_url'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['wxr_url'] ) ) : '';
+
+			$tmpcoder_cpt_data = ( isset( $_REQUEST['tmpcoder_cpt_data'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['tmpcoder_cpt_data'] ) ) : '';
+
+			if ($tmpcoder_cpt_data) {
+				$this->tmpcoder_register_tmp_post_types($tmpcoder_cpt_data);
+			}
 
 			if ( ! tmpcoder_is_valid_url( $wxr_url ) ) {
 				/* Translators: %s is XML URL. */
@@ -236,6 +247,40 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 				}
 			} else {
 				wp_send_json_error( $xml_path['data'] );
+			}
+		}
+
+		public function tmpcoder_register_tmp_post_types($custom_post_type) {
+			
+			if (!empty($custom_post_type)) {
+				
+				$custom_post_type = json_decode($custom_post_type);
+
+				foreach ($custom_post_type as $post_type => $post_tax) {
+					
+					if ($post_type) {
+						// Register custom post type
+						register_post_type($post_type, array(
+							'public' => true,
+							'has_archive' => true,
+							'show_in_nav_menus' => true,
+							'supports' => array('title', 'editor', 'thumbnail')
+						));
+					}
+					
+					if (!empty($post_tax)) {
+
+						foreach ($post_tax as $key => $value) {
+							
+							// Register custom taxonomy
+							register_taxonomy($value, $post_type, array(
+								'public' => true,
+								'show_in_nav_menus' => true,
+								'hierarchical' => true
+							));
+						}
+					}				
+				}
 			}
 		}
 
@@ -296,12 +341,7 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 			        }
 			        
 			        // ======================================================================
-
-			        // Assign front page and posts page (blog page).
-			        $front_page_id = $this->tmpcoder_get_page_by_title( 'Home' );
-			        update_option( 'show_on_front', 'page' );
-			        update_option( 'page_on_front', $front_page_id->ID );
-			        update_option( 'posts_per_page', 3);
+			        
 			        update_option( 'blogdescription', ''); // remove tagline
 
 					wp_send_json_success($redux_options_data);
@@ -513,10 +553,10 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
                 \Elementor\Plugin::instance()->files_manager->clear_cache();
             }
 
-            if ( function_exists('redux_options_update_theme_variable') ){
+            if ( function_exists('tmpcoder_redux_options_update_theme_variable') ){
             	$TMPCODER_THEME_OPTIONS_DATA_CLASS = TMPCODER_THEME_OPTIONS_DATA_CLASS;
-                $theme_options = $TMPCODER_THEME_OPTIONS_DATA_CLASS::getAllData();
-                redux_options_update_theme_variable($theme_options, '', '');
+                $theme_options = $TMPCODER_THEME_OPTIONS_DATA_CLASS::tmpcoder_get_all_data();
+                tmpcoder_redux_options_update_theme_variable($theme_options, '', '');
             }
 
 			do_action( 'tmpcoder_after_import_complete' );
@@ -549,6 +589,28 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		        if ( $blog_page_id ) {
 		            update_option( 'page_for_posts', $blog_page_id );
 		        }
+		    }
+
+		    // set post per page
+		    $posts_per_page = get_post_meta( tmpcoder_get_post_id_by_meta_key_and_meta_value('tmpcoder_theme_posts_per_page'), 'tmpcoder_theme_posts_per_page' );
+		    $posts_per_rss = get_post_meta( tmpcoder_get_post_id_by_meta_key_and_meta_value('tmpcoder_theme_posts_per_rss'), 'tmpcoder_theme_posts_per_rss' );
+		    if ( $posts_per_page || $posts_per_rss ) {
+		        update_option( 'show_on_front', 'page' );
+		        if ( $posts_per_page ) {
+		            update_option( 'posts_per_page', $posts_per_page[0] );
+		        }
+		        if ( $posts_per_rss ) {
+		            update_option( 'posts_per_rss', $posts_per_rss[0] );
+		        }
+		    }
+
+		    // Change Hello World Post Status
+		    $post = get_page_by_path('hello-world', OBJECT, 'post');
+		    if ( $post ) {
+		        wp_update_post(array(
+		        	'ID' => $post->ID,
+		        	'post_status' => 'draft'
+		        ));
 		    }
 
 			// Replace demo url to site url
