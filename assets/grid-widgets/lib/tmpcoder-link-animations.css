@@ -5,11 +5,11 @@
 .tmpcoder-pointer-double-line .tmpcoder-pointer-item:after,
 .tmpcoder-pointer-double-line .tmpcoder-pointer-item:before,
 .tmpcoder-pointer-overline .tmpcoder-pointer-item:before,
-.tmpcoder-pointer-underline .tmpcoder-pointer-item:after {
+.tmpcoder-pointer-underline > .elementor-widget-container > nav.tmpcoder-nav-menu-container > ul > li > a:after {
 	content: '';
 	display: block;
 	height: 4px;
-	width: 100%;
+	width: 0;
 	left: 0;
 	background-color: #55595c;
 	z-index: 2

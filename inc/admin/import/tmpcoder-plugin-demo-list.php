@@ -107,7 +107,7 @@ function tmpcoder_import_demo_list(){
                         <div class="action_bar">
                             <span class="plugin_name"><?php echo esc_html( $value['name'] ); ?></span>
                         </div>
-                        <span class="plugin-card-plugin action_button active">
+                        <span class="import-demo-box action_button active">
                             <?php
                             if ($current_active_demo == $value['theme-demo-slug']) {
                                 ?>
@@ -117,7 +117,7 @@ function tmpcoder_import_demo_list(){
                             else
                             {
                                 if ($is_price == 'pro') { ?>
-                                    <a href="<?php echo esc_url(TMPCODER_PURCHASE_PRO_URL); ?>" class="button button-primary upgrade-btn" target="_blank" > <?php echo esc_html('Upgrade to PRO', 'sastra-essential-addons-for-elementor') ?></a>
+                                    <a href="<?php echo esc_url(TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-import-demo'); ?>" class="button button-primary upgrade-btn" target="_blank" > <?php echo esc_html('Upgrade to PRO', 'sastra-essential-addons-for-elementor') ?></a>
                                 <?php }
                                 else
                                 { ?>
@@ -137,27 +137,27 @@ function tmpcoder_import_demo_list(){
                             <?php } ?>
 
                             <?php if(isset($value['xml-file-url'])){ ?>
-                            <span class="xml-file-url" data-file="<?php echo esc_url($value['xml-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="xml-file-url" data-file=""></span>
                             <?php } ?>
 
                             <?php if(isset($value['customizer-file-url'])){ ?>
-                            <span class="customizer-file-url" data-file="<?php echo esc_url($value['customizer-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="customizer-file-url" data-file=""></span>
                             <?php } ?>
                             
                             <?php if(isset($value['widget-file-url'])){ ?>
-                            <span class="widget-file-url" data-file="<?php echo esc_url($value['widget-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="widget-file-url" data-file=""></span>
                             <?php } ?>
 
                             <?php if(isset($value['elementor-file-url'])){ ?>
-                            <span class="elementor-file-url" data-file="<?php echo esc_attr($value['elementor-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="elementor-file-url" data-file=""></span>
                             <?php } ?>
 
                             <?php if(isset($value['redux-file-url'])){ ?>
-                            <span class="redux-file-url" data-file="<?php echo esc_url($value['redux-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="redux-file-url" data-file=""></span>
                             <?php } ?>
 
                             <?php if(isset($value['revslider-file-url'])){ ?>
-                            <span class="revslider-file-url" data-file="<?php echo esc_url($value['revslider-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
+                            <span class="revslider-file-url" data-file=""></span>
                             <?php } ?>
 
                             <?php if(isset($value['register-cpt-data'])){ ?>
@@ -330,6 +330,7 @@ if ( ! function_exists( 'tmpcoder_demo_import_scripts_func' ) ) :
 
         wp_localize_script( 'tmpcoder-plugin-import-demos', 'tmpcoder_ajax_object', array( 
             'ajax_url' => admin_url( 'admin-ajax.php' ),
+            'site_url' => site_url(),
             'nonce' => wp_create_nonce('sastra-addons'),
             'start_import_message' => __('Start Importing...', 'sastra-essential-addons-for-elementor'),
             'delete_previews_demo_message' => __('Delete previously imported demo...', 'sastra-essential-addons-for-elementor'),

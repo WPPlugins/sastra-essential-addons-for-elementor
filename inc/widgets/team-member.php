@@ -529,7 +529,7 @@ class TMPCODER_Team_Member extends Widget_Base {
 					'size' => 100,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-member-media img' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-member-media' => 'max-width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -603,6 +603,7 @@ class TMPCODER_Team_Member extends Widget_Base {
 				'size_units' => [ 'px', '%' ],
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-member-media' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-member-overlay' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'separator' => 'before',
 			]

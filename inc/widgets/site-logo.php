@@ -802,6 +802,13 @@ class TMPCODER_Site_Logo extends Widget_Base {
 		}
 		if ( ! empty( $image_data ) ) {
 			$image_url = $image_data[0];
+
+			$alt_text = '';
+			if ( isset($image_url) && $image_url != "" ) {
+				
+				$image_id = $this->tmpcoder_get_image_id_from_url($image_url);
+				$alt_text = get_post_meta($image_id, '_wp_attachment_image_alt', true);
+			}
 		}
 
 		$class_animation = $site_image_class . $img_animation;
@@ -810,7 +817,7 @@ class TMPCODER_Site_Logo extends Widget_Base {
         <?php if ( isset($image_url) && $image_url != "" ){ ?>
 			<div class="tmpcoder-site-logo-set">           
 				<div class="tmpcoder-site-logo-container">
-					<img class="tmpcoder-site-logo-img <?php echo esc_attr( $class_animation ); ?>"  src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( Control_Media::get_image_alt( $settings['custom_image'] ) ); ?>"/>
+					<img class="tmpcoder-site-logo-img <?php echo esc_attr( $class_animation ); ?>"  src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr($alt_text); ?>"/>
 				</div>
 			</div>
         <?php } ?>
@@ -859,5 +866,11 @@ class TMPCODER_Site_Logo extends Widget_Base {
 			}
 			return site_url();
 		}
+	}
+
+	function tmpcoder_get_image_id_from_url($image_url='') {
+	    global $wpdb;
+	    $attachment_id = $wpdb->get_var($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE guid = %s", $image_url));
+	    return $attachment_id;
 	}
 }

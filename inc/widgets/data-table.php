@@ -1353,9 +1353,10 @@ class TMPCODER_Data_Table extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#7A7A7A',
 				'selectors' => [
-					'{{WRAPPER}} tbody tr:nth-child(even) td a .tmpcoder-table-text' => 'color: {{VALUE}}',
 					'{{WRAPPER}} tbody tr:nth-child(even) td.tmpcoder-table-text' => 'color: {{VALUE}}',
-					'{{WRAPPER}} tbody tr:nth-child(even) td.tmpcoder-table-td-pag' => 'color: {{VALUE}}',
+					'{{WRAPPER}} tbody tr:nth-child(even) td a' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} tbody tr:nth-child(even) td span' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} tbody tr:nth-child(even) td' => 'color: {{VALUE}}'
 				],
 			]
 		);
@@ -1433,10 +1434,11 @@ class TMPCODER_Data_Table extends Widget_Base {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#7A7A7A',
 				'selectors' => [
-					'{{WRAPPER}} tbody tr:nth-child(even) td:hover.tmpcoder-table-text' => 'color: {{VALUE}}',
-					'{{WRAPPER}} tbody tr:nth-child(even) td:hover a .tmpcoder-table-text' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} tbody tr:nth-child(even) td:hover a' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} tbody tr:nth-child(even) td:hover span' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} tbody tr:nth-child(even) td:hover.tmpcoder-table-text' => 'color: {{VALUE}} !important',
 					'{{WRAPPER}} tbody tr:nth-child(even) td:hover i' => 'color: {{VALUE}}',
-					'{{WRAPPER}} tbody tr:nth-child(even) td:hover svg' => 'fill: {{VALUE}}'
+					'{{WRAPPER}} tbody tr:nth-child(even) td:hover svg' => 'fill: {{VALUE}}',
 				],
 			]
 		);

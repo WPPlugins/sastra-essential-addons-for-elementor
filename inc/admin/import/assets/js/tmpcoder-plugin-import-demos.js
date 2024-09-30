@@ -7,17 +7,18 @@ jQuery(document).on('click','.import-demo-content', function(e){
 
     window.requiredPlugins = false; 
     window.requiredTheme = false; 
+    window.requiredFiles = false; 
     window.reference = jQuery(this); 
 
     window.message_text = jQuery('.message-text');
     window.message_error_message = jQuery('.display-error-message');
-    window.install_required_plugins = jQuery(this).closest('.plugin-card-plugin').find('.install-required-plugins').attr('data-file');
-    window.xml_file_url = jQuery(this).closest('.plugin-card-plugin').find('.xml-file-url').attr('data-file');
-    window.redux_file_url = jQuery(this).closest('.plugin-card-plugin').find('.redux-file-url').attr('data-file');
-    window.elementor_file_url = jQuery(this).closest('.plugin-card-plugin').find('.elementor-file-url').attr('data-file');
-    window.widget_file_url = jQuery(this).closest('.plugin-card-plugin').find('.widget-file-url').attr('data-file');
-    window.revslider_file_url = jQuery(this).closest('.plugin-card-plugin').find('.revslider-file-url').attr('data-file');
-    window.tmpcoder_cpt_data = jQuery(this).closest('.plugin-card-plugin').find('.tmpcoder-cpt-data').attr('data-file');
+    window.install_required_plugins = jQuery(this).closest('.import-demo-box').find('.install-required-plugins').attr('data-file');
+    window.xml_file_url = jQuery(this).closest('.import-demo-box').find('.xml-file-url').attr('data-file');
+    window.redux_file_url = jQuery(this).closest('.import-demo-box').find('.redux-file-url').attr('data-file');
+    window.elementor_file_url = jQuery(this).closest('.import-demo-box').find('.elementor-file-url').attr('data-file');
+    window.widget_file_url = jQuery(this).closest('.import-demo-box').find('.widget-file-url').attr('data-file');
+    window.revslider_file_url = jQuery(this).closest('.import-demo-box').find('.revslider-file-url').attr('data-file');
+    window.tmpcoder_cpt_data = jQuery(this).closest('.import-demo-box').find('.tmpcoder-cpt-data').attr('data-file');
 
     if (!widget_file_url)
     {
@@ -28,8 +29,8 @@ jQuery(document).on('click','.import-demo-content', function(e){
         jQuery('[name="importlist[install_revslider_data]"').parent().parent().remove();
     }
 
-    window.revslider_file_url = jQuery(this).closest('.plugin-card-plugin').find('.revslider-file-url').attr('data-file');
-    window.theme_demo_slug = jQuery(this).closest('.plugin-card-plugin').find('.theme-demo-slug').attr('data-file');
+    window.revslider_file_url = jQuery(this).closest('.import-demo-box').find('.revslider-file-url').attr('data-file');
+    window.theme_demo_slug = jQuery(this).closest('.import-demo-box').find('.theme-demo-slug').attr('data-file');
     window.theme_demo_name = jQuery(this).closest('.plugin_box').find('.plugin_name').text();
     window.set_demo_name = jQuery('.demo-name').text('"'+theme_demo_name+'"');
     window.theme_demo_url = jQuery(this).closest('.plugin_box').find('.demo-preview-btn').attr('href');
@@ -38,29 +39,93 @@ jQuery(document).on('click','.import-demo-content', function(e){
 
     message_text.text(tmpcoder_ajax_object.start_import_message);
 
-    if (xml_file_url)
-    {
-        e.preventDefault();
+    e.preventDefault();
 
-        if (confirmImport){
+    if (confirmImport){
 
-            message_text.text(tmpcoder_ajax_object.start_import_message);
+        message_text.text(tmpcoder_ajax_object.start_import_message);
 
-            import_process_popup_open();
-            install_require_plugins();
-            tmpcoder_fix_plugin_compatibility();
+        import_required_files();
+        import_process_popup_open();
+        install_require_plugins();
+        tmpcoder_fix_plugin_compatibility();
 
-            var installPlugins = setInterval(function() {
+        var installPlugins = setInterval(function() {
 
-                if ( Object.values(requiredPlugins).every(Boolean) && requiredTheme ) {
-                    reset_posts();
-                    clearInterval( installPlugins );
-                }
-            // Clear
-            }, 1000);
-        }
+            if ( Object.values(requiredPlugins).every(Boolean) && requiredTheme && requiredFiles ) {
+                reset_posts();
+                clearInterval( installPlugins );
+            }
+        // Clear
+        }, 1000);
     }
 });
+
+/**
+ * Install/Activate Required Plugin.
+*/
+
+const import_required_files = function()
+{
+    var import_data_action = 'tmpcoder_get_prebuilt_demos';
+    var _nonce_key = tmpcoder_ajax_object.nonce
+
+    jQuery.ajax({
+        url:tmpcoder_ajax_object.ajax_url,
+        method:'POST',
+        data: 
+        {
+            action: import_data_action,
+            demo_slug: theme_demo_slug,
+            _ajax_nonce: _nonce_key,
+        },
+        beforeSend: function() {
+            reference.text(reference.attr('data-loading'));
+            jQuery('#prepare-data-loader').removeClass('hide-import-img-loader');
+            jQuery('[name="importlist[install_required_plugins]"').prop('checked', true);
+            jQuery('#install-plugin-loader').addClass('hide-import-img-loader');
+            setTimeout(function(){
+                message_text.text(tmpcoder_ajax_object.delete_previews_demo_message);
+            },500);
+
+            var progres = getRandomInt(1,2);
+            set_progress_value(progres,0);
+        }
+    })
+    .done( function( response ) {
+
+        if (response.success == true)
+        {
+            if (response.data.status == 'success') 
+            {
+                if(response.data.length != 0)
+                {
+                    xml_file_url = response.data.data[0]["xml-file-url"]; 
+                    redux_file_url = response.data.data[0]["redux-file-url"]; 
+                    elementor_file_url = response.data.data[0]["elementor-file-url"]; 
+
+                    reference.closest('.import-demo-box').find('.xml-file-url').attr('data-file', xml_file_url);
+                    reference.closest('.import-demo-box').find('.elementor-file-url').attr('data-file', redux_file_url);
+                    reference.closest('.import-demo-box').find('.redux-file-url').attr('data-file', elementor_file_url);
+                    window.requiredFiles = true;
+                }
+                else
+                {
+                    message_text.text(response.data.message);        
+                }
+            }   
+        }
+        else{
+            if (response.data.status == 'error')
+            {
+                message_text.text(response.data.message);
+            }
+        }
+    })
+    .fail( function( error ) {
+        console.log(error);
+    })
+}
 
 /**
  * Install/Activate Required Plugin.
@@ -125,7 +190,7 @@ const reset_posts = function()
                 message_text.text(tmpcoder_ajax_object.delete_previews_demo_message);
             },500);
 
-            var progres = getRandomInt(1,5);
+            var progres = getRandomInt(3,5);
             set_progress_value(progres,0);
         }
     })
@@ -903,7 +968,7 @@ const installRequiredTheme = function() {
     }
 
     wp.updates.installTheme({
-        slug: 'sastra',
+        slug: 'sastrawp',
         success: function() {
             jQuery.post(
                 tmpcoder_ajax_object.ajax_url,

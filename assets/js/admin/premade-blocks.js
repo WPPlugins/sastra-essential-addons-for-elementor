@@ -125,7 +125,7 @@ jQuery(document).ready(function( $ ) {
 
 	$('.tmpcoder-tplib-insert-pro').on( 'click', function() {
 		var module = $(this).closest('.tmpcoder-tplib-template').attr('data-filter');
-		window.open(TmpcoderLibFrontJs.demos_url+'?ref=tmpcoder-plugin-backend-premade-blocks-'+ module +'-upgrade-pro#purchasepro', '_blank');
+		window.open(TmpcoderLibFrontJs.TMPCODER_PURCHASE_PRO_URL+'?ref=tmpcoder-plugin-backend-premade-blocks-'+ module +'-upgrade-pro#purchasepro', '_blank');
 	});
 
 }); // end dom ready

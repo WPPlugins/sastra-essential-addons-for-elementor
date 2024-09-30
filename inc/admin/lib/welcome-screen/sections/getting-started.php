@@ -137,6 +137,25 @@ $featuredList = array();
                     <p> <?php echo esc_html__( 'Stuck with something? Get help from live chat or submit a support ticket.', 'sastra-essential-addons-for-elementor' ); ?> </p>
                 </a>
             </div>
+
+            <?php if (!defined( 'TMPCODER_ADDONS_PRO_VERSION' )) { ?>
+
+            <div class="common-box-shadow help-box relative">
+                <div class="pro-box-overlay"></div>
+                <div class="pro-box-main">
+                    <h3><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/rocket.svg'); ?>"><span><?php echo esc_html__( 'Get Sastra Addons Pro', 'sastra-essential-addons-for-elementor' ); ?></span></h3>
+                    
+                    <p> <?php echo esc_html__( 'Unlock access to all our premium widgets and features.', 'sastra-essential-addons-for-elementor' ); ?></p>
+                    <ul>
+                        <li><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/icon-check-white.svg'); ?>"><span><?php echo esc_html('80+ Pro Widgets','sastra-essential-addons-for-elementor'); ?></span></li>
+                        <li><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/icon-check-white.svg'); ?>"><span><?php echo esc_html('75+ Pro Prebuilt Blocks','sastra-essential-addons-for-elementor'); ?></span></li>
+                        <li><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/icon-check-white.svg'); ?>"><span><?php echo esc_html('25+ Pro Prebuilt Sections','sastra-essential-addons-for-elementor'); ?></span></li>
+                        <li><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/icon-check-white.svg'); ?>"><span><?php echo esc_html('15+ Pro Prebuilt WebSites','sastra-essential-addons-for-elementor'); ?></span></li>
+                    </ul>
+                    <a href="<?php echo esc_url( TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-welcome-screen' ); ?>" target="_blank" class="pro-btn-link"><?php echo esc_html('Get Sastra Addons Pro','sastra-essential-addons-for-elementor'); ?></a>
+                </div>
+            </div>
+            <?php } ?>
         </div>
     </div>
 </div>

@@ -3,8 +3,7 @@
  * Plugin Name: Sastra Addons for Elementor
  * Plugin URI: https://sastraessentialaddons.com
  * Description: Sastra Addons for Elementor is all in one solution for complete starter sites, single page templates, blocks & images. This plugin offers additional features needed by our theme.
- * Version: 1.0.4
- * Requires Plugins: elementor
+ * Version: 1.0.5
  * Author: TemplatesCoder
  * Author URI:  https://templatescoder.com/
  * Elementor tested up to: 3.21.0
@@ -23,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $theme = (is_object(wp_get_theme()->parent())) ? wp_get_theme()->parent() : wp_get_theme();
 
 if ( ! defined( 'TMPCODER_PLUGIN_VER' ) ) {
-	define( 'TMPCODER_PLUGIN_VER', '1.0.4' );
+	define( 'TMPCODER_PLUGIN_VER', '1.0.5' );
 }
 
 if ( ! defined( 'TMPCODER_PLUGIN_NAME' ) ) {
@@ -31,15 +30,15 @@ if ( ! defined( 'TMPCODER_PLUGIN_NAME' ) ) {
 }
 
 if ( ! defined( 'TMPCODER_PURCHASE_PRO_URL' ) ) {
-	define( 'TMPCODER_PURCHASE_PRO_URL', esc_url( 'https://sastraessentialaddons.com/' ) );
+	define( 'TMPCODER_PURCHASE_PRO_URL', esc_url( 'https://sastraessentialaddons.com/sastra-addons-pricing/' ) );
 }
 
 if ( ! defined( 'TMPCODER_REQUEST_NEW_FEATURE_URL' ) ) {
-	define( 'TMPCODER_REQUEST_NEW_FEATURE_URL', esc_url( 'https://sastraessentialaddons.com/?ref=new-feature-request' ) );
+	define( 'TMPCODER_REQUEST_NEW_FEATURE_URL', esc_url( 'https://support.templatescoder.com/?ref=new-feature-request' ) );
 }
 
 if ( ! defined( 'TMPCODER_NEED_HELP_URL' ) ) {
-	define( 'TMPCODER_NEED_HELP_URL', esc_url( 'https://sastraessentialaddons.com/' ) );
+	define( 'TMPCODER_NEED_HELP_URL', esc_url( 'https://support.templatescoder.com/' ) );
 }
 
 if ( !defined('TMPCODER_DEMO_IMPORT_API') ){
@@ -47,7 +46,7 @@ if ( !defined('TMPCODER_DEMO_IMPORT_API') ){
 }
 
 if ( !defined( 'TMPCODER_SUPPORT_URL' ) ) {
-	define( 'TMPCODER_SUPPORT_URL', esc_url('https://templatescoder.com/support/') );
+	define( 'TMPCODER_SUPPORT_URL', esc_url('https://support.templatescoder.com/') );
 }
 
 if ( !defined( 'TMPCODER_DOCUMENTATION_URL' ) ) {
@@ -110,6 +109,10 @@ if ( ! defined( 'TMPCODER_CURRENT_THEME_VERSION' ) ) {
 	define( 'TMPCODER_CURRENT_THEME_VERSION', $theme->get( 'Version' ) );
 }
 
+if ( ! defined( 'TMPCODER_PLUGIN_KEY' ) ) {
+    define( 'TMPCODER_PLUGIN_KEY', 'sastra_addons');
+}
+
 /*
 Admin Hooks
 - import-demo tabs
@@ -124,6 +127,7 @@ require_once (TMPCODER_PLUGIN_DIR . 'inc/admin-hooks.php');
  */
 if ( ! function_exists( 'tmpcoder_setup' ) ) :
 	function tmpcoder_setup() {
+		require TMPCODER_PLUGIN_DIR . 'inc/wizard/index.php';
 		require_once TMPCODER_PLUGIN_DIR . 'inc/classes/functions.php';
 		require_once TMPCODER_PLUGIN_DIR . 'inc/admin/import/classes/class-tmpcoder-plugin.php';
 	}
@@ -178,7 +182,7 @@ function tmpcoder_addons_load_plugin() {
 
     add_action( 'admin_notices', function(){
 
-    	if ( isset($_GET['page']) && $_GET['page'] == 'tmpcoder-plugin-wizard' ){ // phpcs:ignore WordPress.Security.NonceVerification.Recommended	
+    	if ( isset($_GET['page']) && $_GET['page'] == 'tmpcoder-setup-wizard' ){ // phpcs:ignore WordPress.Security.NonceVerification.Recommended	
 			return;
 		}
 		
@@ -231,7 +235,7 @@ function tmpcoder_addons_load_plugin() {
             $tmpcoder_upgrade_pro_notice_banner = get_transient('tmpcoder_upgrade_pro_notice');
             if ( !empty($tmpcoder_upgrade_pro_notice_banner) && !tmpcoder_is_sastra_addons_pro_installed() ){
 
-            	$upgrade_url = TMPCODER_PURCHASE_PRO_URL.'#sastra-addons-pro';
+            	$upgrade_url = TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-upgrade-notice';
             	$upgrade_pro_notice = 
             	'<i class="tmpcoder-upgrade-pro-notice-dismiss" role="button" aria-label="Dismiss this notice." tabindex="0"></i>
         		<div class="tmpcoder-upgrade-pro-notice-aside">
@@ -267,6 +271,9 @@ function tmpcoder_addons_load_plugin() {
 		add_action( 'admin_notices', 'tmpcoder_addon_fail_load_out_of_date' );
 		return;
 	}
+
+	require TMPCODER_PLUGIN_DIR.'inc/admin/notice/notice.php';
+	
 }
 add_action( 'plugins_loaded', 'tmpcoder_addons_load_plugin' );
 
@@ -280,10 +287,10 @@ add_action( 'plugins_loaded', 'tmpcoder_addons_load_plugin' );
 function tmpcoder_addons_fail_load() {
 
 	$screen = get_current_screen();
-	if ( isset( $screen->parent_file ) && 'plugins.php' === $screen->parent_file && 'update' === $screen->id ) {
+	if ( isset( $screen->parent_file ) && 'plugins.php' === $screen->parent_file && 'update' === $screen->id || $screen->parent_file == 'tmpcoder-setup-wizard') {
 		return;
 	}
-
+	
 	$plugin = 'elementor/elementor.php';
 
 	if ( tmpcoder_is_elementor_installed() ) {
@@ -359,6 +366,19 @@ function tmpcoder_plugin_redirect() {
 	}
 }
 
+add_action('admin_init', function(){
+    if ( is_admin() ) {
+        $_wizard_page_redirect = get_option(TMPCODER_PLUGIN_KEY.'_wizard_page_redirect', 0);
+        
+        $wizard_run = get_option(TMPCODER_PLUGIN_KEY.'_wizard_page' , 0);
+        if ( $_wizard_page_redirect == 1 || $wizard_run == 0 ) {
+            delete_option(TMPCODER_PLUGIN_KEY.'_wizard_page_redirect');
+            update_option(TMPCODER_PLUGIN_KEY.'_wizard_page', 1);
+            wp_redirect( admin_url('admin.php?page=tmpcoder-setup-wizard') );
+        }
+    }
+});
+
 if ( did_action( 'elementor/loaded' ) ) {
 	
 	register_activation_hook(__FILE__, 'tmpcoder_plugin_activate');
@@ -378,6 +398,13 @@ function tmpcoder_sastra_elementor_addon_activation_time() {//TODO: Try to locat
 	if ( get_option('tmpcoder_plugin_update_dismiss_notice_' . get_plugin_data(TMPCODER_PLUGIN_FILE)['Version']) ) {
 		delete_option('tmpcoder_plugin_update_dismiss_notice_' . get_plugin_data(TMPCODER_PLUGIN_FILE)['Version']);
 	}
+
+	if ( is_admin() ) {
+        $wizard_run = get_option(TMPCODER_PLUGIN_KEY.'_wizard_page' , 0);
+        if ( $wizard_run == 0 ) {
+            update_option(TMPCODER_PLUGIN_KEY.'_wizard_page_redirect', 1);
+        }
+    }
 }
 
 // hook already exists with template kits notice

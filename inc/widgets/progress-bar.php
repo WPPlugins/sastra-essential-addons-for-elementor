@@ -635,7 +635,7 @@ class TMPCODER_Progress_Bar extends Widget_Base {
 			[
 				'label' => esc_html__( 'Background Color', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::COLOR,
-				'default' => '#5729d9',
+				// 'default' => '#5729d9',
 				'condition' => [
 					'circle_prline_bg_type' => 'color',
 					'layout' => 'circle',
@@ -1134,6 +1134,13 @@ class TMPCODER_Progress_Bar extends Widget_Base {
 		$settings = $this->get_settings();
 
 		$circle_stocke_bg = $settings['circle_prline_bg_color'];
+
+		if (isset($settings['__globals__']['circle_prline_bg_color']) && !empty($settings['__globals__']['circle_prline_bg_color'])) {
+			
+			$bgcolor = explode('id=', $settings['__globals__']['circle_prline_bg_color'])[1];
+			$circle_stocke_bg = 'var(--e-global-color-'.$bgcolor.')';			
+		}
+
 		$circle_size = $settings['circle_size']['size'];
 		$circle_half_size = ( $circle_size / 2 );
 		$circle_viewbox = sprintf( '0 0 %1$s %1$s', $circle_size );
@@ -1186,9 +1193,29 @@ class TMPCODER_Progress_Bar extends Widget_Base {
 
 					<?php $circle_stocke_bg = 'url( #tmpcoder-prbar-circle-gradient-'. esc_attr($this->get_id()) .' )'; ?>
 						
+					<?php
+
+					$circle_prline_bg_color_a = $settings['circle_prline_bg_color_a'];
+
+					if (isset($settings['__globals__']['circle_prline_bg_color_a']) && !empty($settings['__globals__']['circle_prline_bg_color_a'])) {
+			
+						$bgcolor = explode('id=', $settings['__globals__']['circle_prline_bg_color_a'])[1];
+						$circle_prline_bg_color_a = 'var(--e-global-color-'.$bgcolor.')';			
+					}
+
+					$circle_prline_bg_color_b = $settings['circle_prline_bg_color_b'];
+
+					if (isset($settings['__globals__']['circle_prline_bg_color_b']) && !empty($settings['__globals__']['circle_prline_bg_color_b'])) {
+			
+						$bgcolor = explode('id=', $settings['__globals__']['circle_prline_bg_color_b'])[1];
+						$circle_prline_bg_color_b = 'var(--e-global-color-'.$bgcolor.')';			
+					}
+
+					?>
+
 					<linearGradient id="tmpcoder-prbar-circle-gradient-<?php echo esc_attr($this->get_id()); ?>" gradientTransform="rotate(<?php echo esc_html($settings['circle_prline_grad_angle']['size']); ?> 0.5 0.5)" gradientUnits="objectBoundingBox"  x1="-0.5" y1="0.5" x2="1.5" y2="0.5">
-						<stop offset="0%" stop-color="<?php echo esc_attr( $settings['circle_prline_bg_color_a'] ); ?>"></stop>
-						<stop offset="100%" stop-color="<?php echo esc_attr( $settings['circle_prline_bg_color_b'] ); ?>"></stop>
+						<stop offset="0%" stop-color="<?php echo esc_attr( $circle_prline_bg_color_a ); ?>"></stop>
+						<stop offset="100%" stop-color="<?php echo esc_attr( $circle_prline_bg_color_b ); ?>"></stop>
 					</linearGradient>
 
 				<?php endif; ?>

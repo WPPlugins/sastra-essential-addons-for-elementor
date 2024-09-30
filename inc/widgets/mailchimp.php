@@ -1207,7 +1207,7 @@ class TMPCODER_Mailchimp extends Widget_Base {
 					'size' => 45,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-mailchimp-subscribe-btn' => 'height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tmpcoder-mailchimp-subscribe-btn' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);

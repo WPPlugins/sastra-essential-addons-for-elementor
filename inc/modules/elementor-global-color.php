@@ -101,7 +101,7 @@ if (!function_exists('tmpcoder_get_css_variable_prefix')) {
 
 add_action( 'rest_request_after_callbacks', 'tmpcoder_elementor_add_theme_colors', 999, 3 );
 add_filter( 'rest_request_after_callbacks', 'tmpcoder_display_global_colors_front_end', 999, 3 );
-add_action( 'wp_head', 'tmpcoder_generate_global_elementor_style', 9999 );
+add_action( 'wp_head', 'tmpcoder_generate_global_elementor_style', 1 );
 
 if (!function_exists('tmpcoder_elementor_add_theme_colors')) {
 	

@@ -240,7 +240,7 @@ class TMPCODER_Theme_Layouts_Base {
 		$this->current_theme = get_template();
 
 		// Sastra Themes
-		$this->sastra_themes = [];  // sastra-elementor
+		$this->sastra_themes = ['sastrawp'];  // sastra-elementor
 
 		// Popular Themes
 		if ( 'astra' === $this->current_theme ) {
@@ -335,6 +335,9 @@ class TMPCODER_Theme_Layouts_Base {
 	
 		if ( tmpcoder_header_enabled() ) {
 			// Render Tmpcoder Header
+
+			do_action( 'tmpcoder_wp_body_open' );
+
 			TMPCODER_Header_Footer_Elements::get_header_content();
 		}  
     }

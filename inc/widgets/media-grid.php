@@ -2720,6 +2720,38 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+            'image_alignement',
+            [
+                'label' => esc_html__( 'Alignment', 'sastra-essential-addons-for-elementor' ),
+                'type' => Controls_Manager::CHOOSE,
+                'label_block' => false,
+                'default' => 'left',
+                'selectors_dictionary' => [
+					'center' => 'margin: auto;',
+					'right' => 'float: right;',
+					'left' => 'float: left;'
+				],
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'sastra-essential-addons-for-elementor' ),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'sastra-essential-addons-for-elementor' ),
+                        'icon' => 'eicon-h-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'sastra-essential-addons-for-elementor' ),
+                        'icon' => 'eicon-h-align-right',
+                    ]
+                ],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-grid-image-wrap img' => '{{VALUE}};',
+				],
+            ]
+        );
+
 		$this->end_controls_section();
 
 		// Styles ====================
@@ -7549,6 +7581,12 @@ class TMPCODER_Media_Grid extends Widget_Base {
 
 			// Media
 			echo '<div class="tmpcoder-grid-media-wrap'. esc_attr($this->get_image_effect_class( $settings )) .' ">';
+
+				if( 'yes' === $settings['overlay_post_link'] ) {
+					$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+					echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+				}
+
 				// Post Thumbnail
 				$this->render_post_thumbnail( $settings, get_the_ID() );
 

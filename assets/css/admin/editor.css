@@ -93,6 +93,31 @@
     box-shadow: 0 0 10px rgb(96 40 205 / 40%);
 }
 
+#elementor-panel-category-tmpcoder-widgets-category .elementor-panel-heading-title,
+#elementor-panel-category-tmpcoder-premium-widgets .elementor-panel-heading-title,
+#elementor-panel-category-tmpcoder-theme-builder-widgets .elementor-panel-heading-title,
+#elementor-panel-category-tmpcoder-woocommerce-builder-widgets .elementor-panel-heading-title {
+  width: calc(100% - 10px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+#elementor-panel-category-tmpcoder-widgets-category .elementor-panel-heading-title i,
+#elementor-panel-category-tmpcoder-premium-widgets .elementor-panel-heading-title i,
+#elementor-panel-category-tmpcoder-theme-builder-widgets .elementor-panel-heading-title i,
+#elementor-panel-category-tmpcoder-woocommerce-builder-widgets .elementor-panel-heading-title i {
+  margin-inline-end: 4px;
+  font-size: 14px;
+}
+
+#elementor-panel-category-tmpcoder-widgets-category .elementor-panel-heading-title a,
+#elementor-panel-category-tmpcoder-premium-widgets .elementor-panel-heading-title a,
+#elementor-panel-category-tmpcoder-theme-builder-widgets .elementor-panel-heading-title a,
+#elementor-panel-category-tmpcoder-woocommerce-builder-widgets .elementor-panel-heading-title a {
+  color: #5729d9;
+}
+
 .elementor-control-type-section[class*="elementor-control-tmpcoder_section_"]:after{
   content: '';
     display: block;

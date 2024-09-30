@@ -3630,11 +3630,11 @@
 
                         lazyLoadObserver();
 
-                        // Maybe there is some other way
                         setTimeout(function() {
                             setEqualHeight(settings);
                             window.dispatchEvent(new Event('resize'));
-                        }, 500);
+                        }, 1500);
+                        
                     });
 
                     pagination.find( '.tmpcoder-load-more-btn' ).on( 'click', function() {
@@ -6772,6 +6772,7 @@
                     }
 
                     if ( 'relative' !== positionStyle ) {
+                        stickyEffectsOffset = 0;
                         if ( scrollPos > stickyEffectsOffset ) {
                             if ( 'yes' == $scope.data('tmpcoder-replace-header') ) {
 
@@ -6803,6 +6804,7 @@
                     }
 
                     if ( 'yes' === $scope.data('tmpcoder-sticky-hide') ) {
+                        distanceFromTop = 0;
                         if ( scrollPos >= distanceFromTop ) {
                             if ( scrollPos < prevScrollPos ) {
                                 // Scrolling up
@@ -6990,7 +6992,7 @@
                     parallax.friction(0.2, 0.2);
                 });
             }
-            if ( ! editorCheck() ) {                        
+            // if ( ! editorCheck() ) {                        
                 var newScene = [];
 
                 document.querySelectorAll('.tmpcoder-parallax-multi-layer').forEach((element, index) => {
@@ -7009,8 +7011,34 @@
                 $('.tmpcoder-parallax-yes').each(function(index) {
                     $(this).append(newScene[index]);
                 });
-            }
+            // }
         }
+
+        // ***** Container Spasing Start ***** //
+
+        function container_spacer(){
+            var win = jQuery(window).width();
+
+            var con = 0;
+            if (jQuery('.elementor-section-boxed .elementor-container').length)
+            {
+                con = jQuery('.elementor-section-boxed .elementor-container').width();
+            }
+
+            var total = (win - con) / 2;
+
+            jQuery('.tmpcoder-dynamic-padding-left').css('padding-left', total);
+            jQuery('.tmpcoder-dynamic-padding-right').css('padding-right', total);
+        }
+
+        $( window ).on( 'load', function() {
+            container_spacer();
+        });
+
+        $(window).resize(function(){
+            container_spacer();
+        });
+
     }    
 
     const widgetAdvancedText = function( $scope, $ ) {

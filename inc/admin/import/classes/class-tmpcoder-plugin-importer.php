@@ -70,7 +70,46 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 			add_action( 'wp_ajax_tmpcoder_activate_required_plugins', array( $this, 'tmpcoder_activate_required_plugins') );
 			add_action( 'wp_ajax_tmpcoder_activate_required_theme', array( $this, 'tmpcoder_activate_required_theme') );
 			add_action( 'wp_ajax_tmpcoder_fix_plugin_compatibility', array( $this, 'tmpcoder_fix_plugin_compatibility') );
+			add_action( 'wp_ajax_tmpcoder_get_prebuilt_demos', array( $this, 'tmpcoder_get_prebuilt_demos') );
 		}
+
+		function tmpcoder_get_prebuilt_demos(){
+
+			if (!isset($_POST['_ajax_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'sastra-addons') || !current_user_can( 'manage_options' ) ) {
+		      exit; // Get out of here, the nonce is rotten!
+		    }
+
+		    $demo_slug = ( isset( $_REQUEST['demo_slug'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['demo_slug'] ) ) : '';
+
+	        $req_params = array(
+	            'action'    => 'get_specific_demo_import_files',
+	            'theme'     => TMPCODER_CURRENT_THEME_NAME,
+	            'version'   => TMPCODER_CURRENT_THEME_VERSION,
+	            'demo_slug' => $demo_slug,
+	            'plugin'   => 'sastra-essential-addons-for-elementor',
+	            'plugin_version'   => TMPCODER_PLUGIN_VER,
+	        );
+
+	        $req_params = apply_filters('tmpcoder_request_param_pro_license_key', $req_params);
+	        
+	        $options = array(
+	            'timeout'    => ( ( defined('DOING_CRON') && DOING_CRON ) ? 30 : 3 ),
+	            'user-agent' => 'tmpcoder-plugin-user-agent',
+	            'headers' => array( 'Referer' => site_url() ),
+	        );
+	        
+	        $theme_request = wp_remote_get(add_query_arg($req_params,TMPCODER_UPDATES_URL), $options);
+
+	        if ( ! is_wp_error( $theme_request ) && wp_remote_retrieve_response_code($theme_request) == 200){
+
+	            $theme_response = wp_remote_retrieve_body($theme_request);
+	            $theme_response = (array) json_decode($theme_response);
+	            wp_send_json_success( $theme_response );
+	            
+	        }else{
+	            wp_send_json_error(array('status' => 'error', 'message'=> $theme_request->get_error_message()));
+	        }
+	    }
 
 		/**
 		** Deactivate Extra Plugins
@@ -198,12 +237,6 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 
 			$wxr_url = ( isset( $_REQUEST['wxr_url'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['wxr_url'] ) ) : '';
 
-			$tmpcoder_cpt_data = ( isset( $_REQUEST['tmpcoder_cpt_data'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['tmpcoder_cpt_data'] ) ) : '';
-
-			if ($tmpcoder_cpt_data) {
-				$this->tmpcoder_register_tmp_post_types($tmpcoder_cpt_data);
-			}
-
 			if ( ! tmpcoder_is_valid_url( $wxr_url ) ) {
 				/* Translators: %s is XML URL. */
 				wp_send_json_error( sprintf( __( 'Invalid Request URL - %s', 'sastra-essential-addons-for-elementor' ), $wxr_url ) );
@@ -247,40 +280,6 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 				}
 			} else {
 				wp_send_json_error( $xml_path['data'] );
-			}
-		}
-
-		public function tmpcoder_register_tmp_post_types($custom_post_type) {
-			
-			if (!empty($custom_post_type)) {
-				
-				$custom_post_type = json_decode($custom_post_type);
-
-				foreach ($custom_post_type as $post_type => $post_tax) {
-					
-					if ($post_type) {
-						// Register custom post type
-						register_post_type($post_type, array(
-							'public' => true,
-							'has_archive' => true,
-							'show_in_nav_menus' => true,
-							'supports' => array('title', 'editor', 'thumbnail')
-						));
-					}
-					
-					if (!empty($post_tax)) {
-
-						foreach ($post_tax as $key => $value) {
-							
-							// Register custom taxonomy
-							register_taxonomy($value, $post_type, array(
-								'public' => true,
-								'show_in_nav_menus' => true,
-								'hierarchical' => true
-							));
-						}
-					}				
-				}
 			}
 		}
 

@@ -10,14 +10,11 @@
  * Released under the GNU General Public License v2.0
  * https://github.com/humanmade/WordPress-Importer/blob/master/LICENSE
  */
-
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
-
 /**
  * WXR Importer
  */
 if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) ) :
-
 	/**
 	 * WXR Importer
 	 */
@@ -26,7 +23,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * Maximum supported WXR version
 		 */
 		const MAX_WXR_VERSION = '1.2';
-
 		/**
 		 * Regular expression for checking if a post references an attachment
 		 *
@@ -45,7 +41,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					content/uploads[^\'"]+
 				)[\'"]
 			)!ix';
-
 		/**
 		 * Version of WXR we're importing.
 		 *
@@ -55,7 +50,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * @var string
 		 */
 		protected $version = '1.0';
-
 		// information to import from WXR file.
 		/**
 		 * Categories
@@ -63,21 +57,18 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * @var array
 		 */
 		protected $categories = array();
-
 		/**
 		 * Tags
 		 *
 		 * @var array
 		 */
 		protected $tags = array();
-
 		/**
 		 * Base Url
 		 *
 		 * @var string
 		 */
 		protected $base_url = '';
-
 		// TODO: REMOVE THESE.
 		/**
 		 * Processed Terms
@@ -85,35 +76,30 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * @var array
 		 */
 		protected $processed_terms = array();
-
 		/**
 		 * Processed Posts
 		 *
 		 * @var array
 		 */
 		protected $processed_posts = array();
-
 		/**
 		 * Processed Menu Items
 		 *
 		 * @var array
 		 */
 		protected $processed_menu_items = array();
-
 		/**
 		 * Menu Item Orphans
 		 *
 		 * @var array
 		 */
 		protected $menu_item_orphans = array();
-
 		/**
 		 * Missing Menu Items
 		 *
 		 * @var array
 		 */
 		protected $missing_menu_items = array();
-
 		// NEW STYLE.
 		/**
 		 * Mapping
@@ -121,56 +107,48 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * @var array
 		 */
 		protected $mapping = array();
-
 		/**
 		 * Requires Remapping
 		 *
 		 * @var array
 		 */
 		protected $requires_remapping = array();
-
 		/**
 		 * Exists
 		 *
 		 * @var array
 		 */
 		protected $exists = array();
-
 		/**
 		 * User Slug Override
 		 *
 		 * @var array
 		 */
 		protected $user_slug_override = array();
-
 		/**
 		 * Url Remap
 		 *
 		 * @var array
 		 */
 		protected $url_remap = array();
-
 		/**
 		 * Featured Images
 		 *
 		 * @var array
 		 */
 		protected $featured_images = array();
-
         /**
 		 * Secondary Images
 		 *
 		 * @var array
 		 */
 		protected $secondary_images = array();
-
 		/**
 		 * Logger instance.
 		 *
 		 * @var TMPCODER_Importer_Logger
 		 */
 		protected $logger;
-
 		/**
 		 * Constructor
 		 *
@@ -192,13 +170,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				'term'    => array(),
 				'user'    => array(),
 			);
-
 			$this->mapping              = $empty_types;
 			$this->mapping['user_slug'] = array();
 			$this->mapping['term_id']   = array();
 			$this->requires_remapping   = $empty_types;
 			$this->exists               = $empty_types;
-
 			$this->options = wp_parse_args(
 				$options,
 				array(
@@ -212,7 +188,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				)
 			);
 		}
-
 		/**
 		 * Set Logger
 		 *
@@ -221,7 +196,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		public function set_logger( $logger ) {
 			$this->logger = $logger;
 		}
-
 		/**
 		 * Get a stream reader for the file.
 		 *
@@ -231,17 +205,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function get_reader( $file ) {
 			// Avoid loading external entities for security.
 			$old_value = null;
-
 			$reader = new XMLReader();
 			$status = $reader->open( $file );
-
 			if ( ! $status ) {
 				return new WP_Error( 'tmpcoder_importer.cannot_parse', __( 'Could not open the file for parsing', 'sastra-essential-addons-for-elementor' ) );
 			}
-
 			return $reader;
 		}
-
 		/**
 		 * The main controller for the actual import stage.
 		 *
@@ -253,10 +223,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( is_wp_error( $reader ) ) {
 				return $reader;
 			}
-
 			// Set the version to compatibility mode first.
 			$this->version = '1.0';
-
 			// Start parsing!
 			$data = new TMPCODER_Import_Info();
 			while ( $reader->read() ) {
@@ -264,12 +232,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( XMLReader::ELEMENT !== $reader->nodeType ) {
 					continue;
 				}
-
 				switch ( $reader->name ) {
 					case 'wp:wxr_version':
 						// Upgrade to the correct version.
 						$this->version = $reader->readString();
-
 						if ( version_compare( $this->version, self::MAX_WXR_VERSION, '>' ) ) {
 							$this->logger->warning(
 								sprintf(
@@ -280,87 +246,68 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 								)
 							);
 						}
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'generator':
 						$data->generator = $reader->readString();
 						$reader->next();
 						break;
-
 					case 'title':
 						$data->title = $reader->readString();
 						$reader->next();
 						break;
-
 					case 'wp:base_site_url':
 						$data->siteurl = $reader->readString();
 						$reader->next();
 						break;
-
 					case 'wp:base_blog_url':
 						$data->home = $reader->readString();
 						$reader->next();
 						break;
-
 					case 'wp:author':
 						$node = $reader->expand();
-
 						$parsed = $this->parse_author_node( $node );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						$data->users[] = $parsed;
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'item':
 						$node   = $reader->expand();
 						$parsed = $this->parse_post_node( $node );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						if ( 'attachment' === $parsed['data']['post_type'] ) {
 							$data->media_count++;
 						} else {
 							$data->post_count++;
 						}
 						$data->comment_count += count( $parsed['comments'] );
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:category':
 					case 'wp:tag':
 					case 'wp:term':
 						$data->term_count++;
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
 				}
 			}
-
 			$data->version = $this->version;
-
 			return $data;
 		}
-
 		/**
 		 * The main controller for the actual import stage.
 		 *
@@ -372,10 +319,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( is_wp_error( $reader ) ) {
 				return $reader;
 			}
-
 			// Set the version to compatibility mode first.
 			$this->version = '1.0';
-
 			// Start parsing!
 			$authors = array();
 			while ( $reader->read() ) {
@@ -383,12 +328,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( XMLReader::ELEMENT !== $reader->nodeType ) {
 					continue;
 				}
-
 				switch ( $reader->name ) {
 					case 'wp:wxr_version':
 						// Upgrade to the correct version.
 						$this->version = $reader->readString();
-
 						if ( version_compare( $this->version, self::MAX_WXR_VERSION, '>' ) ) {
 							$this->logger->warning(
 								sprintf(
@@ -399,34 +342,26 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 								)
 							);
 						}
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:author':
 						$node = $reader->expand();
-
 						$parsed = $this->parse_author_node( $node );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						$authors[] = $parsed;
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
 				}
 			}
-
 			return $authors;
 		}
-		
 		/**
 		 * The main controller for the actual import stage.
 		 *
@@ -435,40 +370,32 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		public function import( $file, $tmpcoder_cpt_data='' ) {
 			add_filter( 'import_post_meta_key', array( $this, 'is_valid_meta_key' ) );
 			add_filter( 'http_request_timeout', array( &$this, 'bump_request_timeout' ) );
-
 			if (!empty($tmpcoder_cpt_data)) {
 				$this->tmpcoder_register_tmp_post_types($tmpcoder_cpt_data);
 			}
-
 			$result = $this->import_start( $file );
 			if ( is_wp_error( $result ) ) {
 				return $result;
 			}
-
 			// Let's run the actual importer now, woot.
 			$reader = $this->get_reader( $file );
 			if ( is_wp_error( $reader ) ) {
 				return $reader;
 			}
-
 			// Set the version to compatibility mode first.
 			$this->version = '1.0';
-
 			// Reset other variables.
 			$this->base_url = '';
-
 			// Start parsing!
 			while ( $reader->read() ) {
 				// Only deal with element opens.
 				if ( XMLReader::ELEMENT !== $reader->nodeType ) {
 					continue;
 				}
-
 				switch ( $reader->name ) {
 					case 'wp:wxr_version':
 						// Upgrade to the correct version.
 						$this->version = $reader->readString();
-
 						if ( version_compare( $this->version, self::MAX_WXR_VERSION, '>' ) ) {
 							$this->logger->warning(
 								sprintf(
@@ -479,38 +406,28 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 								)
 							);
 						}
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:base_site_url':
 						$this->base_url = $reader->readString();
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'item':
 						$node   = $reader->expand();
 						$parsed = $this->parse_post_node( $node );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						/* Skip duplicate upload items when retry call [start] */
-
 						$last_import_id = get_option('tmpcoder_already_exists_post'); 
 						$tmpcoder_is_call_retry = get_option('tmpcoder_is_call_retry');
-
 						if ($tmpcoder_is_call_retry == 'yes' && $last_import_id != '' && ($last_import_id == $parsed['data']['post_id'] || $last_import_id != $parsed['data']['post_id']) ) {
-
 							if ($last_import_id == $parsed['data']['post_id']) {
-								
 								$tmpcoder_is_call_retry = delete_option('tmpcoder_is_call_retry');
 							}
 							continue 2;				
@@ -519,96 +436,72 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						{
 							$this->process_post( $parsed['data'], $parsed['meta'], $parsed['comments'], $parsed['terms'] );
 						}
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:author':
 						$node = $reader->expand();
-
 						$parsed = $this->parse_author_node( $node );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						$status = $this->process_author( $parsed['data'], $parsed['meta'] );
 						if ( is_wp_error( $status ) ) {
 							$this->log_error( $status );
 						}
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:category':
 						$node = $reader->expand();
-
 						$parsed = $this->parse_term_node( $node, 'category' );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						$status = $this->process_term( $parsed['data'], $parsed['meta'] );
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:tag':
 						$node = $reader->expand();
-
 						$parsed = $this->parse_term_node( $node, 'tag' );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						$status = $this->process_term( $parsed['data'], $parsed['meta'] );
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					case 'wp:term':
 						$node = $reader->expand();
-
 						$parsed = $this->parse_term_node( $node );
 						if ( is_wp_error( $parsed ) ) {
 							$this->log_error( $parsed );
-
 							// Skip the rest of this post.
 							$reader->next();
 							break;
 						}
-
 						$status = $this->process_term( $parsed['data'], $parsed['meta'] );
-
 						// Handled everything in this node, move on to the next.
 						$reader->next();
 						break;
-
 					default:
 						// Skip this node, probably handled by something already.
 						break;
 				}
 			}
-
 			// Now that we've done the main processing, do any required
 			// post-processing and remapping.
 			$this->post_process();
-
 			if ( $this->options['aggressive_url_search'] ) {
 				$this->replace_attachment_urls_in_content();
 			}
@@ -617,16 +510,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			// phpcs:enable
 			$this->import_end();
 		}
-
 		public function tmpcoder_register_tmp_post_types($custom_post_type){
-
 			if (!empty($custom_post_type)) {
-				
 				$custom_post_type = json_decode(stripslashes($custom_post_type),true);
 				if (!empty($custom_post_type)) {
-
 					foreach ($custom_post_type as $post_type => $value) {
-										
 						// Register custom post type
 						register_post_type($value['post'], array(
 							'public' => true,
@@ -634,9 +522,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 							'show_in_nav_menus' => true,
 							'supports' => array('title', 'editor', 'thumbnail')
 						));
-						
 						if (isset($value['tax']) && !empty($value['tax'])) {
-							
 							foreach ($value['tax'] as $key => $tax_val) {
 								register_taxonomy($tax_val, $value['post'], array(
 									'public' => true,
@@ -649,8 +535,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				}
 			}
 		}
-
-
 		/**
 		 * Log an error instance to the logger.
 		 *
@@ -658,14 +542,12 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 */
 		protected function log_error( WP_Error $error ) {
 			$this->logger->warning( $error->get_error_message() );
-
 			// Log the data as debug info too.
 			$data = $error->get_error_data();
 			if ( ! empty( $data ) ) {
 				$this->logger->debug( var_export( $data, true ) ); 
 			}
 		}
-
 		/**
 		 * Parses the WXR file and prepares us for the task of processing parsed data
 		 *
@@ -675,12 +557,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( ! is_file( $file ) ) {
 				return new WP_Error( 'tmpcoder_importer.file_missing', __( 'The file does not exist, please try again.', 'sastra-essential-addons-for-elementor' ) );
 			}
-
 			// Suspend bunches of stuff in WP core.
 			wp_defer_term_counting( true );
 			wp_defer_comment_counting( true );
 			wp_suspend_cache_invalidation( true );
-
 			// Prefill exists calls if told to.
 			if ( $this->options['prefill_existing_posts'] ) {
 				$this->prefill_existing_posts();
@@ -691,7 +571,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( $this->options['prefill_existing_terms'] ) {
 				$this->prefill_existing_terms();
 			}
-
 			/**
 			 * Begin the import.
 			 *
@@ -700,7 +579,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			 */
 			do_action( 'tmpcoder_import_start' );
 		}
-
 		/**
 		 * Performs post-import cleanup of files and the cache
 		 */
@@ -712,10 +590,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				delete_option( "{$tax}_children" );
 				_get_term_hierarchy( $tax );
 			}
-
 			wp_defer_term_counting( false );
 			wp_defer_comment_counting( false );
-
 			/**
 			 * Complete the import.
 			 *
@@ -724,7 +600,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			 */
 			do_action( 'tmpcoder_import_end' );
 		}
-
 		/**
 		 * Set the user mapping.
 		 *
@@ -737,16 +612,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$this->logger->debug( var_export( $map, true ) ); 
 					continue;
 				}
-
 				$old_slug = $map['old_slug'];
 				$old_id   = $map['old_id'];
 				$new_id   = $map['new_id'];
-
 				$this->mapping['user'][ $old_id ]        = $new_id;
 				$this->mapping['user_slug'][ $old_slug ] = $new_id;
 			}
 		}
-
 		/**
 		 * Set the user slug overrides.
 		 *
@@ -759,7 +631,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				$this->user_slug_override[ $original ] = $renamed;
 			}
 		}
-
 		/**
 		 * Parse a post node into post data.
 		 *
@@ -771,65 +642,50 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			$meta     = array();
 			$comments = array();
 			$terms    = array();
-
 			foreach ( $node->childNodes as $child ) {
 				// We only care about child elements.
 				if ( XML_ELEMENT_NODE !== $child->nodeType ) {
 					continue;
 				}
-
 				switch ( $child->tagName ) {
 					case 'wp:post_type':
 						$data['post_type'] = $child->textContent;
 						break;
-
 					case 'title':
 						$data['post_title'] = $child->textContent;
 						break;
-
 					case 'guid':
 						$data['guid'] = $child->textContent;
 						break;
-
 					case 'dc:creator':
 						$data['post_author'] = $child->textContent;
 						break;
-
 					case 'content:encoded':
 						$data['post_content'] = $child->textContent;
 						break;
-
 					case 'excerpt:encoded':
 						$data['post_excerpt'] = $child->textContent;
 						break;
-
 					case 'wp:post_id':
 						$data['post_id'] = $child->textContent;
 						break;
-
 					case 'wp:post_date':
 						$data['post_date'] = $child->textContent;
 						break;
-
 					case 'wp:post_date_gmt':
 						$data['post_date_gmt'] = $child->textContent;
 						break;
-
 					case 'wp:comment_status':
 						$data['comment_status'] = $child->textContent;
 						break;
-
 					case 'wp:ping_status':
 						$data['ping_status'] = $child->textContent;
 						break;
-
 					case 'wp:post_name':
 						$data['post_name'] = $child->textContent;
 						break;
-
 					case 'wp:status':
 						$data['post_status'] = $child->textContent;
-
 						if ( 'auto-draft' === $data['post_status'] ) {
 							// Bail now.
 							return new WP_Error(
@@ -839,41 +695,33 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 							);
 						}
 						break;
-
 					case 'wp:post_parent':
 						$data['post_parent'] = $child->textContent;
 						break;
-
 					case 'wp:menu_order':
 						$data['menu_order'] = $child->textContent;
 						break;
-
 					case 'wp:post_password':
 						$data['post_password'] = $child->textContent;
 						break;
-
 					case 'wp:is_sticky':
 						$data['is_sticky'] = $child->textContent;
 						break;
-
 					case 'wp:attachment_url':
 						$data['attachment_url'] = $child->textContent;
 						break;
-
 					case 'wp:postmeta':
 						$meta_item = $this->parse_meta_node( $child );
 						if ( ! empty( $meta_item ) ) {
 							$meta[] = $meta_item;
 						}
 						break;
-
 					case 'wp:comment':
 						$comment_item = $this->parse_comment_node( $child );
 						if ( ! empty( $comment_item ) ) {
 							$comments[] = $comment_item;
 						}
 						break;
-
 					case 'category':
 						$term_item = $this->parse_category_node( $child );
 						if ( ! empty( $term_item ) ) {
@@ -882,10 +730,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						break;
 				}
 			}
-
 			return compact( 'data', 'meta', 'comments', 'terms' );
 		}
-
 		/**
 		 * Create new posts based on import information
 		 *
@@ -912,23 +758,18 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( empty( $data ) ) {
 				return false;
 			}
-
 			$original_id = isset( $data['post_id'] ) ? (int) $data['post_id'] : 0;
 			$parent_id   = isset( $data['post_parent'] ) ? (int) $data['post_parent'] : 0;
 			$author_id   = isset( $data['post_author'] ) ? (int) $data['post_author'] : 0;
-
 			// Have we already processed this?
 			if ( isset( $this->mapping['post'][ $original_id ] ) ) {
 				return;
 			}
-
 			// If post status as 'dp-rewrite-republish' OR trash OR draft then skip.
 			if ( 'dp-rewrite-republish' === $data['post_status'] || 'draft' === $data['post_status'] || 'trash' === $data['post_status'] ) {
 				return;
 			}
-
 			$post_type_object = get_post_type_object( $data['post_type'] );
-
 			// Is this type even valid ?
 			if ( ! $post_type_object ) {
 				$this->logger->warning(
@@ -941,7 +782,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				);
 				return false;
 			}
-
 			$post_exists = $this->post_exists( $data );
 			if ( $post_exists ) {
 				$message = sprintf(
@@ -950,22 +790,17 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$post_type_object->labels->singular_name,
 					$data['post_title']
 				);
-
 				$this->logger->info( $message );
-
 				/**
 				 * Post processing already imported.
 				 *
 				 * @param array $data Raw data imported for the post.
 				 */
 				do_action( 'tmpcoder_importer.process_already_imported.post', $data ); 
-
 				// Even though this post already exists, new comments might need importing.
 				$this->process_comments( $comments, $original_id, $data, $post_exists );
-
 				return false;
 			}
-
 			// Map the parent post, or mark it as one we need to fix.
 			$requires_remapping = false;
 			if ( $parent_id ) {
@@ -977,11 +812,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						'value' => $parent_id,
 					);
 					$requires_remapping = true;
-
 					$data['post_parent'] = 0;
 				}
 			}
-
 			// Map the author, or mark it as one we need to fix.
 			$author = sanitize_user( $data['post_author'], true );
 			if ( empty( $author ) ) {
@@ -995,10 +828,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					'value' => $author,
 				);
 				$requires_remapping = true;
-
 				$data['post_author'] = (int) get_current_user_id();
 			}
-
 			// Does the post look like it contains attachment images?
 			if ( preg_match( self::REGEX_HAS_ATTACHMENT_REFS, $data['post_content'] ) ) {
 				$meta[]             = array(
@@ -1007,7 +838,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				);
 				$requires_remapping = true;
 			}
-
 			// Whitelist to just the keys we allow.
 			$postdata = array(
 				'import_id' => $data['post_id'],
@@ -1033,12 +863,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( ! isset( $allowed[ $key ] ) ) {
 					continue;
 				}
-
 				$postdata[ $key ] = $data[ $key ];
 			}
-
 			$postdata = apply_filters( 'wp_import_post_data_processed', $postdata, $data );
-
 			if ( 'attachment' === $postdata['post_type'] ) {
 				if ( ! $this->options['fetch_attachments'] ) {
 					$this->logger->notice(
@@ -1063,7 +890,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				$post_id = wp_insert_post( $postdata, true );
 				do_action( 'wp_import_insert_post', $post_id, $original_id, $postdata, $data );
 			}
-
 			if ( is_wp_error( $post_id ) ) {
 				$this->logger->error(
 					sprintf(
@@ -1074,7 +900,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					)
 				);
 				$this->logger->debug( $post_id->get_error_message() );
-
 				/**
 				 * Post processing failed.
 				 *
@@ -1087,22 +912,18 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				do_action( 'tmpcoder_importer.process_failed.post', $post_id, $data, $meta, $comments, $terms ); 
 				return false;
 			}
-
 			// Ensure stickiness is handled correctly too.
 			if ( '1' === $data['is_sticky'] ) {
 				stick_post( $post_id );
 			}
-
             // Map pre-import ID to local ID.
 			$this->processed_posts[ intval( $post['post_id'] ) ] = (int) $post_id;
-
 			// map pre-import ID to local ID.
 			$this->mapping['post'][ $original_id ] = (int) $post_id;
 			if ( $requires_remapping ) {
 				$this->requires_remapping['post'][ $post_id ] = true;
 			}
 			$this->mark_post_exists( $data, $post_id );
-
 			$this->logger->info(
 				sprintf(
 					/* translators: %1$s is the post title, %2$s is post type. */
@@ -1119,16 +940,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$post_id
 				)
 			);
-
 			// Handle the terms too.
 			$terms = apply_filters( 'wp_import_post_terms', $terms, $post_id, $data );
-
 			if ( ! empty( $terms ) ) {
 				$term_ids = array();
 				foreach ( $terms as $term ) {
 					$taxonomy = $term['taxonomy'];
 					$key      = sha1( $taxonomy . ':' . $term['slug'] );
-
 					if ( isset( $this->mapping['term'][ $key ] ) ) {
 						$term_ids[ $taxonomy ][] = (int) $this->mapping['term'][ $key ];
 					} else {
@@ -1139,22 +957,18 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						$requires_remapping = true;
 					}
 				}
-
 				foreach ( $term_ids as $tax => $ids ) {
 					$tt_ids = wp_set_post_terms( $post_id, $ids, $tax );
 					do_action( 'wp_import_set_post_terms', $tt_ids, $ids, $tax, $post_id, $data );
 				}
 			}
-
+			add_post_meta($post_id, 'tmpcoder_old_id', $original_id);
 			$this->process_comments( $comments, $post_id, $data );
 			$this->process_post_meta( $meta, $post_id, $data );
-
 			if ( 'nav_menu_item' === $data['post_type'] ) {
 				$this->process_menu_item_meta( $post_id, $data, $meta );
 			}
-
 			update_option('tmpcoder_already_exists_post', $original_id);
-
 			/**
 			 * Post processing completed.
 			 *
@@ -1166,7 +980,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			 */
 			do_action( 'tmpcoder_importer.processed.post', $post_id, $data, $meta, $comments, $terms ); 
 		}
-
 		/**
 		 * Attempt to create a new menu item from import data
 		 *
@@ -1180,13 +993,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * @param array $meta Raw meta data, already processed by {@see process_post_meta}.
 		 */
 		protected function process_menu_item_meta( $post_id, $data, $meta ) {
-
 			$item_type          = get_post_meta( $post_id, '_menu_item_type', true );
 			$original_object_id = get_post_meta( $post_id, '_menu_item_object_id', true );
 			$object_id          = null;
-
 			$this->logger->debug( sprintf( 'Processing menu item %s', $item_type ) );
-
 			$requires_remapping = false;
 			switch ( $item_type ) {
 				case 'taxonomy':
@@ -1197,7 +1007,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						$requires_remapping = true;
 					}
 					break;
-
 				case 'post_type':
 					if ( isset( $this->mapping['post'][ $original_object_id ] ) ) {
 						$object_id = $this->mapping['post'][ $original_object_id ];
@@ -1206,32 +1015,26 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						$requires_remapping = true;
 					}
 					break;
-
 				case 'custom':
 					// Custom refers to itself, wonderfully easy.
 					$object_id = $post_id;
 					break;
-
 				default:
 					// associated object is missing or not imported yet, we'll retry later.
 					$this->missing_menu_items[] = $item;
 					$this->logger->debug( 'Unknown menu item type' );
 					break;
 			}
-
 			if ( $requires_remapping ) {
 				$this->requires_remapping['post'][ $post_id ] = true;
 			}
-
 			if ( empty( $object_id ) ) {
 				// Nothing needed here.
 				return;
 			}
-
 			$this->logger->debug( sprintf( 'Menu item %d mapped to %d', $original_object_id, $object_id ) );
 			update_post_meta( $post_id, '_menu_item_object_id', wp_slash( $object_id ) );
 		}
-
 		/**
 		 * If fetching attachments is enabled then attempt to create a new attachment
 		 *
@@ -1248,56 +1051,44 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( '_wp_attached_file' !== $meta_item['key'] ) {
 					continue;
 				}
-
 				if ( preg_match( '%^[0-9]{4}/[0-9]{2}%', $meta_item['value'], $matches ) ) {
 					$post['upload_date'] = $matches[0];
 				}
 				break;
 			}
-
 			// if the URL is absolute, but does not contain address, then upload it assuming base_site_url.
 			if ( preg_match( '|^/[\w\W]+$|', $remote_url ) ) {
 				$remote_url = rtrim( $this->base_url, '/' ) . $remote_url;
 			}
-
 			$upload = $this->fetch_remote_file( $remote_url, $post );
 			if ( is_wp_error( $upload ) ) {
 				return $upload;
 			}
-
 			$info = wp_check_filetype( $upload['file'] );
 			if ( ! $info ) {
 				return new WP_Error( 'attachment_processing_error', __( 'Invalid file type', 'sastra-essential-addons-for-elementor' ) );
 			}
-
 			$post['post_mime_type'] = $info['type'];
-
 			// WP really likes using the GUID for display. Allow updating it.
 			// See https://core.trac.wordpress.org/ticket/33386.
 			if ( $this->options['update_attachment_guids'] ) {
 				$post['guid'] = $upload['url'];
 			}
-
 			$post_id = wp_insert_attachment( $post, $upload['file'] );
 			if ( is_wp_error( $post_id ) ) {
 				return $post_id;
 			}
-
 			$attachment_metadata = wp_generate_attachment_metadata( $post_id, $upload['file'] );
 			wp_update_attachment_metadata( $post_id, $attachment_metadata );
-
 			// Map this image URL later if we need to.
 			$this->url_remap[ $remote_url ] = $upload['url'];
-
 			// If we have a HTTPS URL, ensure the HTTP URL gets replaced too.
 			if ( substr( $remote_url, 0, 8 ) === 'https://' ) {
 				$insecure_url                     = 'http' . substr( $remote_url, 5 );
 				$this->url_remap[ $insecure_url ] = $upload['url'];
 			}
-
 			return $post_id;
 		}
-
 		/**
 		 * Parse a meta node into meta data.
 		 *
@@ -1310,25 +1101,20 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( XML_ELEMENT_NODE !== $child->nodeType ) {
 					continue;
 				}
-
 				switch ( $child->tagName ) {
 					case 'wp:meta_key':
 						$key = $child->textContent;
 						break;
-
 					case 'wp:meta_value':
 						$value = $child->textContent;
 						break;
 				}
 			}
-
 			if ( empty( $key ) || empty( $value ) ) {
 				return null;
 			}
-
 			return compact( 'key', 'value' );
 		}
-
 		/**
 		 * Process and import post meta items.
 		 *
@@ -1341,7 +1127,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( empty( $meta ) ) {
 				return true;
 			}
-
 			foreach ( $meta as $meta_item ) {
 				/**
 				 * Pre-process post meta data.
@@ -1353,29 +1138,57 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( empty( $meta_item ) ) {
 					return false;
 				}
-
 				$key   = apply_filters( 'import_post_meta_key', $meta_item['key'], $post_id, $post );
 				$value = false;
-
 				if ( '_edit_last' === $key ) {
 					$value = intval( $meta_item['value'] );
 					if ( ! isset( $this->mapping['user'][ $value ] ) ) {
 						// Skip!
 						continue;
 					}
-
 					$value = $this->mapping['user'][ $value ];
 				}
-
 				if ( $key ) {
 					// export gets meta straight from the DB so could have a serialized string.
 					if ( ! $value ) {
 						$value = maybe_unserialize( $meta_item['value'] );
 					}
+					if ($key == 'tmpcoder_target_include_locations') {
+						if (isset($value['specific'])) {
+							foreach ($value['specific'] as $meta_key => $meta_value) {
+								$old_id = explode('-', $meta_value)[1];
+								if (!empty($old_id)) {
+									if (explode('-', $meta_value[0]) == 'post') {
+										$new_id = tmpcoder_get_post_id_by_meta_key_and_meta_value('tmpcoder_old_id', $old_id);
 
+										if (!empty($new_id) && $new_id != $old_id) {
+											$new_value = str_replace('post-'.$old_id, 'post-'.$new_id, $meta_value);
+										}
+										else
+										{
+											$new_value = $meta_value;
+										}
+									}
+									else
+									{
+										global $wpdb;
+										$new_id = $wpdb->get_var( $wpdb->prepare("SELECT term_id FROM $wpdb->termmeta WHERE meta_key = %s AND meta_value = %s ", 'tmpcoder_old_id', $old_id) );
+										if (!empty($new_id) && $new_id != $old_id) {
+										
+											$new_value = str_replace('tax-'.$old_id, 'tax-'.$new_id, $meta_value);
+										}
+										else
+										{
+											$new_value = $meta_value;
+										}
+									}
+								}
+								$value['specific'][$meta_key] = $new_value;
+							}
+						}
+					}
 					add_post_meta( $post_id, $key, $value );
 					do_action( 'import_post_meta', $post_id, $key, $value );
-
 					// if the post has a featured image, take note of this in case of remap.
 					if ( '_thumbnail_id' === $key ) {
 						$this->featured_images[ $post_id ] = (int) $value;
@@ -1385,10 +1198,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					}
 				}
 			}
-
 			return true;
 		}
-
 		/**
 		 * Parse a comment node into comment data.
 		 *
@@ -1399,13 +1210,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			$data = array(
 				'commentmeta' => array(),
 			);
-
 			foreach ( $node->childNodes as $child ) {
 				// We only care about child elements.
 				if ( XML_ELEMENT_NODE !== $child->nodeType ) {
 					continue;
 				}
-
 				switch ( $child->tagName ) {
 					case 'wp:comment_id':
 						$data['comment_id'] = $child->textContent;
@@ -1413,47 +1222,36 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					case 'wp:comment_author':
 						$data['comment_author'] = $child->textContent;
 						break;
-
 					case 'wp:comment_author_email':
 						$data['comment_author_email'] = $child->textContent;
 						break;
-
 					case 'wp:comment_author_IP':
 						$data['comment_author_IP'] = $child->textContent;
 						break;
-
 					case 'wp:comment_author_url':
 						$data['comment_author_url'] = $child->textContent;
 						break;
-
 					case 'wp:comment_user_id':
 						$data['comment_user_id'] = $child->textContent;
 						break;
-
 					case 'wp:comment_date':
 						$data['comment_date'] = $child->textContent;
 						break;
-
 					case 'wp:comment_date_gmt':
 						$data['comment_date_gmt'] = $child->textContent;
 						break;
-
 					case 'wp:comment_content':
 						$data['comment_content'] = $child->textContent;
 						break;
-
 					case 'wp:comment_approved':
 						$data['comment_approved'] = $child->textContent;
 						break;
-
 					case 'wp:comment_type':
 						$data['comment_type'] = $child->textContent;
 						break;
-
 					case 'wp:comment_parent':
 						$data['comment_parent'] = $child->textContent;
 						break;
-
 					case 'wp:commentmeta':
 						$meta_item = $this->parse_meta_node( $child );
 						if ( ! empty( $meta_item ) ) {
@@ -1462,10 +1260,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						break;
 				}
 			}
-
 			return $data;
 		}
-
 		/**
 		 * Process and import comment data.
 		 *
@@ -1476,17 +1272,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 * @return int|WP_Error Number of comments imported on success, error otherwise.
 		 */
 		protected function process_comments( $comments, $post_id, $post, $post_exists = false ) {
-
 			$comments = apply_filters( 'wp_import_post_comments', $comments, $post_id, $post );
 			if ( empty( $comments ) ) {
 				return 0;
 			}
-
 			$num_comments = 0;
-
 			// Sort by ID to avoid excessive remapping later.
 			usort( $comments, array( $this, 'sort_comments_by_id' ) );
-
 			foreach ( $comments as $key => $comment ) {
 				/**
 				 * Pre-process comment data
@@ -1498,33 +1290,27 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( empty( $comment ) ) {
 					return false;
 				}
-
 				$original_id = isset( $comment['comment_id'] ) ? (int) $comment['comment_id'] : 0;
 				$parent_id   = isset( $comment['comment_parent'] ) ? (int) $comment['comment_parent'] : 0;
 				$author_id   = isset( $comment['comment_user_id'] ) ? (int) $comment['comment_user_id'] : 0;
-
 				// if this is a new post we can skip the comment_exists() check
 				// TODO: Check comment_exists for performance.
 				if ( $post_exists ) {
 					$existing = $this->comment_exists( $comment );
 					if ( $existing ) {
-
 						/**
 						 * Comment processing already imported.
 						 *
 						 * @param array $comment Raw data imported for the comment.
 						 */
 						do_action( 'tmpcoder_importer.process_already_imported.comment', $comment ); 
-
 						$this->mapping['comment'][ $original_id ] = $existing;
 						continue;
 					}
 				}
-
 				// Remove meta from the main array.
 				$meta = isset( $comment['commentmeta'] ) ? $comment['commentmeta'] : array();
 				unset( $comment['commentmeta'] );
-
 				// Map the parent comment, or mark it as one we need to fix.
 				$requires_remapping = false;
 				if ( $parent_id ) {
@@ -1537,12 +1323,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 							'value' => $parent_id,
 						);
 						$requires_remapping = true;
-
 						// Wipe the parent for now.
 						$comment['comment_parent'] = 0;
 					}
 				}
-
 				// Map the author, or mark it as one we need to fix.
 				if ( $author_id ) {
 					if ( isset( $this->mapping['user'][ $author_id ] ) ) {
@@ -1554,16 +1338,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 							'value' => $author_id,
 						);
 						$requires_remapping = true;
-
 						// Wipe the user for now.
 						$comment['user_id'] = 0;
 					}
 				}
-
 				// Run standard core filters.
 				$comment['comment_post_ID'] = $post_id;
 				$comment                    = wp_filter_comment( $comment );
-
 				// wp_insert_comment expects slashed data.
 				$comment_id                               = wp_insert_comment( wp_slash( $comment ) );
 				$this->mapping['comment'][ $original_id ] = $comment_id;
@@ -1571,7 +1352,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$this->requires_remapping['comment'][ $comment_id ] = true;
 				}
 				$this->mark_comment_exists( $comment, $comment_id );
-
 				/**
 				 * Comment has been imported.
 				 *
@@ -1581,13 +1361,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				 * @param array $post Post data
 				 */
 				do_action( 'wp_import_insert_comment', $comment_id, $comment, $post_id, $post );
-
 				// Process the meta items.
 				foreach ( $meta as $meta_item ) {
 					$value = maybe_unserialize( $meta_item['value'] );
 					add_comment_meta( $comment_id, wp_slash( $meta_item['key'] ), wp_slash( $value ) );
 				}
-
 				/**
 				 * Post processing completed.
 				 *
@@ -1597,13 +1375,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				 * @param array $post_id Parent post ID.
 				 */
 				do_action( 'tmpcoder_importer.processed.comment', $comment_id, $comment, $meta, $post_id );
-
 				$num_comments++;
 			}
-
 			return $num_comments;
 		}
-
 		/**
 		 * Parse Category Node
 		 *
@@ -1616,28 +1391,22 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				'taxonomy' => 'category',
 			);
 			$meta = array();
-
 			if ( $node->hasAttribute( 'domain' ) ) {
 				$data['taxonomy'] = $node->getAttribute( 'domain' );
 			}
 			if ( $node->hasAttribute( 'nicename' ) ) {
 				$data['slug'] = $node->getAttribute( 'nicename' );
 			}
-
 			$data['name'] = $node->textContent;
-
 			if ( empty( $data['slug'] ) ) {
 				return null;
 			}
-
 			// Just for extra compatibility.
 			if ( 'tag' === $data['taxonomy'] ) {
 				$data['taxonomy'] = 'post_tag';
 			}
-
 			return $data;
 		}
-
 		/**
 		 * Callback for `usort` to sort comments by ID
 		 *
@@ -1649,14 +1418,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( empty( $a['comment_id'] ) ) {
 				return 1;
 			}
-
 			if ( empty( $b['comment_id'] ) ) {
 				return -1;
 			}
-
 			return $a['comment_id'] - $b['comment_id'];
 		}
-
 		/**
 		 * Parse Author Node
 		 *
@@ -1671,37 +1437,29 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( XML_ELEMENT_NODE !== $child->nodeType ) {
 					continue;
 				}
-
 				switch ( $child->tagName ) {
 					case 'wp:author_login':
 						$data['user_login'] = $child->textContent;
 						break;
-
 					case 'wp:author_id':
 						$data['ID'] = $child->textContent;
 						break;
-
 					case 'wp:author_email':
 						$data['user_email'] = $child->textContent;
 						break;
-
 					case 'wp:author_display_name':
 						$data['display_name'] = $child->textContent;
 						break;
-
 					case 'wp:author_first_name':
 						$data['first_name'] = $child->textContent;
 						break;
-
 					case 'wp:author_last_name':
 						$data['last_name'] = $child->textContent;
 						break;
 				}
 			}
-
 			return compact( 'data', 'meta' );
 		}
-
 		/**
 		 * Process Author
 		 *
@@ -1720,42 +1478,32 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( empty( $data ) ) {
 				return false;
 			}
-
 			// Have we already handled this user?
 			$original_id   = isset( $data['ID'] ) ? $data['ID'] : 0;
 			$original_slug = $data['user_login'];
-
 			if ( isset( $this->mapping['user'][ $original_id ] ) ) {
 				$existing = $this->mapping['user'][ $original_id ];
-
 				// Note the slug mapping if we need to too.
 				if ( ! isset( $this->mapping['user_slug'][ $original_slug ] ) ) {
 					$this->mapping['user_slug'][ $original_slug ] = $existing;
 				}
-
 				return false;
 			}
-
 			if ( isset( $this->mapping['user_slug'][ $original_slug ] ) ) {
 				$existing = $this->mapping['user_slug'][ $original_slug ];
-
 				// Ensure we note the mapping too.
 				$this->mapping['user'][ $original_id ] = $existing;
-
 				return false;
 			}
-
 			// Allow overriding the user's slug.
 			$login = $original_slug;
 			if ( isset( $this->user_slug_override[ $login ] ) ) {
 				$login = $this->user_slug_override[ $login ];
 			}
-
 			$userdata = array(
 				'user_login' => sanitize_user( $login, true ),
 				'user_pass'  => wp_generate_password(),
 			);
-
 			$allowed = array(
 				'user_email'   => true,
 				'display_name' => true,
@@ -1766,10 +1514,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				if ( ! isset( $allowed[ $key ] ) ) {
 					continue;
 				}
-
 				$userdata[ $key ] = $data[ $key ];
 			}
-
 			$user_id = wp_insert_user( wp_slash( $userdata ) );
 			if ( is_wp_error( $user_id ) ) {
 				$this->logger->error(
@@ -1780,7 +1526,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					)
 				);
 				$this->logger->debug( $user_id->get_error_message() );
-
 				/**
 				 * User processing failed.
 				 *
@@ -1790,12 +1535,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				do_action( 'tmpcoder_importer.process_failed.user', $user_id, $userdata ); 
 				return false;
 			}
-
 			if ( $original_id ) {
 				$this->mapping['user'][ $original_id ] = $user_id;
 			}
 			$this->mapping['user_slug'][ $original_slug ] = $user_id;
-
 			$this->logger->info(
 				sprintf(
 					/* translators: %s user login name  */
@@ -1811,7 +1554,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$user_id
 				)
 			);
-
 			// TODO: Implement meta handling once WXR includes it.
 			/**
 			 * User processing completed.
@@ -1821,7 +1563,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			 */
 			do_action( 'tmpcoder_importer.processed.user', $user_id, $userdata ); 
 		}
-
 		/**
 		 * Process Term
 		 *
@@ -1832,7 +1573,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function parse_term_node( $node, $type = 'term' ) {
 			$data = array();
 			$meta = array();
-
 			$tag_name = array(
 				'id'          => 'wp:term_id',
 				'taxonomy'    => 'wp:term_taxonomy',
@@ -1843,7 +1583,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
                 'meta'        => 'wp:termmeta',
 			);
 			$taxonomy = null;
-
 			// Special casing!
 			switch ( $type ) {
 				case 'category':
@@ -1852,53 +1591,43 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$tag_name['name']        = 'wp:cat_name';
 					$tag_name['description'] = 'wp:category_description';
 					$tag_name['taxonomy']    = null;
-
 					$data['taxonomy'] = 'category';
 					break;
-
 				case 'tag':
 					$tag_name['slug']        = 'wp:tag_slug';
 					$tag_name['parent']      = null;
 					$tag_name['name']        = 'wp:tag_name';
 					$tag_name['description'] = 'wp:tag_description';
 					$tag_name['taxonomy']    = null;
-
 					$data['taxonomy'] = 'post_tag';
 					break;
 			}
-
 			foreach ( $node->childNodes as $child ) {
 				// We only care about child elements.
 				if ( XML_ELEMENT_NODE !== $child->nodeType ) {
 					continue;
 				}
-
 				$key = array_search( $child->tagName, $tag_name );
 				if ( $key ) {
                     switch ( $key ) {
                         case 'meta':
                             $meta[] = $this->parse_meta_node( $child );
                             break;
-    
                         default:
                             $data[ $key ] = $child->textContent;
                             break;
                     }
 				}
 			}
-
 			if ( empty( $data['taxonomy'] ) ) {
 				return null;
 			}
-
 			// Compatibility with WXR 1.0.
 			if ( 'tag' === $data['taxonomy'] ) {
 				$data['taxonomy'] = 'post_tag';
 			}
-
 			return compact( 'data', 'meta' );
 		}
-
 		/**
 		 * Process Term
 		 *
@@ -1917,37 +1646,30 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( empty( $data ) ) {
 				return false;
 			}
-
 			$original_id = isset( $data['id'] ) ? (int) $data['id'] : 0;
 			$parent_id   = isset( $data['parent'] ) ? (int) $data['parent'] : 0;
-
 			$mapping_key = sha1( $data['taxonomy'] . ':' . $data['slug'] );
 			$existing    = $this->term_exists( $data );
 			if ( $existing ) {
-
 				/**
 				 * Term processing already imported.
 				 *
 				 * @param array $data Raw data imported for the term.
 				 */
 				do_action( 'tmpcoder_importer.process_already_imported.term', $data ); 
-
 				$this->mapping['term'][ $mapping_key ]    = $existing;
 				$this->mapping['term_id'][ $original_id ] = $existing;
 				return false;
 			}
-
 			// WP really likes to repeat itself in export files.
 			if ( isset( $this->mapping['term'][ $mapping_key ] ) ) {
 				return false;
 			}
-
 			$termdata = array();
 			$allowed  = array(
 				'slug'        => true,
 				'description' => true,
 			);
-
 			// Map the parent comment, or mark it as one we need to fix
 			// TODO: add parent mapping and remapping.
 			// phpcs:disable
@@ -1960,21 +1682,17 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					// Prepare for remapping later
 					$meta[] = array( 'key' => '_wxr_import_parent', 'value' => $parent_id );
 					$requires_remapping = true;
-
 					// Wipe the parent for now
 					$data['parent'] = 0;
 				}
 			}*/
 			// phpcs:enable
-
 			foreach ( $data as $key => $value ) {
 				if ( ! isset( $allowed[ $key ] ) ) {
 					continue;
 				}
-
 				$termdata[ $key ] = $data[ $key ];
 			}
-
 			$result = wp_insert_term( $data['name'], $data['taxonomy'], $termdata );
 			if ( is_wp_error( $result ) ) {
 				$this->logger->warning(
@@ -1987,7 +1705,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				);
 				$this->logger->debug( $result->get_error_message() );
 				do_action( 'wp_import_insert_term_failed', $result, $data );
-
 				/**
 				 * Term processing failed.
 				 *
@@ -1998,12 +1715,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				do_action( 'tmpcoder_importer.process_failed.term', $result, $data, $meta ); 
 				return false;
 			}
-
 			$term_id = $result['term_id'];
-
             $this->mapping['term'][ $mapping_key ]    = $term_id;
 			$this->mapping['term_id'][ $original_id ] = $term_id;
-
 			$this->logger->info(
 				sprintf(
 					/* translators: %1$s is the taxonomy name, %2$s is taxonomy. */
@@ -2020,11 +1734,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$term_id
 				)
 			);
-
+            add_term_meta($term_id,'tmpcoder_old_id',$original_id);
             $this->process_term_meta( $meta, $term_id, $result );
-
 			do_action( 'wp_import_insert_term', $term_id, $data );
-
 			/**
 			 * Term processing completed.
 			 *
@@ -2033,7 +1745,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			 */
 			do_action( 'tmpcoder_importer.processed.term', $term_id, $data ); 
 		}
-
         /**
          * Adds meta data to inserted term.
          *
@@ -2043,18 +1754,14 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
          * @return voiid
          */
         protected function process_term_meta( $meta, $term_id, $term ) {
-
             if ( empty( $meta ) ) {
                 return;
             }
-
             foreach ( $meta as $meta_item ) {
                 $value = maybe_unserialize( $meta_item['value'] );
                 add_term_meta( $term_id, $meta_item['key'], $meta_item['value'] );
             }
-
         }
-
 		/**
 		 * Attempt to download a remote file attachment
 		 *
@@ -2065,13 +1772,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function fetch_remote_file( $url, $post ) {
 			// extract the file name and extension from the url.
 			$file_name = basename( $url );
-
 			// get placeholder file in the upload dir with a unique, sanitized filename.
 			$upload = wp_upload_bits( $file_name, null, '', $post['upload_date'] );
 			if ( $upload['error'] ) {
 				return new WP_Error( 'upload_dir_error', $upload['error'] );
 			}
-
 			// fetch the remote url and write it to the placeholder file.
 			$response = wp_remote_get(
 				$url,
@@ -2080,15 +1785,12 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					'filename' => $upload['file'],
 				)
 			);
-
 			// request failed.
 			if ( is_wp_error( $response ) ) {
 				wp_delete_file( $upload['file'] );
 				return $response;
 			}
-
 			$code = (int) wp_remote_retrieve_response_code( $response );
-
 			// make sure the fetch was successful.
 			if ( 200 !== $code ) {
 				wp_delete_file( $upload['file'] );
@@ -2103,20 +1805,16 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					)
 				);
 			}
-
 			$filesize = filesize( $upload['file'] );
 			$headers  = wp_remote_retrieve_headers( $response );
-
 			if ( isset( $headers['content-length'] ) && $filesize !== (int) $headers['content-length'] ) {
 				wp_delete_file( $upload['file'] );
 				return new WP_Error( 'import_file_error', __( 'Remote file is incorrect size', 'sastra-essential-addons-for-elementor' ) );
 			}
-
 			if ( 0 === $filesize ) {
 				wp_delete_file( $upload['file'] );
 				return new WP_Error( 'import_file_error', __( 'Zero size file downloaded', 'sastra-essential-addons-for-elementor' ) );
 			}
-
 			$max_size = (int) $this->max_attachment_size();
 			if ( ! empty( $max_size ) && $filesize > $max_size ) {
 				wp_delete_file( $upload['file'] );
@@ -2124,10 +1822,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				$message = sprintf( __( 'Remote file is too large, limit is %s', 'sastra-essential-addons-for-elementor' ), size_format( $max_size ) );
 				return new WP_Error( 'import_file_error', $message );
 			}
-
 			return $upload;
 		}
-
 		/**
 		 * Post process
 		 */
@@ -2140,7 +1836,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				$this->post_process_comments( $this->requires_remapping['comment'] );
 			}
 		}
-
 		/**
 		 * Post Process Posts
 		 *
@@ -2158,9 +1853,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						$post_id
 					)
 				);
-
 				$data = array();
-
 				$parent_id = get_post_meta( $post_id, '_wxr_import_parent', true );
 				if ( ! empty( $parent_id ) ) {
 					// Have we imported the parent now?
@@ -2185,7 +1878,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						);
 					}
 				}
-
 				$author_slug = get_post_meta( $post_id, '_wxr_import_user_slug', true );
 				if ( ! empty( $author_slug ) ) {
 					// Have we imported the user now?
@@ -2210,28 +1902,23 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						);
 					}
 				}
-
 				$has_attachments = get_post_meta( $post_id, '_wxr_import_has_attachment_refs', true );
 				if ( ! empty( $has_attachments ) ) {
 					$post    = get_post( $post_id );
 					$content = $post->post_content;
-
 					// Replace all the URLs we've got.
 					$new_content = str_replace( array_keys( $this->url_remap ), $this->url_remap, $content );
 					if ( $new_content !== $content ) {
 						$data['post_content'] = $new_content;
 					}
 				}
-
 				if ( get_post_type( $post_id ) === 'nav_menu_item' ) {
 					$this->post_process_menu_item( $post_id );
 				}
-
                 if ( get_post_type( $post_id ) == 'attachment' && isset($data['post_parent']) && $data['post_parent'] != "" && $post_id != "" ){
                     // features images set
                     // update_post_meta( $data['post_parent'], '_thumbnail_id', $post_id );
                 }
-
 				// Do we have updates to make?
 				if ( empty( $data ) ) {
 					$this->logger->debug(
@@ -2243,12 +1930,9 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					);
 					continue;
 				}
-
 				// Run the update.
 				$data['ID'] = $post_id;
-
 				$data = wp_slash( $data );
-
 				$result = wp_update_post( $data, true );
 				if ( is_wp_error( $result ) ) {
 					$this->logger->warning(
@@ -2262,14 +1946,12 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$this->logger->debug( $result->get_error_message() );
 					continue;
 				}
-
 				// Clear out our temporary meta keys.
 				delete_post_meta( $post_id, '_wxr_import_parent' );
 				delete_post_meta( $post_id, '_wxr_import_user_slug' );
 				delete_post_meta( $post_id, '_wxr_import_has_attachment_refs' );
 			}
 		}
-
 		/**
 		 * Post process menu item
 		 *
@@ -2282,7 +1964,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				// No processing needed!
 				return;
 			}
-
 			$menu_item_type = get_post_meta( $post_id, '_menu_item_type', true );
 			switch ( $menu_item_type ) {
 				case 'taxonomy':
@@ -2290,18 +1971,15 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						$menu_object = $this->mapping['term_id'][ $menu_object_id ];
 					}
 					break;
-
 				case 'post_type':
 					if ( isset( $this->mapping['post'][ $menu_object_id ] ) ) {
 						$menu_object = $this->mapping['post'][ $menu_object_id ];
 					}
 					break;
-
 				default:
 					// Cannot handle this.
 					return;
 			}
-
 			if ( ! empty( $menu_object ) ) {
 				update_post_meta( $post_id, '_menu_item_object_id', wp_slash( $menu_object ) );
 			} else {
@@ -2323,11 +2001,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					)
 				);
 			}
-
 			delete_post_meta( $post_id, '_wxr_import_menu_item' );
 		}
-
-
 		/**
 		 * Post process comments
 		 *
@@ -2337,7 +2012,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function post_process_comments( $todo ) {
 			foreach ( $todo as $comment_id => $_ ) {
 				$data = array();
-
 				$parent_id = get_comment_meta( $comment_id, '_wxr_import_parent', true );
 				if ( ! empty( $parent_id ) ) {
 					// Have we imported the parent now?
@@ -2361,7 +2035,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						);
 					}
 				}
-
 				$author_id = get_comment_meta( $comment_id, '_wxr_import_user', true );
 				if ( ! empty( $author_id ) ) {
 					// Have we imported the user now?
@@ -2385,12 +2058,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 						);
 					}
 				}
-
 				// Do we have updates to make?
 				if ( empty( $data ) ) {
 					continue;
 				}
-
 				// Run the update.
 				$data['comment_ID'] = $comment_ID;
 				$result             = wp_update_comment( wp_slash( $data ) );
@@ -2404,13 +2075,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					);
 					continue;
 				}
-
 				// Clear out our temporary meta keys.
 				delete_comment_meta( $comment_id, '_wxr_import_parent' );
 				delete_comment_meta( $comment_id, '_wxr_import_user' );
 			}
 		}
-
 		/**
 		 * Use stored mapping information to update old attachment URLs
 		 */
@@ -2418,17 +2087,13 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			global $wpdb;
 			// make sure we do the longest urls first, in case one is a substring of another.
 			uksort( $this->url_remap, array( $this, 'cmpr_strlen' ) );
-
 			foreach ( $this->url_remap as $from_url => $to_url ) {
-				
 				// remap urls in post_content.
 				$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_content = REPLACE(post_content, %s, %s)", $from_url, $to_url ) );
-
 				// remap enclosure urls.
 				$result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = REPLACE(meta_value, %s, %s) WHERE meta_key='enclosure'", $from_url, $to_url ) );
 			}
 		}
-
 		/**
          * Update _thumbnail_id meta to new, imported attachment IDs
          */
@@ -2443,7 +2108,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
                     }
                 }
             }
-
             // Cycle through posts that have a secondary image.
             foreach ( $this->secondary_images as $post_id => $value ) {
                 if ( isset( $this->processed_posts[ $value ] ) ) {
@@ -2455,7 +2119,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
                 }
             }
         }
-
 		/**
 		 * Decide if the given meta key maps to information we will want to import
 		 *
@@ -2468,10 +2131,8 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			if ( in_array( $key, array( '_wp_attached_file', '_wp_attachment_metadata', '_edit_lock' ) ) ) {
 				return false;
 			}
-
 			return $key;
 		}
-
 		/**
 		 * Decide what the maximum file size for downloaded attachments is.
 		 * Default is 0 (unlimited), can be filtered via import_attachment_size_limit
@@ -2481,7 +2142,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function max_attachment_size() {
 			return apply_filters( 'import_attachment_size_limit', 0 );
 		}
-
 		/**
 		 * Added to http_request_timeout filter to force timeout at 60 seconds during import
 		 *
@@ -2492,7 +2152,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		public function bump_request_timeout( $val ) {
 			return 60;
 		}
-
 		/**
 		 * Return the difference in length between two strings.
 		 *
@@ -2503,7 +2162,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		public function cmpr_strlen( $a, $b ) {
 			return strlen( $b ) - strlen( $a );
 		}
-
 		/**
 		 * Prefill existing post data.
 		 *
@@ -2519,12 +2177,10 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function prefill_existing_posts() {
 			global $wpdb;
 			$posts = $wpdb->get_results( "SELECT ID, guid FROM {$wpdb->posts}" );
-
 			foreach ( $posts as $item ) {
 				$this->exists['post'][ $item->guid ] = $item->ID;
 			}
 		}
-
 		/**
 		 * Does the post exist?
 		 *
@@ -2534,23 +2190,18 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function post_exists( $data ) {
 			// Constant-time lookup if we prefilled.
 			$exists_key = $data['guid'];
-
 			if ( $this->options['prefill_existing_posts'] ) {
 				return isset( $this->exists['post'][ $exists_key ] ) ? $this->exists['post'][ $exists_key ] : false;
 			}
-
 			// No prefilling, but might have already handled it.
 			if ( isset( $this->exists['post'][ $exists_key ] ) ) {
 				return $this->exists['post'][ $exists_key ];
 			}
-
 			// Still nothing, try post_exists, and cache it.
 			$exists = post_exists( $data['post_title'], $data['post_content'], $data['post_date'], $data['post_type'] );
 			$this->exists['post'][ $exists_key ] = $exists;
-
 			return $exists;
 		}
-
 		/**
 		 * Mark the post as existing.
 		 *
@@ -2561,7 +2212,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			$exists_key                          = $data['guid'];
 			$this->exists['post'][ $exists_key ] = $post_id;
 		}
-
 		/**
 		 * Prefill existing comment data.
 		 *
@@ -2570,13 +2220,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		protected function prefill_existing_comments() {
 			global $wpdb;
 			$posts = $wpdb->get_results( "SELECT comment_ID, comment_author, comment_date FROM {$wpdb->comments}" );
-
 			foreach ( $posts as $item ) {
 				$exists_key                             = sha1( $item->comment_author . ':' . $item->comment_date );
 				$this->exists['comment'][ $exists_key ] = $item->comment_ID;
 			}
 		}
-
 		/**
 		 * Does the comment exist?
 		 *
@@ -2585,24 +2233,19 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 */
 		protected function comment_exists( $data ) {
 			$exists_key = sha1( $data['comment_author'] . ':' . $data['comment_date'] );
-
 			// Constant-time lookup if we prefilled.
 			if ( $this->options['prefill_existing_comments'] ) {
 				return isset( $this->exists['comment'][ $exists_key ] ) ? $this->exists['comment'][ $exists_key ] : false;
 			}
-
 			// No prefilling, but might have already handled it.
 			if ( isset( $this->exists['comment'][ $exists_key ] ) ) {
 				return $this->exists['comment'][ $exists_key ];
 			}
-
 			// Still nothing, try comment_exists, and cache it.
 			$exists                                 = comment_exists( $data['comment_author'], $data['comment_date'] );
 			$this->exists['comment'][ $exists_key ] = $exists;
-
 			return $exists;
 		}
-
 		/**
 		 * Mark the comment as existing.
 		 *
@@ -2613,7 +2256,6 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			$exists_key                             = sha1( $data['comment_author'] . ':' . $data['comment_date'] );
 			$this->exists['comment'][ $exists_key ] = $comment_id;
 		}
-
 		/**
 		 * Prefill existing term data.
 		 *
@@ -2627,13 +2269,11 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				$query
 			);
-
 			foreach ( $terms as $item ) {
 				$exists_key                          = sha1( $item->taxonomy . ':' . $item->slug );
 				$this->exists['term'][ $exists_key ] = $item->term_id;
 			}
 		}
-
 		/**
 		 * Does the term exist?
 		 *
@@ -2642,28 +2282,22 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 		 */
 		protected function term_exists( $data ) {
 			$exists_key = sha1( $data['taxonomy'] . ':' . $data['slug'] );
-
 			// Constant-time lookup if we prefilled.
 			if ( $this->options['prefill_existing_terms'] ) {
 				return isset( $this->exists['term'][ $exists_key ] ) ? $this->exists['term'][ $exists_key ] : false;
 			}
-
 			// No prefilling, but might have already handled it.
 			if ( isset( $this->exists['term'][ $exists_key ] ) ) {
 				return $this->exists['term'][ $exists_key ];
 			}
-
 			// Still nothing, try comment_exists, and cache it.
 			$exists = term_exists( $data['slug'], $data['taxonomy'] );
 			if ( is_array( $exists ) ) {
 				$exists = $exists['term_id'];
 			}
-
 			$this->exists['term'][ $exists_key ] = $exists;
-
 			return $exists;
 		}
-
 		/**
 		 * Mark the term as existing.
 		 *

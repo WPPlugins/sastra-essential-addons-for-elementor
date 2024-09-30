@@ -2993,7 +2993,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 			[
 				'type' => Controls_Manager::RAW_HTML,
 				'raw' => 
-             		'<strong>Note:</strong> This widget pagination not worked in Theme Builder > Post/Product Single Layouts.',
+             		'<strong>Note:</strong> This widget pagination not worked in Site Builder > Post/Product Single Layouts.',
 				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 			]
 		);
@@ -9815,7 +9815,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		// Pointer Class
 		$pointer_class  = ' tmpcoder-pointer-'. $settings['filters_pointer'];
 		$pointer_class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $settings['filters_pointer_animation'];
-		$pointer_item_class = (isset($settings['filters_pointer']) && 'none' !== $settings['filters_pointer']) ? 'class="tmpcoder-pointer-item"' : '';
+		$pointer_item_class = (isset($settings['filters_pointer']) && 'none' !== $settings['filters_pointer']) ? 'class=tmpcoder-pointer-item' : '';
 		$pointer_item_class_name = (isset($settings['filters_pointer']) && 'none' !== $settings['filters_pointer']) ? 'tmpcoder-pointer-item' : '';
 
 		// Filters List
@@ -10386,7 +10386,6 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		// Grid Wrap
 		echo wp_kses_post('<section class="tmpcoder-grid elementor-clearfix" '. $render_attribute .' data-found-posts = '. $posts->found_posts .'>');
 
-
 		while ( $posts->have_posts() ) : $posts->the_post();
 
 			// Post Class
@@ -10406,6 +10405,12 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 			// Media
 			echo '<div class="tmpcoder-grid-media-wrap'. esc_attr($this->get_image_effect_class( $settings )) .' " data-overlay-link="'. esc_attr( $settings['overlay_post_link'] ) .'">';
+
+				if( 'yes' === $settings['overlay_post_link'] ) {
+					$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+					echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+				}
+
 				// Post Thumbnail
 				$this->render_product_thumbnail( $settings, get_the_ID() );
 

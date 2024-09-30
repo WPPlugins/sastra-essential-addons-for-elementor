@@ -201,19 +201,6 @@ if (!function_exists('tmpcoder_get_post_id_by_meta_key_and_meta_value')) {
 
 /* Get Post Id By Post Meta Key End */
 
-if ( ! function_exists( 'tmpcoder_wp_body_open' ) ) :
-	/**
-	 * Shim for sites older than 5.2.
-	 *
-	 * @link https://core.trac.wordpress.org/ticket/12563
-	 */
-
-	function tmpcoder_wp_body_open() {
-		do_action( 'tmpcoder_wp_body_open' );
-	}
-
-endif;
-
 /*
  * Create Function for display breadcrumb
 */
@@ -1360,6 +1347,7 @@ if (!function_exists('tmpcoder_get_woocommerce_builder_modules')) {
 			// ------ Array Value name ------
 			// 'widget name' => ['widget-slug', 'live demo link', 'docs link', 'tag','file name','widget class','widget icon'],
 
+			'Woo Grid/Slider/Carousel' => ['woo-grid', 'woo-grid', 'woo-grid-slider-carousel', 'new','woo-product-grid.php','TMPCODER_Woo_Grid','woo-grid-1.svg'],
 			'Product Title' => ['product-title', '', 'product-title', 'new','woo-product-title.php','TMPCODER_Woo_Product_Title','product-title.svg'],
 			'Product Media' => ['product-media', '', 'product-media', 'new','woo-product-media.php','TMPCODER_Product_Media','product-media.svg'],
 			'Product Price' => ['product-price', '', 'product-price', 'new','woo-product-price.php','TMPCODER_Woo_Product_Price','product-price.svg'],
@@ -1406,7 +1394,6 @@ if (!function_exists('tmpcoder_get_registered_modules')) {
 			// 'widget name' => ['widget-slug', 'live demo link', 'docs link', 'tag','file name','widget class','widget icon'],
 
 			'Post Grid/Slider/Carousel' => ['post-grid', 'post-grid-slider-carousel', 'post-grid-slider-carousel', 'new','post-grid.php','TMPCODER_Post_Grid','post-grid.svg'],
-			'Woo Grid/Slider/Carousel' => ['woo-grid', 'woo-grid', 'woo-grid-slider-carousel', 'new','woo-product-grid.php','TMPCODER_Woo_Grid','woo-grid-1.svg'],
 			'Image Grid/Slider/Carousel' => ['media-grid', 'image-grid-slider-carousel', 'image-grid-slider-carousel', 'new','media-grid.php','TMPCODER_Media_Grid','img-grid.svg'],
 			'Magazine Grid/Slider' => ['magazine-grid', 'magazine-grid-slider', 'magazine-grid-slider', 'new','magazine-grid.php','TMPCODER_Magazine_Grid','magazine-grid.svg'],
 			'Posts/Story Timeline' => ['posts-timeline', 'posts-story-timeline', 'posts-story-timeline', 'new','post-timeline.php','TMPCODER_Posts_Timeline','post-timeline.svg'],
@@ -2043,7 +2030,16 @@ function tmpcoder_upgrade_pro_notice_handle() {
     	exit; // Get out of here, the nonce is rotten!
     }
 
-    $activate_pro_notice = sanitize_text_field(wp_unslash($_POST['activate_pro_notice']));
+    $activate_pro_notice = isset($_POST['activate_pro_notice']) ? sanitize_text_field(wp_unslash($_POST['activate_pro_notice'])) : '';
+
+    $activate_theme_notice = isset($_POST['activate_theme_notice']) ? sanitize_text_field(wp_unslash($_POST['activate_theme_notice'])) : '';
+
+    if ($activate_theme_notice == 'true') {
+    	set_transient('tmpcoder_activate_theme_dismissed_' . get_current_user_id(), true, 24 * HOUR_IN_SECONDS);
+		$output = [];
+	    $output['tmpcoder_activate_theme_dismiss'] = 'success';
+	    wp_send_json_success($output);
+    }
 
 	if ( $activate_pro_notice == 'true' ){
 		set_transient('tmpcoder_activate_pro_notice_dismissed_' . get_current_user_id(), true, 24 * HOUR_IN_SECONDS);
@@ -2107,4 +2103,24 @@ if (!function_exists('tmpcoder_get_settings')) {
 			return $default_value;
 		}
 	} 
+}
+
+
+if (!function_exists('tmpcoder_post_type_video_popup')) {
+	
+	function tmpcoder_post_type_video_popup() {
+	    ?> <div class="tmpcoder-video-popup"></div> <?php
+
+	}
+	add_action('wp_body_open', 'tmpcoder_post_type_video_popup');
+}
+
+if (!function_exists('tmpcoder_avoid_elementor_redirection')) {
+	
+	function tmpcoder_avoid_elementor_redirection($plugin) {
+	    if ($plugin == 'elementor/elementor.php') {
+	        delete_transient( 'elementor_activation_redirect' );
+	    }
+	}
+	add_action('activated_plugin', 'tmpcoder_avoid_elementor_redirection');
 }

@@ -298,8 +298,7 @@ if ( !class_exists('TemplatesWidgetRegister') ){
             wp_enqueue_style( 'tmpcoder-animations-css', TMPCODER_PLUGIN_URI . 'assets/css/lib/animations/tmpcoder-animations'.tmpcoder_script_suffix().'.css', [], tmpcoder_get_plugin_version() );
 
             /* Post/Product Style & Script Start */
-
-            wp_enqueue_style( 'tmpcoder-woo-grid-css', TMPCODER_PLUGIN_URI . 'assets/grid-widgets/frontend'.tmpcoder_script_suffix().'.css', [], tmpcoder_get_plugin_version() );
+            wp_enqueue_style( 'tmpcoder-woo-grid-css', TMPCODER_PLUGIN_URI . 'assets/grid-widgets/frontend'.tmpcoder_script_suffix().'.css', array('elementor-icons'), tmpcoder_get_plugin_version() );
             
             wp_enqueue_style( 'tmpcoder-link-animations-css', TMPCODER_PLUGIN_URI . 'assets/grid-widgets/lib/tmpcoder-link-animations'.tmpcoder_script_suffix().'.css', [], tmpcoder_get_plugin_version() );
             
@@ -402,8 +401,8 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-widgets-category',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(esc_html__( '%s Widgets', 'sastra-essential-addons-for-elementor' ), 'Sastra Addons'),
-                'icon' => 'font',
+                'title' => sprintf(wp_kses_post( '%s Widgets <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'icon' => 'fa fa-star',
               ]
             );
 
@@ -411,8 +410,8 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-theme-builder-widgets',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(esc_html__( '%s Theme Builder', 'sastra-essential-addons-for-elementor' ), 'Sastra Addons'),
-                'icon' => 'font',
+                'title' => sprintf(wp_kses_post( '%s Theme Builder <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'icon' => 'fa fa-star',
               ]
             );
 
@@ -420,8 +419,8 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-woocommerce-builder-widgets',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(esc_html__( '%s WooCommerce Builder', 'sastra-essential-addons-for-elementor' ), 'Sastra Addons'),
-                'icon' => 'font',
+                'title' => sprintf(wp_kses_post( '%s Woo Builder <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'icon' => 'fa fa-star',
               ]
             );
 
@@ -430,8 +429,8 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-premium-widgets',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(esc_html__( '%s Premium Widgets', 'sastra-essential-addons-for-elementor' ), 'Sastra Addons'),
-                'icon' => 'font',
+                'title' => sprintf(wp_kses_post( '%s Premium Widgets <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'icon' => 'fa fa-star',
               ]
             );
         }

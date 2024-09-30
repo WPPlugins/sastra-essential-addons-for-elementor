@@ -18,14 +18,18 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-small.tmpcoder-element-fade-in,
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-small.tmpcoder-overlay-fade-in,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-small.tmpcoder-element-fade-in,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-small.tmpcoder-overlay-fade-in,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-small.tmpcoder-element-fade-in,
-.tmpcoder-animation-wrap:hover .tmpcoder-anim-size-small.tmpcoder-overlay-fade-in,
+..tmpcoder-animation-wrap:hover .tmpcoder-anim-size-small.tmpcoder-overlay-fade-in,
 .tmpcoder-animation-enter > .tmpcoder-anim-size-small.tmpcoder-overlay-fade-in {
 	opacity: 0.4;
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-medium.tmpcoder-element-fade-in,
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-in,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-medium.tmpcoder-element-fade-in,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-in,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-medium.tmpcoder-element-fade-in,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-in,
 .tmpcoder-animation-enter > .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-in {
@@ -34,6 +38,8 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-large.tmpcoder-element-fade-in,
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-large.tmpcoder-overlay-fade-in,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-large.tmpcoder-element-fade-in,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-large.tmpcoder-overlay-fade-in,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-large.tmpcoder-element-fade-in,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-large.tmpcoder-overlay-fade-in,
 .tmpcoder-animation-enter > .tmpcoder-anim-size-large.tmpcoder-overlay-fade-in {
@@ -47,6 +53,8 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-small.tmpcoder-element-fade-out,
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-small.tmpcoder-overlay-fade-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-small.tmpcoder-element-fade-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-small.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-small.tmpcoder-element-fade-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-small.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-enter > .tmpcoder-anim-size-small.tmpcoder-overlay-fade-out {
@@ -55,6 +63,8 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-medium.tmpcoder-element-fade-out,
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-medium.tmpcoder-element-fade-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-medium.tmpcoder-element-fade-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-enter > .tmpcoder-anim-size-medium.tmpcoder-overlay-fade-out {
@@ -65,6 +75,8 @@
 .tmpcoder-animation-wrap-active .tmpcoder-anim-size-large.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-wrap-hover .tmpcoder-anim-size-large.tmpcoder-element-fade-out,
 .tmpcoder-animation-wrap-hover .tmpcoder-anim-size-large.tmpcoder-overlay-fade-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-large.tmpcoder-element-fade-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-anim-size-large.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-large.tmpcoder-element-fade-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-anim-size-large.tmpcoder-overlay-fade-out,
 .tmpcoder-animation-enter > .tmpcoder-anim-size-large.tmpcoder-overlay-fade-out {
@@ -145,11 +157,15 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-slide-top,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-slide-top,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-slide-top,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-slide-top,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-slide-top,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-slide-top,
 .tmpcoder-animation-enter > .tmpcoder-overlay-slide-top,
 .tmpcoder-animation-wrap-active .tmpcoder-element-slide-bottom,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-slide-bottom,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-slide-bottom,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-slide-bottom,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-slide-bottom,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-slide-bottom,
 .tmpcoder-animation-enter > .tmpcoder-overlay-slide-bottom {
@@ -233,6 +249,8 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-slide-right,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-slide-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-slide-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-slide-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-slide-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-slide-right,
 .tmpcoder-animation-enter > .tmpcoder-overlay-slide-right,
@@ -240,6 +258,8 @@
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-slide-left,
 .tmpcoder-animation-wrap-hover .tmpcoder-element-slide-left,
 .tmpcoder-animation-wrap-hover .tmpcoder-overlay-slide-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-slide-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-slide-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-slide-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-slide-left,
 .tmpcoder-animation-enter > .tmpcoder-overlay-slide-left {
@@ -268,6 +288,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-slide-x-right .inner-block,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-slide-x-right .inner-block,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-slide-x-right .inner-block  {
 	right: 0;
 }
@@ -277,6 +298,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-slide-x-left .inner-block,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-slide-x-left .inner-block,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-slide-x-left .inner-block {
 	left: 0;
 }
@@ -342,11 +364,15 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-skew-top,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-skew-top,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-skew-top,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-skew-top,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-skew-top,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-skew-top,
 .tmpcoder-animation-enter > .tmpcoder-overlay-skew-top,
 .tmpcoder-animation-wrap-active .tmpcoder-element-skew-bottom,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-skew-bottom,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-skew-bottom,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-skew-bottom,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-skew-bottom,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-skew-bottom,
 .tmpcoder-animation-enter > .tmpcoder-overlay-skew-bottom {
@@ -416,11 +442,15 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-skew-right,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-skew-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-skew-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-skew-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-skew-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-skew-right,
 .tmpcoder-animation-enter > .tmpcoder-overlay-skew-right,
 .tmpcoder-animation-wrap-active .tmpcoder-element-skew-left,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-skew-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-skew-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-skew-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-skew-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-skew-left,
 .tmpcoder-animation-enter > .tmpcoder-overlay-skew-left {
@@ -475,9 +505,13 @@
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-scale-up,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-scale-up,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-scale-up,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-scale-up,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-scale-up,
 .tmpcoder-animation-enter > .tmpcoder-overlay-scale-up,
 .tmpcoder-animation-wrap-active .tmpcoder-element-scale-down,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-scale-down,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-scale-down,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-scale-down,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-scale-down,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-scale-down,
 .tmpcoder-animation-enter > .tmpcoder-overlay-scale-down {
@@ -531,11 +565,15 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-element-roll-right,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-roll-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-roll-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-roll-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-roll-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-roll-right,
 .tmpcoder-animation-enter > .tmpcoder-overlay-roll-right,
 .tmpcoder-animation-wrap-active .tmpcoder-element-roll-left,
 .tmpcoder-animation-wrap-active .tmpcoder-overlay-roll-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-element-roll-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-overlay-roll-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-element-roll-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-overlay-roll-left,
 .tmpcoder-animation-enter > .tmpcoder-overlay-roll-left {
@@ -1013,7 +1051,8 @@
 /* Background Animation */
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-zoom-in,
-.tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-zoom-in {
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-zoom-in,
+.tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-zoom-in{
 	-webkit-transform: scale(1.2);
 	-ms-transform: scale(1.2);
 	transform: scale(1.2);
@@ -1026,6 +1065,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-zoom-out,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-zoom-out,
 .tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-zoom-out {
 	-webkit-transform: scale(1);
 	-ms-transform: scale(1);
@@ -1039,6 +1079,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-move-left,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-move-left,
 .tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-move-left {
 	-webkit-transform: scale(1.2) translateX(-8%);
 	-ms-transform: scale(1.2) translateX(-8%);
@@ -1052,6 +1093,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-move-right,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-move-right,
 .tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-move-right {
 	-webkit-transform: scale(1.2) translateX(8%);
 	-ms-transform: scale(1.2) translateX(8%);
@@ -1065,6 +1107,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-move-up,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-move-up,
 .tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-move-up {
 	-webkit-transform: scale(1.2) translateY(-8%);
 	-ms-transform: scale(1.2) translateY(-8%);
@@ -1072,6 +1115,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-move-down,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-move-down,
 .tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-move-down {
 	-webkit-transform: scale(1.2) translateY(-8%);
 	-ms-transform: scale(1.2) translateY(-8%);
@@ -1079,6 +1123,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-bg-anim-move-down,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-bg-anim-move-down,
 .tmpcoder-animation-wrap:hover .tmpcoder-bg-anim-move-down {
 	-webkit-transform: scale(1.2) translateY(8%);
 	-ms-transform: scale(1.2) translateY(8%);
@@ -1120,6 +1165,8 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-layla::before,
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-layla::after,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-layla::before,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-layla::after,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-layla::before,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-layla::after {
 	opacity: 1;
@@ -1129,6 +1176,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-layla::after,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-layla::after,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-layla::after {
 	-webkit-transition-delay: 0.15s;
 	-o-transition-delay: 0.15s;
@@ -1151,6 +1199,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-oscar::before,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-oscar::before,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-oscar::before {
 	opacity: 1;
 	-webkit-transform: scale(1);
@@ -1185,6 +1234,8 @@
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-bubba::before,
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-bubba::after,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-bubba::before,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-bubba::after,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-bubba::before,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-bubba::after {
 	opacity: 1;
@@ -1212,6 +1263,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-romeo::before,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-romeo::before,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-romeo::before {
 	opacity: 1;
 	-webkit-transform: translate3d(-50%,-50%,0) rotate(45deg);
@@ -1219,6 +1271,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-romeo::after,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-romeo::after,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-romeo::after {
 	opacity: 1;
 	-webkit-transform: translate3d(-50%,-50%,0) rotate(-45deg);
@@ -1241,6 +1294,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-chicho::before,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-chicho::before,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-chicho::before {
 	opacity: 1;
 	-webkit-transform: scale(1);
@@ -1266,6 +1320,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-apollo::before,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-apollo::before,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-apollo::before {
 	-webkit-transform: scale3d(2.9,2.4,1) rotate3d(0,0,1,45deg) translate3d(0,100%,0);
 	transform: scale3d(2.9,2.4,1) rotate3d(0,0,1,45deg) translate3d(0,100%,0);
@@ -1293,6 +1348,7 @@
 }
 
 .tmpcoder-animation-wrap-active .tmpcoder-border-anim-jazz::after,
+.tmpcoder-grid-media-wrap:hover .tmpcoder-animation-wrap .tmpcoder-border-anim-jazz::after,
 .tmpcoder-animation-wrap:hover .tmpcoder-border-anim-jazz::after {
 	opacity: 1;
 	-webkit-transform: rotate3d(0,0,1,45deg) scale3d(1,1,1);

@@ -285,7 +285,7 @@ class TMPCODER_Plugin_Wxr_Importer {
 		// Flush once more.
 		flush();
 
-		$tmpcoder_cpt_data = isset($_REQUEST['tmpcoder_cpt_data']) ? $_REQUEST['tmpcoder_cpt_data'] : '';
+		$tmpcoder_cpt_data = isset($_REQUEST['tmpcoder_cpt_data']) ? sanitize_text_field(wp_unslash($_REQUEST['tmpcoder_cpt_data'])) : '';
 
 		$importer = $this->get_importer();
 		$response = $importer->import( $xml_url, $tmpcoder_cpt_data );

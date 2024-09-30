@@ -1165,10 +1165,15 @@ button.close {
 
 .tmpcoder-sticky-section-yes {
     width: 100%;
+    left: 0px;
     border-color: transparent;
-    -webkit-transition: visibility 0s linear !important;
-    -o-transition: visibility 0s linear !important;
-    transition: visibility 0s linear !important;
+    -webkit-transition: all 0.5s linear !important;
+    -o-transition: all 0.5s linear !important;
+    transition: all 0.5s linear !important;
+}
+
+.tmpcoder-sticky-section-yes[data-tmpcoder-position-type="fixed"] {
+    position: fixed;
 }
 
 .tmpcoder-sticky-replace-header-yes + div,
@@ -1185,7 +1190,7 @@ button.close {
 }
 
 .tmpcoder-sticky-header {
-    z-index: 9999 !important;
+    z-index: 9999;
 }
 
 .tmpcoder-hidden-header {
@@ -2387,4 +2392,36 @@ section.tmpcoder-sticky-section-yes.tmpcoder-visibility-hidden {
 
 .elementor-widget-tmpcoder-product-tabs .woocommerce-tabs .woocommerce-Tabs-panel ul {
     list-style: disc inside none;
+}
+
+body:not(:has(.site-main)) h1,h2,h3,h4,h5,h6 {
+    margin: 0;
+}
+
+.tmpcoder-sticky-replace-header-yes.tmpcoder-visibility-hidden{
+    display: none;
+}
+
+.elementor-widget-tmpcoder-content-ticker .tmpcoder-ticker-marquee.tmpcoder-marquee-hidden {
+    flex: none;
+}
+
+.elementor-widget-tmpcoder-offcanvas button.tmpcoder-offcanvas-trigger svg {
+    transition: all 300ms ease;
+}
+
+body .select2-container .select2-selection--single .select2-selection__arrow {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.elementor-widget-tmpcoder-my-account-pro .woocommerce-customer-details address {
+    padding: 15px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+.elementor-widget-tmpcoder-my-account-pro .woocommerce-order-details .woocommerce-order-details__title,
+.elementor-widget-tmpcoder-my-account-pro .woocommerce-MyAccount-content .tmpcoder-wishlist-title {
+    padding-bottom: 15px;
 }

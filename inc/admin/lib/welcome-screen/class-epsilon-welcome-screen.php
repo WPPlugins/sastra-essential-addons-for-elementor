@@ -353,6 +353,12 @@ class TMPCODER_Welcome_Screen {
 					        <div class="col-xl-6">
 					            <div class="btn-group-main">
 					            	<ul>
+					            		<?php if (!defined( 'TMPCODER_ADDONS_PRO_VERSION' )) { ?>
+					            		<li class="tmpcoder-upgrade-now-button"><a target="_blank" href="<?php echo esc_url( TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-welcome-screen' ); ?>" class="btn-link">
+					            		<img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/pro-icon.svg'); ?>">
+					            		<span><?php echo esc_html__( 'Get Pro Now', 'sastra-essential-addons-for-elementor' ); ?></span>
+					            		</a></li>
+					            		<?php } ?>
 					            		<li><a target="_blank" href="<?php echo esc_url( TMPCODER_SUPPORT_URL ); ?>" class="btn-link">
 					            		<img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL.'images/support.svg'); ?>">
 					            		<span><?php echo esc_html__( 'Support', 'sastra-essential-addons-for-elementor' ); ?></span>

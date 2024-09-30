@@ -9975,6 +9975,12 @@ class TMPCODER_Post_Grid extends Widget_Base {
 			// Media
 			if ( has_post_thumbnail() ) {
 				echo '<div class="tmpcoder-grid-media-wrap'. esc_attr($this->get_image_effect_class( $settings )) .' " data-overlay-link="'. esc_attr( $settings['overlay_post_link'] ) .'">';
+
+					if( 'yes' === $settings['overlay_post_link'] ) {
+						$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+						echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+					}
+
 					// Post Thumbnail
 					$this->render_post_thumbnail( $settings, get_the_ID() );
 
@@ -10028,14 +10034,5 @@ class TMPCODER_Post_Grid extends Widget_Base {
 
 		// Loop: End
 		endif;
-
-		?>
-		<div id="tmpcoder_video_popup_lightbox_" class="tmpcoder_youtube_video_lightbox pfv_vvideo_lightbox">
-		  <a class="boxclose" id="boxclose"></a>
-		  <iframe id="pfviframeVideo_" class="tmpcoder_youtube_video_iframe" src="" allow="autoplay;" style="height:480px;width:100%;"></iframe>			  
-		</div>
-		<div id="tmpcoder_video_fadelayout_" class="pfv_video_fadelayout">
-		</div>	
-		<?php
 	}
 }
