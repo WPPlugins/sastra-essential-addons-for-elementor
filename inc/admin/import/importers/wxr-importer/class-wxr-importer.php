@@ -545,7 +545,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			// Log the data as debug info too.
 			$data = $error->get_error_data();
 			if ( ! empty( $data ) ) {
-				$this->logger->debug( var_export( $data, true ) ); 
+				$this->logger->debug( wp_json_encode( $data ) ); 
 			}
 		}
 		/**
@@ -609,7 +609,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 			foreach ( $mapping as $map ) {
 				if ( empty( $map['old_slug'] ) || empty( $map['old_id'] ) || empty( $map['new_id'] ) ) {
 					$this->logger->warning( __( 'Invalid author mapping', 'sastra-essential-addons-for-elementor' ) );
-					$this->logger->debug( var_export( $map, true ) ); 
+					$this->logger->debug( wp_json_encode( $map ) );
 					continue;
 				}
 				$old_slug = $map['old_slug'];
@@ -690,7 +690,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 							// Bail now.
 							return new WP_Error(
 								'tmpcoder_importer.post.cannot_import_draft',
-								__( 'Cannot import auto-draft posts' ),
+								__( 'Cannot import auto-draft posts', 'sastra-essential-addons-for-elementor' ),
 								$data
 							);
 						}
@@ -871,7 +871,7 @@ if ( ! class_exists( 'TMPCODER_Wxr_Importer' ) && class_exists( 'WP_Importer' ) 
 					$this->logger->notice(
 						sprintf(
 							/* translators: %s is post title */
-							__( 'Skipping attachment "%s", fetching attachments disabled' ),
+							__( 'Skipping attachment "%s", fetching attachments disabled', 'sastra-essential-addons-for-elementor' ),
 							$data['post_title']
 						)
 					);

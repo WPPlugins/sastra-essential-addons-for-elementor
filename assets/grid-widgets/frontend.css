@@ -1038,7 +1038,7 @@ div[class*="tmpcoder-sub-icon-"] .tmpcoder-mobile-nav-menu .menu-item-has-childr
 }
 
 .tmpcoder-pointer-overline.tmpcoder-pointer-fx-slide .tmpcoder-pointer-item.tmpcoder-active-menu-item:before,
-.tmpcoder-pointer-underline.tmpcoder-pointer-fx-slide .tmpcoder-pointer-item.tmpcoder-active-menu-item:after,
+.tmpcoder-pointer-underline > .elementor-widget-container > nav.tmpcoder-nav-menu-container > ul > li > a.tmpcoder-active-menu-item:after,
 .tmpcoder-pointer-double-line.tmpcoder-pointer-fx-slide .tmpcoder-pointer-item.tmpcoder-active-menu-item:before,
 .tmpcoder-pointer-double-line.tmpcoder-pointer-fx-slide .tmpcoder-pointer-item.tmpcoder-active-menu-item:after,
 .tmpcoder-pointer-overline.tmpcoder-pointer-fx-grow .tmpcoder-pointer-item.tmpcoder-active-menu-item:before,
@@ -2446,6 +2446,7 @@ div[class*="tmpcoder-sub-menu-fx"] .tmpcoder-mega-menu .tmpcoder-sub-mega-menu.t
 
 .tmpcoder-grid-image-wrap, .tmpcoder-grid-image-wrap-video, .tmpcoder-grid-video-wrap {
 	overflow: hidden;
+	-webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .tmpcoder-grid-media-hover {
@@ -6431,7 +6432,6 @@ body:not(.elementor-editor-active) .tmpcoder-template-popup {
 
 .tmpcoder-slider-item {
 	position: relative; 
-	height: 500px;
 	overflow: hidden;
 }
 
@@ -6464,16 +6464,11 @@ body:not(.elementor-editor-active) .tmpcoder-template-popup {
 }
 
 .tmpcoder-slider-title * {
-	/* color: #ffffff;
-	font-size: 40px;
-	font-weight: 600;
-	line-height: 1.5em;
 	padding: 5px 10px 5px 10px;
-	margin: 0 0 2px 0; */
+	margin: 0 0 2px 0;
 }
 
 .tmpcoder-slider-sub-title * {
-	font-size: 16px;
 	padding: 5px 10px 5px 10px;
 	margin: 0 0 10px 0;
 }
@@ -8060,10 +8055,9 @@ a.tmpcoder-ajax-img-wrap {
 .tmpcoder-search-form-submit, .tmpcoder-search-form-submit svg {
 	padding: 0 !important;
 	cursor: pointer;
-	border-style: solid;
-	-webkit-transition: all 200ms;
-	-o-transition: all 200ms;
-	transition: all 200ms;
+	-webkit-transition: all 300ms;
+	-o-transition: all 300ms;
+	transition: all 300ms;
 }
 
 .tmpcoder-search-input-hidden {
@@ -14435,7 +14429,7 @@ a.tmpcoder-ajax-img-wrap {
 	top: 0;
 	left: 0;
 	width: 100% !important;
-	height: 100%;
+	height: 100vh;
 	z-index: 999;
 	margin: 0 !important;
 }
@@ -15929,7 +15923,7 @@ dl.variation dd {
 	-webkit-box-orient: horizontal;
 	-webkit-box-direction: reverse;
 	-ms-flex-direction: row-reverse;
-	flex-direction: row-reverse;
+	/*flex-direction: row-reverse;*/
 	-webkit-box-pack: justify;
 	-ms-flex-pack: justify;
 	justify-content: space-between;
@@ -18686,4 +18680,8 @@ article .tmpcoder-grid-media-wrap .tmpcoder-grid-media-link {
     width: 100%;
     height: 100%;
     z-index: 2;
+}
+
+.elementor-widget-tmpcoder-woo-grid .tmpcoder-grid-image-wrap {
+	position: inherit;
 }

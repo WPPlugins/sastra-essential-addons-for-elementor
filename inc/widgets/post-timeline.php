@@ -576,8 +576,8 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 			[
 				'label' => __( 'Show Label', 'sastra-essential-addons-for-elementor' ),
 				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => __( 'Show', 'tmpcoder-addpns' ),
-				'label_off' => __( 'Hide', 'tmpcoder-addpns' ),
+				'label_on' => __( 'Show', 'sastra-essential-addons-for-elementor' ),
+				'label_off' => __( 'Hide', 'sastra-essential-addons-for-elementor' ),
 				'return_value' => 'yes',
 				'default' => 'no',
 			]
@@ -704,7 +704,7 @@ class TMPCODER_Posts_Timeline extends Widget_Base {
 		$repeater->add_control(
 			'repeater_youtube_video_url',
 			[
-				'label' => __( 'Youtube Video Link', 'twae1' ),
+				'label' => __( 'Youtube Video Link', 'sastra-essential-addons-for-elementor' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'dynamic' => [
 					'active' => true,

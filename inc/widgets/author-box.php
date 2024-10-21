@@ -869,24 +869,24 @@ class TMPCODER_Author_Box extends Widget_Base {
 
 			// Author Name
 			if ( '' !== $settings['author_name'] && '' !== $name ) {
-				echo '<'. esc_attr($settings['author_name_tag']) .' class="tmpcoder-author-box-name">';
+				echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['author_name_tag']) ) .' class="tmpcoder-author-box-name">';
 					if ( 'posts' === $settings['author_name_links_to'] || $author_name_has_website ) {
 						echo '<a href="'. esc_url( $author_name_link ) .'" target="'. esc_attr($author_name_target) .'">'. esc_html($name) .'</a>';
 					} else {
 						echo esc_html($name);
 					}
-				echo '</'. esc_attr($settings['author_name_tag']) .'>';
+				echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['author_name_tag']) ) .'>';
 			}
 
 			// Author Title
 			if ( '' !== $title && 'yes' === $settings['author_title'] ) {
-				echo '<'. esc_attr($settings['author_title_tag']) .' class="tmpcoder-author-box-title">';
+				echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['author_title_tag']) ) .' class="tmpcoder-author-box-title">';
 					if ( 'posts' === $settings['author_title_links_to'] || $author_title_has_website ) {
 						echo '<a href="'. esc_url( $author_title_link ) .'" target="'. esc_attr($author_title_target) .'">'. wp_kses_post($title) .'</a>';
 					} else {
 						echo wp_kses_post($title);
 					}
-				echo '</'. esc_attr($settings['author_title_tag']) .'>';
+				echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['author_title_tag']) ) .'>';
 			}
 
 			// Author Biography

@@ -200,16 +200,16 @@ class TMPCODER_Post_Title extends Widget_Base {
 			
 			$title = get_the_title( tmpcoder_get_last_post_id() );
 
-			echo '<'. esc_attr($settings['post_title_tag']) .' class="tmpcoder-post-title">';
+			echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['post_title_tag']) ) .' class="tmpcoder-post-title">';
 			echo esc_html($title);
-			echo '</'. esc_attr($settings['post_title_tag']) .'>';
+			echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['post_title_tag']) ) .'>';
 		}
 		else
 		{
 
-			echo '<'. esc_attr($settings['post_title_tag']) .' class="tmpcoder-post-title">';
+			echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['post_title_tag']) ) .' class="tmpcoder-post-title">';
 				echo esc_html(get_the_title());
-			echo '</'. esc_attr($settings['post_title_tag']) .'>';
+			echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['post_title_tag']) ) .'>';
 
 		}
 	}

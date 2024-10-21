@@ -704,7 +704,7 @@ class TMPCODER_Dual_Color_Heading extends Widget_Base {
         ?>
 			<div class="tmpcoder-dual-heading-wrap">
 				<div class="tmpcoder-dual-title-wrap">
-					<<?php echo esc_attr($settings['dual_heading_tag']); ?> class="tmpcoder-dual-title">
+					<<?php echo esc_attr( tmpcoder_validate_html_tag($settings['dual_heading_tag']) ); ?> class="tmpcoder-dual-title">
 					<?php if (!empty($settings['primary_heading'])) : ?>
 						<span class="first"><?php echo esc_html($settings['primary_heading']); ?></span>
 					<?php endif; ?>
@@ -712,7 +712,7 @@ class TMPCODER_Dual_Color_Heading extends Widget_Base {
 					<?php if (!empty($settings['secondary_heading'])) : ?>
 						<span class="second"><?php echo esc_html($settings['secondary_heading']); ?></span>
 					<?php endif; ?>
-					</<?php echo esc_attr($settings['dual_heading_tag']); ?>>
+					</<?php echo esc_attr( tmpcoder_validate_html_tag($settings['dual_heading_tag']) ); ?>>
 				</div>
 				
 				<?php if ('yes' == $settings['show_description']) { ?>

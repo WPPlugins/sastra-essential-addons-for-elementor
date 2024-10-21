@@ -1833,7 +1833,9 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 
 		$ids_array = '';
 
-		if (isset($settings[ 'query_exclude_'. $settings[ 'query_source' ] ])) {
+		$query_exclude__args = isset($settings[ 'query_exclude_'. $settings[ 'query_source' ] ]) ? $settings[ 'query_exclude_'. $settings[ 'query_source' ] ] : '' ;
+
+		if (isset($query_exclude__args) && (is_array($query_exclude__args) && count($query_exclude__args)) ) {
 
 			$slug_args = [
 			    'post_type'      => $settings[ 'query_source' ],
@@ -1967,7 +1969,7 @@ class TMPCODER_Content_Ticker extends Widget_Base {
 	
 		// Get Posts
 		$posts = new \WP_Query( $this->get_main_query_args() );
-		
+			
 		if ( $posts->have_posts() ) :
 
 		while ( $posts->have_posts() ) : $posts->the_post();

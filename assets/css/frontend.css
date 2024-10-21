@@ -2269,7 +2269,8 @@ body .wlfmc-default-table:not(.is-elementor) .wlfmc-wishlist-footer tr.actions,b
 
 /* Grid SVG icons */
 .tmpcoder-grid-extra-icon-left,
-.tmpcoder-grid-extra-icon-right {
+.tmpcoder-grid-extra-icon-right,
+.tmpcoder-post-list-icon {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
     /* display: inline-flex; */
@@ -2282,7 +2283,8 @@ body .wlfmc-default-table:not(.is-elementor) .wlfmc-wishlist-footer tr.actions,b
 }
 
 .tmpcoder-grid-extra-icon-left svg,
-.tmpcoder-grid-extra-icon-right svg {
+.tmpcoder-grid-extra-icon-right svg,
+.tmpcoder-post-list-icon svg {
     width: 1em;
     height: 1em;
     vertical-align: middle;
@@ -2406,7 +2408,13 @@ body:not(:has(.site-main)) h1,h2,h3,h4,h5,h6 {
     flex: none;
 }
 
-.elementor-widget-tmpcoder-offcanvas button.tmpcoder-offcanvas-trigger svg {
+.elementor-widget-tmpcoder-offcanvas button.tmpcoder-offcanvas-trigger svg,
+.tmpcoder-wishlist-toggle-btn  .tmpcoder-wishlist-text,
+.tmpcoder-wishlist-toggle-btn i,
+.tmpcoder-wishlist-toggle-btn svg,
+#tmpcoder-mini-cart .tmpcoder-mini-cart-toggle-btn,
+#tmpcoder-mini-cart .tmpcoder-mini-cart-btn-icon,
+#tmpcoder-mini-cart .tmpcoder-mini-cart-btn-icon svg {
     transition: all 300ms ease;
 }
 
@@ -2424,4 +2432,9 @@ body .select2-container .select2-selection--single .select2-selection__arrow {
 .elementor-widget-tmpcoder-my-account-pro .woocommerce-order-details .woocommerce-order-details__title,
 .elementor-widget-tmpcoder-my-account-pro .woocommerce-MyAccount-content .tmpcoder-wishlist-title {
     padding-bottom: 15px;
+}
+
+.elementor-widget-tmpcoder-recent-post-list ul.tmpcoder-post-list {
+    margin: 0;
+    padding: 0;
 }

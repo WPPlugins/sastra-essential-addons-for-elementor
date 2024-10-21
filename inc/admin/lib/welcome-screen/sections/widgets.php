@@ -445,6 +445,14 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                 )
                                             );
                                         }
+                                        elseif ( 'tmpcoder-floating-effects' === $option_name ) {
+                                            echo wp_kses('<br><span>' . __('Tip: Edit any Widget > Navigate to Advanced tab', 'sastra-essential-addons-for-elementor').'</span>',
+                                                array(
+                                                    'br' => array(),
+                                                    'span' => array(),
+                                                )
+                                            );
+                                        }
                                         elseif ( 'tmpcoder-advanced-sticky-section-pro' === $option_name ) {
                                             echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Advanced tab', 'sastra-essential-addons-for-elementor').'</span>',
                                                 array(

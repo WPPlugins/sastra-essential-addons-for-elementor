@@ -25,3 +25,4 @@ class TMPCODER_Sastra {
 }
 
 new TMPCODER_Sastra();
+

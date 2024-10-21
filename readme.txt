@@ -1,7 +1,7 @@
 === Sastra Essential Addons for Elementor - Free Elementor Addons, Widgets and Templates ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor, elementor addons, elementor templates, elementor widgets, elements, widgets for elementor, elementor woocommerce builder, theme builder, header footer builder, elementor mega menu, elementor post grid, elementor product grid, addons for elementor
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires at least: 5.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -324,3 +324,26 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 * Fixes: Marquee slider jerking when the page loads in Content ticker widget
 * Fixes: Elementor icons sometimes not appear in the frontend
 * Fixes: Alignment issue on custom 404 page design
+
+= v1.0.6 - 2024-10-21 =
+
+* Added: Width option for Title, Sub-title and Description in the Advanced Slider widget
+* Added: Border options for main image in Product Media widget
+* Added: Adjust Vertical Position option for icon in the Feature List widget
+* Added: Product Mini Cart Hover Color option
+* Added: Floating Effects Extensions 
+
+* Security Enhancements: Validate HTML tags
+
+* Fixed: Search Form widget - search button svg icon have a static border
+* Fixed: Static height appears in the Advanced Slider/Carousel widget
+* Fixed: Recent Post List widget - If you hover over the box, the title color doesn't change
+* Fixed: Product Grid/Slider/Carousel image box border remove on hover
+* Resolved: Global font style does not work in subtitles of Advanced Slider Widget
+* Resolved: Icon doesn't work in Recent Post List widget
+* Resolved: Hover effect doesn't work for filter tabbing in Post Grid/Slider/Carousel and Product Grid/Slider/Carousel widgets
+* Resolved: Post Grid/Slider/Carousel Extra Icon not showing on frontend
+* Resolved: Advanced Slider/Carousel column doesn't work between 1220px to 1200px screen size
+* Resolved: Product Grid/Slider/Carousel Slider doesn't work as mega menu content   
+* Resolved: When scrolling the page, the scroll stops and jerks
+* Resolved: Sticky Elements are conflict when one or more element are sticky

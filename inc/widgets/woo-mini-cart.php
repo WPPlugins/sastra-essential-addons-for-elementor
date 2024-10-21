@@ -228,6 +228,18 @@ class TMPCODER_Product_Mini_Cart extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'toggle_btn_icon_hover_color',
+			[
+				'label'  => esc_html__( 'Hover Color', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-mini-cart-btn-icon:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-mini-cart-btn-icon svg:hover path' => 'fill: {{VALUE}}; stroke: {{VALUE}};',
+				]
+			]
+		);
+
 		$this->add_responsive_control(
 			'toggle_btn_icon_size',
 			[
@@ -271,6 +283,20 @@ class TMPCODER_Product_Mini_Cart extends Widget_Base {
 				'default' => '#777777',
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-mini-cart-toggle-btn' => 'color: {{VALUE}}',
+				],
+				'condition' => [
+					'toggle_text!' => 'none'
+				]
+			]
+		);
+
+		$this->add_control(
+			'mini_cart_hover_color',
+			[
+				'label'  => esc_html__( 'Hover Color', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-mini-cart-toggle-btn:hover' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'toggle_text!' => 'none'

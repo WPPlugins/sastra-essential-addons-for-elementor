@@ -1266,7 +1266,8 @@ class TMPCODER_Post_Grid extends Widget_Base {
 				],
 				'condition' => [
 					'layout_select' => [ 'fitRows', 'masonry', 'list' ],
-				]
+				],
+				'frontend_available' => true
 			]
 		);
 
@@ -3703,7 +3704,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-grid-video-wrap .pfv-vvideo-playbtton' => 'width: {{SIZE}}{{UNIT}}!important;',
+					'{{WRAPPER}} button.pfv-vvideo-playbtton' => 'width: {{SIZE}}{{UNIT}}!important;',
 				],
 			]
 		);		
@@ -3725,7 +3726,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-grid-video-wrap .pfv-vvideo-playbtton' => 'height: {{SIZE}}{{UNIT}}!important;',
+					'{{WRAPPER}} button.pfv-vvideo-playbtton' => 'height: {{SIZE}}{{UNIT}}!important;',
 				],
 				'separator' => 'before',
 			]
@@ -3744,7 +3745,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 					'left' => 10,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-grid-video-wrap .pfv-vvideo-playbtton' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} button.pfv-vvideo-playbtton' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'render_type' => 'template',
 			]
@@ -8631,6 +8632,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 
 	// Render Post Thumbnail
 	public function render_post_thumbnail( $settings, $post_id='' ) {
+
 		$id = get_post_thumbnail_id();
 		
 		$post_id = get_the_ID();
@@ -8644,6 +8646,8 @@ class TMPCODER_Post_Grid extends Widget_Base {
 		}
 		
 		$video_image = $this->tmpcoder_render_post_thumbnail($settings, $post_id);
+
+
 
 		// get the meta value of video attachment
 		$post_meta = get_post_meta($post_id, $meta_key, true);
@@ -8661,19 +8665,26 @@ class TMPCODER_Post_Grid extends Widget_Base {
 		$alt = '' === wp_get_attachment_caption( $id ) ? get_the_title() : wp_get_attachment_caption( $id );
 
 		if ( has_post_thumbnail() ) {
+
+			if( 'yes' === $settings['overlay_post_link'] ) {
+				$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+				echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+			}
+			echo !empty($video_image) ? wp_kses_post($video_image) : '';
+
 			echo wp_kses_post('<div class="'.esc_attr($video_class).'" data-src="'. esc_url( $src ) .'" data-img-on-hover="'. $settings['secondary_img_on_hover'] .'"  data-src-secondary="'. esc_url( $src2 ) .'">');
 				if ( 'yes' == $settings['grid_lazy_loading'] ) {
 					echo '<img data-no-lazy="1" src="'. esc_url(TMPCODER_ADDONS_ASSETS_URL) . 'images/icon-256x256.png" alt="'. esc_attr( $alt ) .'" class="grid-main-image tmpcoder-hidden-image tmpcoder-anim-timing-'. esc_attr($settings[ 'image_effects_animation_timing']) .'">';
 					if ( 'yes' == $settings['secondary_img_on_hover'] ) {
 						echo '<img data-no-lazy="1" src="'. esc_url( $src2 ) . '" alt="'. esc_attr( $alt ) .'" class="secondary-image grid-main-image tmpcoder-hidden-img tmpcoder-anim-timing-'. esc_attr($settings[ 'image_effects_animation_timing']) .'">';
 					}
-					echo !empty($video_image) ? wp_kses_post($video_image) : '';
+					// echo !empty($video_image) ? wp_kses_post($video_image) : '';
 				} else {
 					echo '<img data-no-lazy="1" src="'. esc_url( $src ) . '" alt="'. esc_attr( $alt ) .'" class="grid-main-image tmpcoder-anim-timing-'. esc_attr($settings[ 'image_effects_animation_timing']) .'">';
 					if ( 'yes' == $settings['secondary_img_on_hover'] ) {
 						echo '<img data-no-lazy="1" src="'. esc_url( $src2 ) . '" alt="'. esc_attr( $alt ) .'" class="secondary-image grid-main-image tmpcoder-hidden-img tmpcoder-anim-timing-'. esc_attr($settings[ 'image_effects_animation_timing']) .'">';
 					}
-					echo !empty($video_image) ? wp_kses_post($video_image) : '';
+					// echo !empty($video_image) ? wp_kses_post($video_image) : '';
 				}
 			echo '</div>';
 		}
@@ -8703,7 +8714,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 		$class .= ' tmpcoder-pointer-'. $title_pointer;
 		$class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $title_pointer_animation;
 
-		echo '<'. esc_attr($settings['element_title_tag']) .' class="'. esc_attr($class) .'">';
+		echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .' class="'. esc_attr($class) .'">';
 			echo '<div class="inner-block">';
 				echo '<a target="'. esc_attr($open_links_in_new_tab) .'" '.wp_kses_post($pointer_item_class) .' href="'. esc_url( get_the_permalink() ) .'">';
 					if ( 'word_count' === $settings['element_trim_text_by'] ) {
@@ -8713,7 +8724,7 @@ class TMPCODER_Post_Grid extends Widget_Base {
 					}
 				echo '</a>';
 			echo '</div>';
-		echo '</'. esc_attr($settings['element_title_tag']) .'>';
+		echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .'>';
 	}
 
 	// Render Post Content
@@ -9060,7 +9071,17 @@ class TMPCODER_Post_Grid extends Widget_Base {
 					}
 
 					// Lightbox Icon
-					echo '<i class="'. esc_attr( $settings['element_extra_icon']['value'] ) .'"></i>';
+					if( '' != $settings['element_extra_icon'] ) {
+						if (is_array($settings['element_extra_icon']['value'])) {
+							echo '<span class="tmpcoder-grid-extra-icon-left">';
+								echo wp_kses(tmpcoder_render_svg_icon($settings['element_extra_icon']), tmpcoder_wp_kses_allowed_html());
+							echo '</span>';
+						}
+						else
+						{	
+							echo '<i class="'. esc_attr( $settings['element_extra_icon']['value'] ) .'"></i>';
+						}
+					}
 
 					// Text: After
 					if ( 'after' === $settings['element_extra_text_pos'] ) {
@@ -9777,6 +9798,33 @@ class TMPCODER_Post_Grid extends Widget_Base {
 			'download' => $settings['lightbox_popup_download'],
 		];
 
+		$layout_settings['lightbox'] = [
+			'selector' => '.tmpcoder-grid-image-wrap',
+			'iframeMaxWidth' => '60%',
+			'hash' => false,
+			'autoplay' => $settings['lightbox_popup_autoplay'],
+			'pause' => $settings['lightbox_popup_pause'] * 1000,
+			'progressBar' => $settings['lightbox_popup_progressbar'],
+			'counter' => $settings['lightbox_popup_counter'],
+			'controls' => $settings['lightbox_popup_arrows'],
+			'getCaptionFromTitleOrAlt' => $settings['lightbox_popup_captions'],
+			'thumbnail' => $settings['lightbox_popup_thumbnails'],
+			'showThumbByDefault' => $settings['lightbox_popup_thumbnails_default'],
+			'share' => $settings['lightbox_popup_sharing'],
+			'zoom' => $settings['lightbox_popup_zoom'],
+			'fullScreen' => $settings['lightbox_popup_fullscreen'],
+			'download' => $settings['lightbox_popup_download'],
+		];
+
+		$layout_settings['query'] = [
+			'query_source'      => $settings[ 'query_source' ],
+		    'query_selection'  => $settings[ 'query_selection' ],
+			'order_posts' => $settings['order_posts'],
+		    'order_direction' => $settings[ 'order_direction' ],
+		    'query_posts_per_page' => $settings[ 'query_posts_per_page' ],
+		    'query_offset' => $settings[ 'query_offset' ],
+		];
+
 		$this->add_render_attribute( 'grid-settings', [
 			'data-settings' => wp_json_encode( $layout_settings ),
 		] );
@@ -9954,7 +10002,6 @@ class TMPCODER_Post_Grid extends Widget_Base {
 
 		// Grid Wrap
 		echo wp_kses_post('<section class="tmpcoder-grid elementor-clearfix" '. $render_attribute .'>');
-
 		while ( $posts->have_posts() ) : $posts->the_post();
 
 			// Post Class
@@ -9976,10 +10023,15 @@ class TMPCODER_Post_Grid extends Widget_Base {
 			if ( has_post_thumbnail() ) {
 				echo '<div class="tmpcoder-grid-media-wrap'. esc_attr($this->get_image_effect_class( $settings )) .' " data-overlay-link="'. esc_attr( $settings['overlay_post_link'] ) .'">';
 
-					if( 'yes' === $settings['overlay_post_link'] ) {
-						$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
-						echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
-					}
+					// if( 'yes' === $settings['overlay_post_link'] ) {
+					// 	$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+					// 	echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+					// }
+
+					// $post_id = get_the_ID();
+
+					// $video_image = $this->tmpcoder_render_post_thumbnail($settings, $post_id);
+					// echo !empty($video_image) ? wp_kses_post($video_image) : '';
 
 					// Post Thumbnail
 					$this->render_post_thumbnail( $settings, get_the_ID() );
@@ -10035,4 +10087,5 @@ class TMPCODER_Post_Grid extends Widget_Base {
 		// Loop: End
 		endif;
 	}
+
 }

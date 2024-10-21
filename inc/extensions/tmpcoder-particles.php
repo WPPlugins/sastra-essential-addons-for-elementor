@@ -65,12 +65,12 @@ class TMPCODER_Particles {
 			$element->add_control (
 				'which_particle',
 				[
-					'label' => __( 'Select Style', 'plugin-domain' ),
+					'label' => __( 'Select Style', 'sastra-essential-addons-for-elementor' ),
 					'type' => Controls_Manager::SELECT,
 					'default' => 'tmpcoder_particle_json_custom',
 					'options' => [
-						'tmpcoder_particle_json_custom'  => __( 'Custom', 'plugin-domain' ),
-						'pro-pjs' => __( 'Predefined (Pro)', 'plugin-domain' ),
+						'tmpcoder_particle_json_custom'  => __( 'Custom', 'sastra-essential-addons-for-elementor' ),
+						'pro-pjs' => __( 'Predefined (Pro)', 'sastra-essential-addons-for-elementor' ),
 					],
 					'condition' => [
 						'tmpcoder_enable_particles' => 'yes'

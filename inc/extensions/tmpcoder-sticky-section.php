@@ -199,7 +199,7 @@ class TMPCODER_Sticky_Section {
                     'default' => 999,
                     'selectors' => [
 						'{{WRAPPER}}' => 'z-index: {{VALUE}};',
-                        '.tmpcoder-hidden-header' => 'z-index: {{VALUE}} !important;'
+                        '{{WRAPPER}} .tmpcoder-sticky-replace-header-yes + .tmpcoder-hidden-header' => 'z-index: {{VALUE}} !important;'
                     ],
 					'condition' => [
 						'enable_sticky_section' => 'yes'

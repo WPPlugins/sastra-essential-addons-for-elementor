@@ -1967,13 +1967,15 @@
         
         // Slider Columns
         var sliderClass = $scope.attr('class'),
-            sliderColumnsDesktop = sliderClass.match(/tmpcoder-adv-slider-columns-\d/) ? sliderClass.match(/tmpcoder-adv-slider-columns-\d/).join().slice(-1) : 2,
-            sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
-            sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? sliderClass.match(/columns--laptop\d/).join().slice(-1) : 2,
-            sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? sliderClass.match(/columns--tablet\d/).join().slice(-1) : sliderColumnsDesktop,
-            sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
-            sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
-            sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
+
+        sliderColumnsDesktop = sliderClass.match(/tmpcoder-adv-slider-columns-\d/) ? +sliderClass.match(/tmpcoder-adv-slider-columns-\d/).join().slice(-1) : 2,
+                sliderColumnsWideScreen = sliderClass.match(/columns--widescreen\d/) ? +sliderClass.match(/columns--widescreen\d/).join().slice(-1) : sliderColumnsDesktop,
+                sliderColumnsLaptop = sliderClass.match(/columns--laptop\d/) ? +sliderClass.match(/columns--laptop\d/).join().slice(-1) : sliderColumnsDesktop,
+                sliderColumnsTablet = sliderClass.match(/columns--tablet\d/) ? +sliderClass.match(/columns--tablet\d/).join().slice(-1) : 1,
+                sliderColumnsTabletExtra = sliderClass.match(/columns--tablet_extra\d/) ? +sliderClass.match(/columns--tablet_extra\d/).join().slice(-1) : sliderColumnsTablet,
+                sliderColumnsMobileExtra = sliderClass.match(/columns--mobile_extra\d/) ? +sliderClass.match(/columns--mobile_extra\d/).join().slice(-1) : sliderColumnsTablet,
+                sliderColumnsMobile = sliderClass.match(/columns--mobile\d/) ? +sliderClass.match(/columns--mobile\d/).join().slice(-1) : 1,
+
             sliderSlidesToScroll = +(sliderClass.match(/tmpcoder-adv-slides-to-scroll-\d/).join().slice(-1)),
             dataSlideEffect = $advancedSlider.attr('data-slide-effect');
 
@@ -4706,6 +4708,7 @@
             // Click Event
             $scope.find( '.tmpcoder-grid-filters span' ).on( 'click', function() {
                 initialItems = 0;
+
                 var filterClass = $(this).data( 'filter' ),
                     filterWrap = $(this).parent( 'li' ),
                     filterRole = filterWrap.attr( 'data-role' );
@@ -5105,6 +5108,7 @@
             }   
         }
     }
+    
     /* Post Grid Widget Js End */
 
     /* Testimonial Carousel js start */
@@ -7646,6 +7650,32 @@
         elementorFrontend.hooks.addAction("frontend/element_ready/tmpcoder-product-mini-cart.default",
             widgetProductMiniCart);
     })
+
+    jQuery('.tmpcoder-testimonial-prev-arrow').on('click', function(e) {
+        e.stopPropagation();
+        var slide = hasRtl() ? 'slickNext' : 'slickPrev';
+        jQuery(this).parent().parent().find('.tmpcoder-testimonial-carousel').slick(slide);
+
+        console.log(slide);
+    });
+
+    jQuery('.tmpcoder-testimonial-next-arrow').on('click', function(e) {
+        e.stopPropagation();
+        var slide = hasRtl() ? 'slickPrev' : 'slickNext';
+        jQuery(this).parent().parent().find('.tmpcoder-testimonial-carousel').slick(slide);
+    });
+
+    jQuery('.tmpcoder-grid-slider-prev-arrow').on('click', function(e) {
+        e.stopPropagation();
+        var slide = hasRtl() ? 'slickNext' : 'slickPrev';
+        jQuery(this).parent().prev().slick(slide);
+    });
+
+    jQuery('.tmpcoder-grid-slider-next-arrow').on('click', function(e) {
+        e.stopPropagation();
+        var slide = hasRtl() ? 'slickPrev' : 'slickNext';
+        jQuery(this).parent().prev().slick(slide);
+    });
 
 }(jQuery));
 

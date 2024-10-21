@@ -849,7 +849,8 @@ class TMPCODER_Magazine_Grid extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-magazine-grid' => 'grid-row-gap: {{SIZE}}px;',
 				],
-				'separator' => 'after'
+				'separator' => 'after',
+				'frontend_available' => true
 			]
 		);
 
@@ -5204,8 +5205,13 @@ class TMPCODER_Magazine_Grid extends Widget_Base {
 				$play_button = tmpcoder_render_video_magazin_grid($post_id);
 			}
 
-			echo '<div class="tmpcoder-grid-image-wrap" data-src="'. esc_url( $src ) .'" style="background-image: url('. esc_url( $src ) .')">';
+			if( 'yes' === $settings['overlay_post_link'] ) {
+				$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+				echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+			}
+
 			echo !empty($play_button) ? wp_kses_post($play_button) : ''; 
+			echo '<div class="tmpcoder-grid-image-wrap" data-src="'. esc_url( $src ) .'" style="background-image: url('. esc_url( $src ) .')">';
 			echo '</div>';
 		}
 	}
@@ -5233,7 +5239,7 @@ class TMPCODER_Magazine_Grid extends Widget_Base {
 		$class .= ' tmpcoder-pointer-'. $title_pointer;
 		$class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $title_pointer_animation;
 
-		echo '<'. esc_html($settings['element_title_tag']) .' class="'. esc_attr($class) .'">';
+		echo '<'. esc_html( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .' class="'. esc_attr($class) .'">';
 			echo '<div class="inner-block">';
 				echo '<a  target="'. esc_attr($open_links_in_new_tab) .'" '. wp_kses_post($pointer_item_class) .' href="'. esc_url( get_the_permalink() ) .'">';
 				if ( 'word_count' === $settings['element_trim_text_by'] ) {
@@ -5243,7 +5249,7 @@ class TMPCODER_Magazine_Grid extends Widget_Base {
 				}
 				echo '</a>';
 			echo '</div>';
-		echo '</'. esc_html($settings['element_title_tag']) .'>';
+		echo '</'. esc_html( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .'>';
 	}
 
 	// Render Post Content
@@ -5795,11 +5801,6 @@ class TMPCODER_Magazine_Grid extends Widget_Base {
 
 			// Media
 			echo '<div class="tmpcoder-grid-media-wrap" data-overlay-link="'. esc_attr( $settings['overlay_post_link'] ) .'">';
-
-				if( 'yes' === $settings['overlay_post_link'] ) {
-					$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
-					echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
-				}
 
 				// Post Thumbnail
 				$this->render_post_thumbnail( $settings, get_the_ID() );

@@ -118,7 +118,13 @@
   color: #5729d9;
 }
 
-.elementor-control-type-section[class*="elementor-control-tmpcoder_section_"]:after{
+.tmpcoder-pro-upgrade-notice {
+    font-size: 12px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+}
+.elementor-control-type-section[class*="elementor-control-tmpcoder_section_"]:after, .elementor-control-section_tmpcoder_fe:after{
   content: '';
     display: block;
     position: absolute;

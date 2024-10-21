@@ -694,11 +694,8 @@ class TMPCODER_Post_List extends Widget_Base {
 			[
 				'label'     => __( 'Color', 'sastra-essential-addons-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
-				// 'selectors' => [
-				// 	'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item a:hover .tmpcoder-post-list-title' => 'color: {{VALUE}}',
-				// ],
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-post-list-title:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item:hover .tmpcoder-post-list-title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1113,7 +1110,15 @@ class TMPCODER_Post_List extends Widget_Base {
 									echo get_the_post_thumbnail( $post->ID, $settings['post_image_size'], ['class' => $hover_animation ] );
 								elseif ( 'yes' === $settings['list_icon'] && $settings['icon'] ) :
 									echo '<span class="tmpcoder-post-list-icon">';
-									Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] );
+										if (is_array($settings['icon']['value'])) {
+											echo wp_kses(tmpcoder_render_svg_icon($settings['icon']),tmpcoder_wp_kses_allowed_html());
+										}
+										else
+										{
+										 	if ( '' !== $settings['icon']['value'] ) : 
+										 		echo '<i class="'. esc_attr($settings['icon']['value']) .'"></i>';
+											endif;
+										}
 									echo '</span>';
 								endif;
 								?>
@@ -1126,7 +1131,7 @@ class TMPCODER_Post_List extends Widget_Base {
 									if ( 'top' !== $settings['meta_position'] && $title ) {
 										echo wp_kses_post(sprintf(
 											'<%1$s %2$s>%3$s</%1$s>',
-											$this->tmpcoder_escape_tags( $settings['title_tag'], 'h2' ),
+											tmpcoder_validate_html_tag( $settings['title_tag'] ),
 											'class="tmpcoder-post-list-title"',
 											esc_html( $title )
 										));
@@ -1200,7 +1205,7 @@ class TMPCODER_Post_List extends Widget_Base {
 									if ( 'top' === $settings['meta_position'] && $title ) {
 										echo wp_kses_post(sprintf(
 											'<%1$s %2$s>%3$s</%1$s>',
-											$this->tmpcoder_escape_tags( $settings['title_tag'] ),
+											tmpcoder_validate_html_tag( $settings['title_tag'] ),
 											'class="tmpcoder-post-list-title"',
 											esc_html( $title )
 										));

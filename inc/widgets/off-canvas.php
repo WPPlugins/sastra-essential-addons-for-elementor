@@ -712,6 +712,19 @@ class TMPCODER_Offcanvas extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'offcanvas_close_icon_hover_color',
+			[
+				'label' => esc_html__( 'Hover Color', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#eb0000',
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-close-offcanvas:hover' => 'color: {{VALUE}};',
+					'.tmpcoder-offcanvas-wrap-{{ID}} .tmpcoder-close-offcanvas:hover' => 'color: {{VALUE}};'
+				],
+			]
+		);
+
 		$this->add_responsive_control(
 			'offcanvas_close_icon_font_size',
 			[

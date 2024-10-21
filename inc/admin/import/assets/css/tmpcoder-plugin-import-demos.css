@@ -38,10 +38,10 @@
   padding: 0;
 }
 
-img {
+.sastra-addons_page_tmpcoder-import-demo img {
   /*display: block;*/
   max-width: 100%;
-  width: 100%;
+  /*width: 100%;*/
 }
 
 .tmpcoder-import-demo-page > header {

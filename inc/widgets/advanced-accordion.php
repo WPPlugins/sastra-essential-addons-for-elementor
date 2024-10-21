@@ -1340,7 +1340,7 @@ class TMPCODER_Advanced_Accordion extends Widget_Base {
 									$this->render_first_icon($settings, $acc); 
 								endif ; ?>
 
-								<<?php echo esc_html($settings['accordion_title_tag']) ?> class="tmpcoder-acc-title-text"><?php echo esc_html($acc['accordion_title']) ?></<?php echo esc_html($settings['accordion_title_tag']); ?>>
+								<<?php echo esc_html( tmpcoder_validate_html_tag($settings['accordion_title_tag']) ) ?> class="tmpcoder-acc-title-text"><?php echo esc_html($acc['accordion_title']) ?></<?php echo esc_html( tmpcoder_validate_html_tag($settings['accordion_title_tag']) ); ?>>
 							</span>
 							<?php $this->render_second_icon($settings, $acc); ?>
 						</button>

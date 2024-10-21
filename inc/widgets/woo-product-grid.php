@@ -1043,6 +1043,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				'condition' => [
 					'layout_select' => [ 'fitRows', 'masonry', 'list' ],
 				],
+				'frontend_available' => true
 			]
 		);
 
@@ -8936,7 +8937,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 		$class .= ' tmpcoder-pointer-'. $title_pointer;
 		$class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $title_pointer_animation;
 
-		echo '<'. esc_attr($settings['element_title_tag']) .' class="'. esc_attr($class) .'">';
+		echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .' class="'. esc_attr($class) .'">';
 			echo '<div class="inner-block">';
 				echo '<a target="'. esc_attr($open_links_in_new_tab) .'"  '. esc_attr($pointer_item_class) .' href="'. esc_url( get_the_permalink() ) .'">';
 				if ( 'word_count' === $settings['element_trim_text_by'] ) {
@@ -8946,7 +8947,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 				}
 				echo '</a>';
 			echo '</div>';
-		echo '</'. esc_attr($settings['element_title_tag']) .'>';
+		echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .'>';
 	}
 
 	// Render Post Excerpt
@@ -10357,7 +10358,7 @@ class TMPCODER_Woo_Grid extends Widget_Base {
 
 		if ( ('upsell' === $settings['query_selection'] && '' !== $settings['grid_linked_products_heading']) || ('cross-sell' === $settings['query_selection'])  && '' !== $settings['grid_linked_products_heading'] || ('related-product' === $settings['query_selection'])  && '' !== $settings['grid_linked_products_heading']) {
 			echo '<div class="tmpcoder-grid-linked-products-heading">';
-				echo '<'. tag_escape($settings['grid_linked_products_heading_tag']) .'>'. esc_html( $settings['grid_linked_products_heading'] ) .'</'. tag_escape($settings['grid_linked_products_heading_tag']) .'>';
+				echo '<'. tag_escape( tmpcoder_validate_html_tag($settings['grid_linked_products_heading_tag']) ) .'>'. esc_html( $settings['grid_linked_products_heading'] ) .'</'. tag_escape( tmpcoder_validate_html_tag($settings['grid_linked_products_heading_tag']) ).'>';
 			echo '</div>';
 		}
 		

@@ -1850,9 +1850,9 @@ class TMPCODER_Team_Member extends Widget_Base {
 		<div class="tmpcoder-member-content">
 			<?php
 				if ( '' !== $settings['member_name'] && 'below' === $settings['member_name_location'] ) {
-					echo '<'. esc_attr( $settings['member_name_tag'] ) .' class="tmpcoder-member-name">';
+					echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['member_name_tag']) ) .' class="tmpcoder-member-name">';
 						echo wp_kses_post( $settings['member_name'] );
-					echo '</'. esc_attr( $settings['member_name_tag'] ) .'>';
+					echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['member_name_tag']) ) .'>';
 				}
 			?>
 

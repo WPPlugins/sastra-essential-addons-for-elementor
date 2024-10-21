@@ -1611,7 +1611,7 @@ class TMPCODER_Promo_Box extends Widget_Base {
 
 				if ( '' !== $settings['content_title'] ) {
 
-					echo wp_kses_post('<'. esc_attr($settings['content_title_tag']) .' '. $this->get_render_attribute_string( 'title_attribute' ) .'>');
+					echo wp_kses_post('<'. esc_attr( tmpcoder_validate_html_tag($settings['content_title_tag']) ) .' '. $this->get_render_attribute_string( 'title_attribute' ) .'>');
 					if ( 'title' === $settings['content_link_type'] || 'btn-title' === $settings['content_link_type']  ) {
 						echo wp_kses_post('<a '. $this->get_render_attribute_string( 'link_attribute' ).'>');
 					}
@@ -1622,7 +1622,7 @@ class TMPCODER_Promo_Box extends Widget_Base {
 						echo '</a>';
 					}
 
-					echo '</'. esc_attr($settings['content_title_tag']) .'>';
+					echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['content_title_tag']) ) .'>';
 				}
 
 				?>

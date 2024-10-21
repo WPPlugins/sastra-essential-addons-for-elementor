@@ -448,6 +448,81 @@ class TMPCODER_Product_Media extends Widget_Base {
 		// Styles ====================
 		// Section: Navigation -------
 		$this->start_controls_section(
+			'section_style_gallery_main_image',
+			[
+				'label' => esc_html__( 'Main Image', 'sastra-essential-addons-for-elementor' ),
+				'tab' => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'gallery_main_image_border_color',
+			[
+				'label' => esc_html__( 'Border Color', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#E6E8EA',
+				'selectors' => [
+					'{{WRAPPER}} .woocommerce-product-gallery .flex-viewport' => 'border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'gallery_main_image_border_type',
+			[
+				'label' => esc_html__( 'Border Type', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SELECT,
+				'options' => [
+					'none' => esc_html__( 'None', 'sastra-essential-addons-for-elementor' ),
+					'solid' => esc_html__( 'Solid', 'sastra-essential-addons-for-elementor' ),
+					'double' => esc_html__( 'Double', 'sastra-essential-addons-for-elementor' ),
+					'dotted' => esc_html__( 'Dotted', 'sastra-essential-addons-for-elementor' ),
+					'dashed' => esc_html__( 'Dashed', 'sastra-essential-addons-for-elementor' ),
+					'groove' => esc_html__( 'Groove', 'sastra-essential-addons-for-elementor' ),
+				],
+				'default' => 'none',
+				'selectors' => [
+					'{{WRAPPER}} .woocommerce-product-gallery .flex-viewport' => 'border-style: {{VALUE}};',
+				],
+                'frontend_available' => true,
+			]
+		);
+
+		$this->add_control(
+			'gallery_main_image_border_width',
+			[
+				'label' => esc_html__( 'Border Width', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'default' => [
+					'top' => 2,
+					'right' => 2,
+					'bottom' => 2,
+					'left' => 2,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .woocommerce-product-gallery .flex-viewport' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'gallery_main_image_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .woocommerce-product-gallery .flex-viewport' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section(); // End Controls Section
+
+		// Styles ====================
+		// Section: Navigation -------
+		$this->start_controls_section(
 			'section_style_gallery_arrows_nav',
 			[
 				'label' => esc_html__( 'Main Image Arrows', 'sastra-essential-addons-for-elementor' ),
@@ -1554,3 +1629,5 @@ class TMPCODER_Product_Media extends Widget_Base {
 	}
 	
 }
+
+

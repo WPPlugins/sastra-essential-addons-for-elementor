@@ -3,10 +3,10 @@
  * Plugin Name: Sastra Addons for Elementor
  * Plugin URI: https://sastraessentialaddons.com
  * Description: Sastra Addons for Elementor is all in one solution for complete starter sites, single page templates, blocks & images. This plugin offers additional features needed by our theme.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: TemplatesCoder
  * Author URI:  https://templatescoder.com/
- * Elementor tested up to: 3.21.0
+ * Elementor tested up to: 3.24.3
  * Text Domain: sastra-essential-addons-for-elementor
  * License: GPLv3
  *
@@ -22,7 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 $theme = (is_object(wp_get_theme()->parent())) ? wp_get_theme()->parent() : wp_get_theme();
 
 if ( ! defined( 'TMPCODER_PLUGIN_VER' ) ) {
-	define( 'TMPCODER_PLUGIN_VER', '1.0.5' );
+	if( !function_exists('get_plugin_data') ){
+        require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+    }
+	$plugin_data = get_plugin_data( __FILE__ );
+	define( 'TMPCODER_PLUGIN_VER', trim($plugin_data['Version']) );
 }
 
 if ( ! defined( 'TMPCODER_PLUGIN_NAME' ) ) {

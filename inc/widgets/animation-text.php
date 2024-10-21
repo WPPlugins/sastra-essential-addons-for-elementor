@@ -846,7 +846,7 @@ class TMPCODER_Advanced_Text extends Widget_Base {
 		// Get Settings
 		$settings = $this->get_settings();	?>
 
-		<<?php echo esc_attr( $settings['text_tag'] ); ?> class="tmpcoder-advanced-text">
+		<<?php echo esc_attr( tmpcoder_validate_html_tag($settings['text_tag']) ); ?> class="tmpcoder-advanced-text">
 
 			<?php
 
@@ -894,7 +894,7 @@ class TMPCODER_Advanced_Text extends Widget_Base {
 
 			?>
 		
-		</<?php echo esc_attr( $settings['text_tag'] ); ?>>
+		</<?php echo esc_attr( tmpcoder_validate_html_tag($settings['text_tag']) ); ?>>
 		
 		<?php
 

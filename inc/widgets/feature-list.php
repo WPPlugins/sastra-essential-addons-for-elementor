@@ -373,7 +373,7 @@ class TMPCODER_Feature_List extends Widget_Base {
 		$repeater->add_control(
 			'list_image',
 			[
-				'label' => esc_html__( 'Choose Image', 'plugin-name' ),
+				'label' => esc_html__( 'Choose Image', 'sastra-essential-addons-for-elementor' ),
 				'type' => \Elementor\Controls_Manager::MEDIA,
 				'skin' => 'inline',
 				'dynamic' => [
@@ -656,6 +656,28 @@ class TMPCODER_Feature_List extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'feature_list_icon_vertical_offset',
+			[
+				'label' => esc_html__( 'Adjust Vertical Position', 'sastra-essential-addons-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'custom' ],
+				'range' => [
+					'px' => [
+						'min' => -20,
+						'max' => 20,
+					],
+					'em' => [
+						'min' => -2,
+						'max' => 2,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tmpcoder-feature-list-icon-wrap' => 'top: {{SIZE}}{{UNIT}}; position: relative;',
+				],
+			]
+		);
+
 		$this->add_control(
 			'feature_list_icon_wrapper_border_type',
 			[
@@ -929,9 +951,9 @@ class TMPCODER_Feature_List extends Widget_Base {
                             echo '</div>';
                             echo '<div class="tmpcoder-feature-list-content-wrap">';
 								if ( empty($item['list_title_url']) ) {
-									echo '<'. esc_attr($settings['feature_list_title_tag']) .' class="tmpcoder-feature-list-title">'. wp_kses_post($item['list_title']) .'</'. esc_attr($settings['feature_list_title_tag']) .'>';
+									echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['feature_list_title_tag']) ) .' class="tmpcoder-feature-list-title">'. wp_kses_post($item['list_title']) .'</'. esc_attr( tmpcoder_validate_html_tag($settings['feature_list_title_tag']) ) .'>';
 								} else {
-									echo wp_kses_post('<'. esc_attr($settings['feature_list_title_tag']) .' class="tmpcoder-feature-list-title"><a class="tmpcoder-feature-list-url" '. $this->get_render_attribute_string( 'list_title_url'. esc_attr($count_items) ) .'>'. wp_kses_post($item['list_title']) .'</a></'. esc_attr($settings['feature_list_title_tag']) .'>');
+									echo wp_kses_post('<'. tmpcoder_validate_html_tag($settings['feature_list_title_tag']) .' class="tmpcoder-feature-list-title"><a class="tmpcoder-feature-list-url" '. $this->get_render_attribute_string( 'list_title_url'. esc_attr($count_items) ) .'>'. wp_kses_post($item['list_title']) .'</a></'. tmpcoder_validate_html_tag($settings['feature_list_title_tag']) .'>') ;
 								}
                                 echo '<p class="tmpcoder-feature-list-description">'. wp_kses_post($item['list_content']) .'</p>';
                             echo '</div>';

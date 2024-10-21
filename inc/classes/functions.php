@@ -1,6 +1,7 @@
 <?php
 
 use Elementor\Utils;
+use Elementor\Group_Control_Image_Size;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
@@ -1457,6 +1458,7 @@ if (!function_exists('tmpcoder_get_extension_modules')) {
 			'Custom Css' => ['tmpcoder-custom-css','custom-css.svg', '','custom-css'],
 			'Sticky Section' => ['tmpcoder-sticky-section','sticky-section.svg','', 'sticky-section'],
 			'Advanced Sticky Section (Pro)' => ['tmpcoder-advanced-sticky-section-pro','sticky-section.svg', 'pro'],
+			'Floating Effects' => ['tmpcoder-floating-effects','floating-effects.svg', '','floating-effects'],
 		];
 	}
 }
@@ -1880,6 +1882,39 @@ if ( !function_exists('tmpcoder_wp_kses_allowed_html') ){
     }
 }
 
+/**
+ * Validate an HTML tag against a safe allowed list.
+ *
+ * @param string $tag
+ *
+ * @return string
+ */
+if ( !function_exists('tmpcoder_validate_html_tag') ){
+
+	function tmpcoder_validate_html_tag ( $tag ) {
+		$allowed_html_wrapper_tags= [
+			'article',
+			'aside',
+			'div',
+			'footer',
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'header',
+			'main',
+			'nav',
+			'p',
+			'section',
+			'span',
+		];
+
+	    return in_array( strtolower( $tag ), $allowed_html_wrapper_tags ) ? $tag : 'div';
+    }
+}
+
 function tmpcoder_script_suffix() {
   // $dir = is_rtl() ? '-rtl' : '';
   return defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
@@ -1977,7 +2012,7 @@ function tmpcoder_add_global_option($data){
                         </h4>
                     </div>
                     <p class="submit">
-                        <button class="button tmpcoder-options-button tmpcoder-template-conditions set-global-fonts-btn" type="button"><?php esc_html_e('Set Global Fonts'); ?></button>
+                        <button class="button tmpcoder-options-button tmpcoder-template-conditions set-global-fonts-btn" type="button"><?php esc_html_e('Set Global Fonts', 'sastra-essential-addons-for-elementor'); ?></button>
                     </p>
                 </div>
                 <?php if (!tmpcoder_is_availble()) { ?>	

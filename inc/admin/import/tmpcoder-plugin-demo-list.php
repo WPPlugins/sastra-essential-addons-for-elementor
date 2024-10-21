@@ -30,7 +30,7 @@ function tmpcoder_import_demo_list(){
                 <div class="tmpcoder-import-demo-logo">
                     <div class="import-header-logo"><img src="<?php echo esc_url(TMPCODER_ADDONS_ASSETS_URL .'images/logo.png'); ?>">
                     </div>
-                    <h1><?php esc_html_e('Prebuilt Websites'); ?></h1>
+                    <h1><?php esc_html_e('Prebuilt Websites', 'sastra-essential-addons-for-elementor'); ?></h1>
                 </div>
             </div>
 
@@ -79,6 +79,7 @@ function tmpcoder_import_demo_list(){
                 $required_plugins = (array) $value['require-plugins-list'];
                 $plugin_list = [];
                 $is_price = isset($value['is_pro']) && $value['is_pro'] ? 'pro' : 'free';
+                $is_upgrade_pro = isset($value['is_upgrade_pro']) && $value['is_upgrade_pro'] ? 'pro' : 'free';
 
                 if ($required_plugins) {
                     if (isset($required_plugins['contact-form-7'])) {
@@ -116,7 +117,7 @@ function tmpcoder_import_demo_list(){
                             }
                             else
                             {
-                                if ($is_price == 'pro') { ?>
+                                if ($is_upgrade_pro == 'pro') { ?>
                                     <a href="<?php echo esc_url(TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-import-demo'); ?>" class="button button-primary upgrade-btn" target="_blank" > <?php echo esc_html('Upgrade to PRO', 'sastra-essential-addons-for-elementor') ?></a>
                                 <?php }
                                 else

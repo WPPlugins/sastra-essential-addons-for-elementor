@@ -120,7 +120,7 @@ class TMPCODER_Flip_Carousel extends Widget_Base {
 		$repeater->add_control(
 			'slide_link',
 			[
-				'label' => __( 'Link', 'plugin-domain' ),
+				'label' => __( 'Link', 'sastra-essential-addons-for-elementor' ),
 				'type' => Controls_Manager::URL,
 				'dynamic' => [
 					'active' => true,

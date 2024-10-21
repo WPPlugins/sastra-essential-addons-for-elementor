@@ -77,7 +77,7 @@ class TMPCODER_Check_Product {
 			$wishlist = $this->get_wishlist_from_cookie();
             
 		}
-        print_r($wishlist);
+        wp_json_encode($wishlist);
         wp_send_json(in_array( intval($_POST['product_id']), $wishlist ));
         wp_die();
     }

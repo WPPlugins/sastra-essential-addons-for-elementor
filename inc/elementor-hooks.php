@@ -70,8 +70,9 @@ if ( !class_exists('TMPCODER_Elementor_Hooks') ){
         public function tmpcoder_print_contents_before(){
             $is_preview_mode = \Elementor\Plugin::$instance->preview->is_preview_mode();
 
-            if ( $this->tmpcoder_layout_conditions() && ! $is_preview_mode ){
-                echo '<div style="display:none">';
+            if ( $this->tmpcoder_layout_conditions() && ! $is_preview_mode ){  
+                $default_layout_class = 'tmpcoder-default-layout-hide';
+                echo '<div class="' . esc_attr( $default_layout_class ) . '" style="display:none">';
             }
         }
 
@@ -219,3 +220,37 @@ if ( 'on' === get_option('tmpcoder-sticky-section', 'on') ) {
 
 // Templates Library
 require TMPCODER_PLUGIN_DIR . 'inc/admin/includes/tmpcoder-templates-library.php';
+
+// Floating Effects
+if ( 'on' === get_option('tmpcoder-floating-effects', 'on') ) {
+    require TMPCODER_PLUGIN_DIR.'inc/extensions/tmpcoder-floating-effects.php';
+    add_action( 'elementor/frontend/after_register_scripts', 'tmpcoder_register_floating_effects_scripts' );
+}
+
+function tmpcoder_register_floating_effects_scripts(){
+
+    wp_register_script(
+        'tmpcoder-anime',
+        TMPCODER_PLUGIN_URI . 'assets/js/lib/floating-effects/anime' . tmpcoder_script_suffix() . '.js',
+        array( 'jquery' ),
+        tmpcoder_get_plugin_version(),
+        true
+    );
+
+    wp_register_script(
+        'tmpcoder-feffects',
+        TMPCODER_PLUGIN_URI . 'assets/js/lib/floating-effects/floating-effects' . tmpcoder_script_suffix() . '.js',
+        array( 'jquery' ),
+        tmpcoder_get_plugin_version(),
+        true
+    );
+
+    wp_localize_script(
+        'tmpcoder-feffects',
+        'TmpcoderFESettings',
+        array(
+            'papro_installed' => true,
+        )
+    );
+}
+

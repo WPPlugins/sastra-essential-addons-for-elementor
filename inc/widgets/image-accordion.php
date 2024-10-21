@@ -2173,13 +2173,13 @@ class TMPCODER_Image_Accordion extends Widget_Base {
 	public function render_repeater_title( $settings, $class, $item ) {
 
 		if (!empty($item['accordion_item_title'])) :
-		echo wp_kses_post('<'. $settings['element_title_tag'] .' class="'. esc_attr($class) .'">');
+		echo wp_kses_post('<'. tmpcoder_validate_html_tag($settings['element_title_tag']) .' class="'. esc_attr($class) .'">');
 			echo '<div class="inner-block">';
 				echo '<a class="tmpcoder-pointer-item">';
 					echo esc_html($item['accordion_item_title']);
 				echo '</a>';
 			echo '</div>';
-		echo wp_kses_post('</'. $settings['element_title_tag'] .'>');
+		echo wp_kses_post('</'. tmpcoder_validate_html_tag($settings['element_title_tag']) .'>');
 		endif;
 	}
 

@@ -347,7 +347,7 @@ if ( !class_exists('TemplatesWidgetRegister') ){
 
             wp_enqueue_style(
               'animations',
-              ELEMENTOR_ASSETS_URL . 'lib/animations/animations.min.css',
+              ELEMENTOR_ASSETS_URL . 'lib/animations/animations.min.css',   
               false,
               tmpcoder_get_plugin_version()
             );

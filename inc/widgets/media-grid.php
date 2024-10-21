@@ -787,6 +787,7 @@ class TMPCODER_Media_Grid extends Widget_Base {
 				'condition' => [
 					'layout_select' => [ 'fitRows', 'masonry', 'list' ],
 				],
+				'frontend_available' => true
 			]
 		);
 
@@ -6601,13 +6602,13 @@ class TMPCODER_Media_Grid extends Widget_Base {
 		$class .= ' tmpcoder-pointer-'. $title_pointer;
 		$class .= ' tmpcoder-pointer-line-fx tmpcoder-pointer-fx-'. $title_pointer_animation;
 
-		echo '<'. esc_attr($settings['element_title_tag']) .' class="'. esc_attr($class) .'">';
+		echo '<'. esc_attr( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .' class="'. esc_attr($class) .'">';
 			echo '<div class="inner-block">';
 				echo '<a '. wp_kses_post($pointer_item_class) .' href="'. esc_url( get_the_permalink() ) .'">';
 					echo esc_html(wp_trim_words( get_the_title(), $settings['element_word_count'] ));
 				echo '</a>';
 			echo '</div>';
-		echo '</'. esc_attr($settings['element_title_tag']) .'>';
+		echo '</'. esc_attr( tmpcoder_validate_html_tag($settings['element_title_tag']) ) .'>';
 	}
 
 	// Render Post Excerpt
@@ -7582,9 +7583,12 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			// Media
 			echo '<div class="tmpcoder-grid-media-wrap'. esc_attr($this->get_image_effect_class( $settings )) .' ">';
 
-				if( 'yes' === $settings['overlay_post_link'] ) {
-					$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
-					echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+				if (isset($settings['overlay_post_link'])) {
+					
+					if( 'yes' === $settings['overlay_post_link'] ) {
+						$open_links_in_new_tab = 'yes' === $this->get_settings()['open_links_in_new_tab'] ? '_blank' : '_self';
+						echo '<a target="'. esc_attr($open_links_in_new_tab) .'" class="tmpcoder-grid-media-link" href="'. esc_url( get_the_permalink( get_the_ID() ) ) .'"></a>';
+					}
 				}
 
 				// Post Thumbnail
