@@ -1,7 +1,7 @@
 === Sastra Essential Addons for Elementor - Free Elementor Addons, Widgets and Templates ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor, elementor addons, elementor templates, elementor widgets, elements, widgets for elementor, elementor woocommerce builder, theme builder, header footer builder, elementor mega menu, elementor post grid, elementor product grid, addons for elementor
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 Requires at least: 5.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -353,3 +353,7 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 * Fixed: Hover transition duration of post list icon not set in Recent Post list Widget
 * Improved: Optimized the demo import process for download plugins as per demo requirement
 
+= v1.0.8 - 2024-11-15 =
+
+* Fixed: Feature image not upload in post media
+* Added: Admin notice when plugin network activate in multisite

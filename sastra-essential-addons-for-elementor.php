@@ -3,7 +3,7 @@
  * Plugin Name: Sastra Addons for Elementor
  * Plugin URI: https://sastraessentialaddons.com
  * Description: Sastra Addons for Elementor is all in one solution for complete starter sites, single page templates, blocks & images. This plugin offers additional features needed by our theme.
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: TemplatesCoder
  * Author URI:  https://templatescoder.com/
  * Elementor tested up to: 3.25.4
@@ -117,9 +117,14 @@ if ( ! defined( 'TMPCODER_PLUGIN_KEY' ) ) {
     define( 'TMPCODER_PLUGIN_KEY', 'sastra_addons');
 }
 
-// echo class_exists('Elementor\Plugin') ? 'class_exists' : 'class_not_exists';
 
-// require_once (TMPCODER_PLUGIN_DIR . 'inc/admin-hooks.php');
+/*
+Admin Hooks
+- import-demo tabs
+- style and javascript
+*/
+
+require_once TMPCODER_PLUGIN_DIR . 'inc/admin-hooks.php';
 
 /**
  * Sastra Addons for Elementor Setup
@@ -145,7 +150,7 @@ add_action('init',function(){
 		
 		require_once (TMPCODER_PLUGIN_DIR . 'inc/elementor-widgets.php');
 		require_once (TMPCODER_PLUGIN_DIR . 'inc/elementor-hooks.php');
-		require_once (TMPCODER_PLUGIN_DIR . 'inc/modules/ajax-search.php');	
+		require_once (TMPCODER_PLUGIN_DIR . 'inc/modules/ajax-search.php');
 
 	    /* Elementor Custom Controls */
 
@@ -274,14 +279,6 @@ function tmpcoder_addons_load_plugin() {
 		add_action( 'admin_notices', 'tmpcoder_addon_fail_load_out_of_date' );
 		return;
 	}
-
-	/*
-	Admin Hooks
-	- import-demo tabs
-	- style and javascript
-	*/
-
-	require TMPCODER_PLUGIN_DIR.'inc/admin-hooks.php';
 
 	require TMPCODER_PLUGIN_DIR.'inc/admin/notice/notice.php';
 }
@@ -420,3 +417,20 @@ function tmpcoder_sastra_elementor_addon_activation_time() {//TODO: Try to locat
 
 // hook already exists with template kits notice
 register_deactivation_hook( __FILE__, 'tmpcoder_sastra_elementor_addon_activation_time' );
+
+if (is_multisite() && is_plugin_active_for_network(plugin_basename(__FILE__))) {
+    
+    add_action('admin_notices', 'tmpcoder_sastra_network_activation_notice');
+    add_action('network_admin_notices', 'tmpcoder_sastra_network_activation_notice');
+    
+    function tmpcoder_sastra_network_activation_notice() {
+        ?>
+        <div class="notice notice-error is-dismissible">
+            <p><?php echo sprintf(
+            	/* translators: 1: Plugin Name. */
+            	esc_html__('%s should not be network activated. Please deactivate it from the network and activate it per site.','sastra-essential-addons-for-elementor'), esc_html(TMPCODER_PLUGIN_NAME)); ?>
+        	</p>
+        </div>
+        <?php
+    }
+}

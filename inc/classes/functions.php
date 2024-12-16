@@ -1378,11 +1378,11 @@ if (!function_exists('tmpcoder_get_theme_builder_modules')) {
 			'Post Title' => ['post-title', '', 'post-title', 'new','post-title.php','TMPCODER_Post_Title','post-title.svg'],
 			'Post Thumbnail' => ['post-thumbnail', '', 'post-thumbnail', 'new','post-thumbnail.php','TMPCODER_Post_Thumbnail','post-thumbnail.svg'],
 			'Post Content' => ['post-content', '', 'post-content', 'new','post-content.php','TMPCODER_Post_Content','post-content.svg'],
-			'Post Meta' => ['post-info', '', '', 'new','post-info.php','TMPCODER_Post_Info','post-meta.svg'],
+			'Post Meta' => ['post-info', '', 'post-meta', 'new','post-info.php','TMPCODER_Post_Info','post-meta.svg'],
 			'Post Navigation' => ['post-navigation', '', 'post-navigation', 'new','post-navigation.php','TMPCODER_Post_Navigation','post-navigation.svg'],
 			'Post Comments' => ['post-comments', '', 'post-comments', 'new','post-comments.php','TMPCODER_Post_Comments','post-comments.svg'],
 			'Author Box' => ['author-box', '', 'author-box', 'new','author-box.php','TMPCODER_Author_Box','author-box.svg'],
-			'Post Excerpt' => ['post-excerpt', '', '', 'new','post-excerpt.php','TMPCODER_Post_Excerpt','post-content.svg'],
+			'Post Excerpt' => ['post-excerpt', '', 'post-excerpt', 'new','post-excerpt.php','TMPCODER_Post_Excerpt','post-content.svg'],
 		];
 	}
 }
@@ -1436,7 +1436,7 @@ if (!function_exists('tmpcoder_get_registered_modules')) {
 			'Page List' => ['page-list', 'page-list', 'page-list', 'new', 'page-list.php','TMPCODER_Page_List','page-list.svg'],
 			'Reading Progress Bar' => ['reading-progress-bar', 'reading-progress-bar-widget', 'reading-progress-bar', 'new','reading-progress-bar.php','TMPCODER_Reading_Progress_Bar','reading-progress-bar.svg'],
 			'Breadcrumb' => ['Breadcrumb', '', 'breadcrumb', 'new','breadcrumb.php','TMPCODER_Breadcrumb','breadcrumb.svg'],
-			'Archive List' => ['archive-list', '', '', 'new','archive-list.php','TMPCODER_Archive_List','page-list.svg'],
+			'Archive List' => ['archive-list', '', 'archive-list', 'new','archive-list.php','TMPCODER_Archive_List','page-list.svg'],
             'Recent Post List' => ['recent-post-list', '', 'recent-post-list', 'new','recent-post-list.php','TMPCODER_Post_List','page-list.svg'],
 		];
 	}
@@ -1457,7 +1457,7 @@ if (!function_exists('tmpcoder_get_extension_modules')) {
 			'Parallax Multi Layer' => ['tmpcoder-parallax-multi-layer','parallax-multi-layer.svg', '', 'parallax-multi-layer'],
 			'Custom Css' => ['tmpcoder-custom-css','custom-css.svg', '','custom-css'],
 			'Sticky Section' => ['tmpcoder-sticky-section','sticky-section.svg','', 'sticky-section'],
-			'Advanced Sticky Section (Pro)' => ['tmpcoder-advanced-sticky-section-pro','sticky-section.svg', 'pro'],
+			'Advanced Sticky Section (Pro)' => ['tmpcoder-advanced-sticky-section-pro','sticky-section.svg', 'pro', 'sticky-section'],
 			'Floating Effects' => ['tmpcoder-floating-effects','floating-effects.svg', '','floating-effects'],
 			'Scroll Effects' => ['tmpcoder-scroll-effects-pro','scroll-effects.svg', 'pro','scroll-effects'],
 		];
@@ -2194,25 +2194,4 @@ if (!function_exists('tmpcoder_get_plugin_info_by_slug')) {
 	    }
 	    return null; // Return null if not found
 	}
-}
-
-function tmpcoder_real_mime_types_5_1_0( $defaults, $file, $filename, $mimes, $real_mime ) {
-    return tmpcoder_real_mimes( $defaults, $filename );
-}
-
-function tmpcoder_real_mime_types( $defaults, $file, $filename, $mimes ) {
-    return tmpcoder_real_mimes( $defaults, $filename );
-}
-
-function tmpcoder_real_mimes( $defaults, $filename ) {
-    
-    $defaults['ext']  = 'xml';
-    $defaults['type'] = 'text/xml';
-    return $defaults;
-}
-
-if ( version_compare( get_bloginfo( 'version' ), '5.1.0', '>=' ) ) {
-    add_filter( 'wp_check_filetype_and_ext', 'tmpcoder_real_mime_types_5_1_0', 10, 5, 99 );
-} else {
-    add_filter( 'wp_check_filetype_and_ext', 'tmpcoder_real_mime_types', 10, 4 );
 }
