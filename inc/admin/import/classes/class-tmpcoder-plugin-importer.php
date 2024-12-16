@@ -61,6 +61,7 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 			
 			add_action( 'wp_ajax_tmpcoder-plugin-import-prepare-xml', array( $this, 'prepare_xml_data' ) );
 			add_action( 'wp_ajax_tmpcoder-plugin-import-redux-options', array( $this, 'import_redux_options' ) );
+			add_action( 'wp_ajax_tmpcoder-plugin-import-revslider-data', array( $this, 'import_revslider_data' ) );
 			add_action( 'wp_ajax_tmpcoder-plugin-import-elementor-options', array( $this, 'import_elementor_options' ) );
 			add_action( 'wp_ajax_tmpcoder-plugin-import-widgets', array( $this, 'import_widgets' ) );
 			add_action( 'init', array( $this, 'load_importer' ) );
@@ -71,6 +72,7 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 			add_action( 'wp_ajax_tmpcoder_activate_required_theme', array( $this, 'tmpcoder_activate_required_theme') );
 			add_action( 'wp_ajax_tmpcoder_fix_plugin_compatibility', array( $this, 'tmpcoder_fix_plugin_compatibility') );
 			add_action( 'wp_ajax_tmpcoder_get_prebuilt_demos', array( $this, 'tmpcoder_get_prebuilt_demos') );
+			add_action( 'wp_ajax_tmpcoder_download_revslider_plugin', array( $this, 'tmpcoder_download_revslider_plugin') );
 		}
 
 		function tmpcoder_get_prebuilt_demos(){
@@ -120,6 +122,26 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		      exit; // Get out of here, the nonce is rotten!
 		    }
 
+			$add_plugins = [];
+
+		    if (isset($_POST['requiredPlugins'])) {
+		    	// Sanitize each element of the plugins array
+        		$plugins = array_map('sanitize_text_field',wp_unslash($_POST['requiredPlugins']));
+
+        		if ($plugins) {
+        			
+        			foreach ($plugins as $slug => $value) {
+
+						$plugin_info = tmpcoder_get_plugin_info_by_slug($slug);        
+						if (isset($plugin_info['folder']) && isset($plugin_info['file'])) {
+							
+							$plugin_path = $plugin_info['folder'].'/'.$plugin_info['file'];					
+							$add_plugins[] = $plugin_path;
+						}
+        			}
+        		}
+		    }
+
 		    // Get currently active plugins
 		    $active_plugins = (array) get_option( 'active_plugins', array() );
 		    $active_plugins = array_values($active_plugins);
@@ -139,10 +161,12 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		        'wp-reset/wp-reset.php'
 		    ];
 
+		    $required_plugins = array_merge($required_plugins,$add_plugins);
+
 		    // Deactivate Extra Import Plugins
 		    foreach ( $active_plugins as $key => $value ) {
 		        if ( ! in_array($value, $required_plugins) ) {
-		            $active_key = array_search($value, $active_plugins);;
+		            $active_key = array_search($value, $active_plugins);
 		            unset($active_plugins[$active_key]);
 		        }
 		    }
@@ -175,6 +199,74 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 	        switch_theme( 'sastrawp' );
 	        set_transient( 'sastra_activation_notice', true );
 		}
+		
+		public function tmpcoder_download_revslider_plugin()
+		{
+			if (!tmpcoder_is_availble()) {
+				wp_send_json_error(__('Something went wrong','sastra-essential-addons-for-elementor'));
+			}
+
+			if (!isset($_POST['_ajax_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])), 'sastra-addons') || !current_user_can( 'manage_options' ) ) {
+		      exit; // Get out of here, the nonce is rotten!
+		    }
+
+		    $plugin = ( isset( $_REQUEST['plugin'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['plugin'] ) ) : '';
+
+	        $registration  = new \TMPCODER\Admin\TMPCODER_Registration();
+			$purchase_code = $registration->get_purchase_code();
+
+	        $req_params = array(
+	            'action'        => 'download_revslider_plugin',
+	            'plugin'        => $plugin,
+	            'plugin_version'=> '',
+	            'code'      	=> $purchase_code,
+	            'theme_name'    => get_option('stylesheet'),
+	        );  
+
+	        $zip_request = add_query_arg($req_params, TMPCODER_UPDATES_URL);
+	        
+	        $zip_response = wp_remote_get($zip_request,['user-agent' => 'templatescoder-user-agent']);
+
+	        if (is_wp_error($zip_response)) {
+				wp_send_json_error($zip_response->get_error_message());	
+	        }
+	        else
+	        {
+		        if ($zip_response['response']['code'] == 200) {
+		        
+	        		$zip = isset($zip_response['body']) ? json_decode($zip_response['body']) : '';		
+	        		
+	        		if ($zip->source) {
+
+	        			$unzip = $this->tmpcoder_install_plugin_from_zip_url($zip->source);
+	        			if ($unzip == true) {
+	        				wp_send_json_success($unzip);	
+	        			}
+	        		}
+		        }
+	        }
+	    }
+
+	    public function tmpcoder_install_plugin_from_zip_url($zip_url) {
+		    // Download the zip file
+		    $zip_file = download_url($zip_url);
+
+		    if (is_wp_error($zip_file)) {
+		        return $zip_file; // Handle errors if download failed
+		    }
+
+		    // Unzip the downloaded file in the plugins directory
+		    $result = unzip_file($zip_file, WP_PLUGIN_DIR);
+
+		    // Delete the zip file after extraction
+		    wp_delete_file($zip_file);
+
+		    if (is_wp_error($result)) {
+		        return $result; // Handle errors if extraction failed
+		    }
+
+		    return true;
+		}
 
 		/**
 		** Activate Required Plugins
@@ -185,24 +277,22 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 		      exit; // Get out of here, the nonce is rotten!
 		    }
 
-		    if ( isset($_POST['plugin']) ) {
-		        if ( 'contact-form-7' == $_POST['plugin'] ) {
-		            if ( !is_plugin_active( 'contact-form-7/wp-contact-form-7.php' ) ) {
-		                activate_plugin( 'contact-form-7/wp-contact-form-7.php' );
-		            }
-		        } elseif ( 'woocommerce' == $_POST['plugin'] ) {
-		            if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-		                activate_plugin( 'woocommerce/woocommerce.php' );
-		            }
-		        } elseif ( 'redux-framework' == $_POST['plugin'] ) {
-		            if ( !is_plugin_active( 'redux-framework/redux-framework.php' ) ) {
-		                activate_plugin( 'redux-framework/redux-framework.php' );
-		            }
-		        } elseif ( 'advanced-custom-fields' == $_POST['plugin'] ) {
-		            if ( !is_plugin_active( 'advanced-custom-fields/acf.php' ) ) {
-		                activate_plugin( 'advanced-custom-fields/acf.php' );
-		            }
-		        }
+		    $plugin_slug = isset($_POST['plugin']) ? sanitize_text_field(wp_unslash($_POST['plugin'])) : '';
+
+		    if ( $plugin_slug ) {
+	            if ( !tmpcoder_is_plugin_active_by_slug($plugin_slug) ) {
+
+	                // Get all installed plugins
+				    $all_plugins = get_plugins();
+
+				    // Loop through plugins to find the one matching the slug
+				    foreach ($all_plugins as $path => $details) {
+				        // Check if the slug matches the beginning of the plugin path
+				        if (strpos($path, $plugin_slug.'/') === 0 || strpos($path, $plugin_slug.'.php') === 0) {
+				            activate_plugin($path);
+				        }
+				    }
+	            }
 		    }
 		}
 
@@ -461,6 +551,66 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 						wp_send_json_error( __( 'Site options are empty!', 'sastra-essential-addons-for-elementor' ) );
 					}
 				}
+			}
+		}
+
+		/**
+		 * Import Revolution slider data
+	 	 */
+
+		public function import_revslider_data(){
+
+			// Verify Nonce.
+			check_ajax_referer( 'sastra-addons', '_ajax_nonce' );
+
+			if ( ! current_user_can( 'customize' ) ) {
+				wp_send_json_error( __( 'You are not allowed to perform this action', 'sastra-essential-addons-for-elementor' ) );
+			}
+
+			// Revolution slider plugin is not active!
+
+			if ( ! class_exists( 'RevSliderSliderImport' ) ) {
+				wp_send_json_error( __( 'The Revolution slider plugin is not activated, so the Revolution slider import was skipped!', 'sastra-essential-addons-for-elementor' ) );
+			}
+
+			$revslider_file_url = ( isset( $_REQUEST['revslider_file_url'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['revslider_file_url'] ) ) : '';
+
+			if ( ! tmpcoder_is_valid_url( $revslider_file_url ) ) {
+				/* Translators: %s is File URL. */
+				wp_send_json_error( sprintf( __( 'Invalid Request URL - %s', 'sastra-essential-addons-for-elementor' ), $revslider_file_url ) );
+			}
+
+			$overrides = array(
+				'wp_handle_sideload' => 'upload',
+			);
+
+			// Download revslider file .
+			$revslider_file = TMPCODER_Helper::download_file( $revslider_file_url, $overrides );
+
+			if ($revslider_file['success']) {
+				
+				$revslider_file_path = $revslider_file['data']['file'];
+				$slider = new RevSliderSliderImport();
+
+				ob_start();
+				$result = $slider->import_slider( true, $revslider_file_path );
+				ob_clean();
+				ob_end_clean();
+
+				if ( true === $result['success'] ) {
+					wp_send_json_success();
+				}
+				else { /* translators: %s - the name of the Redux option. */
+					
+					// Write error to log file.
+					TMPCODER_Importer_Log::add('The Revolution Slider data was not found in this WP site, so it was not imported!');
+
+					wp_send_json_error( __( 'The Revolution Slider data was not found in this WP site, so it was not imported!', 'sastra-essential-addons-for-elementor' ) );
+				}
+			}
+			else
+			{
+				wp_send_json_error($revslider_file);
 			}
 		}
 

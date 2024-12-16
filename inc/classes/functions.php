@@ -1459,6 +1459,7 @@ if (!function_exists('tmpcoder_get_extension_modules')) {
 			'Sticky Section' => ['tmpcoder-sticky-section','sticky-section.svg','', 'sticky-section'],
 			'Advanced Sticky Section (Pro)' => ['tmpcoder-advanced-sticky-section-pro','sticky-section.svg', 'pro'],
 			'Floating Effects' => ['tmpcoder-floating-effects','floating-effects.svg', '','floating-effects'],
+			'Scroll Effects' => ['tmpcoder-scroll-effects-pro','scroll-effects.svg', 'pro','scroll-effects'],
 		];
 	}
 }
@@ -2158,4 +2159,60 @@ if (!function_exists('tmpcoder_avoid_elementor_redirection')) {
 	    }
 	}
 	add_action('activated_plugin', 'tmpcoder_avoid_elementor_redirection');
+}
+
+if (!function_exists('tmpcoder_is_plugin_active_by_slug')) {
+	
+	function tmpcoder_is_plugin_active_by_slug($slug='') {
+	    
+	    $all_plugins = get_plugins();
+	    foreach ($all_plugins as $path => $details) {
+	        if (strpos($path, $slug . '/') === 0 || strpos($path, $slug .'.php') === 0) {
+	            return is_plugin_active($path);
+	        }
+	    }
+	    return false;
+	}
+}
+
+if (!function_exists('tmpcoder_get_plugin_info_by_slug')) {
+	
+	function tmpcoder_get_plugin_info_by_slug($slug) {
+	    // Get all installed plugins
+	    $plugins = get_plugins();
+
+	    // Loop through the plugins
+	    foreach ($plugins as $plugin_file => $plugin_data) {
+	        // Check if the slug matches
+	        if (strpos($plugin_file, $slug) !== false) {
+	            // Return the folder and file name
+	            return [
+	                'folder' => dirname($plugin_file),
+	                'file' => basename($plugin_file)
+	            ];
+	        }
+	    }
+	    return null; // Return null if not found
+	}
+}
+
+function tmpcoder_real_mime_types_5_1_0( $defaults, $file, $filename, $mimes, $real_mime ) {
+    return tmpcoder_real_mimes( $defaults, $filename );
+}
+
+function tmpcoder_real_mime_types( $defaults, $file, $filename, $mimes ) {
+    return tmpcoder_real_mimes( $defaults, $filename );
+}
+
+function tmpcoder_real_mimes( $defaults, $filename ) {
+    
+    $defaults['ext']  = 'xml';
+    $defaults['type'] = 'text/xml';
+    return $defaults;
+}
+
+if ( version_compare( get_bloginfo( 'version' ), '5.1.0', '>=' ) ) {
+    add_filter( 'wp_check_filetype_and_ext', 'tmpcoder_real_mime_types_5_1_0', 10, 5, 99 );
+} else {
+    add_filter( 'wp_check_filetype_and_ext', 'tmpcoder_real_mime_types', 10, 4 );
 }

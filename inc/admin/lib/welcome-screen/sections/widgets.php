@@ -403,6 +403,11 @@ if ( ! defined( 'ABSPATH' ) ) {
                         $docs_url = isset($data[3]) && !empty($data[3]) ? $data[3] : '';
                         $docs_text = esc_html__('Docs', 'sastra-essential-addons-for-elementor');
                         
+                        if ( tmpcoder_is_availble() && $option_name == 'tmpcoder-scroll-effects-pro' ) {
+                            $option_title = str_replace('Pro', '', $option_title);
+                            $class_pro = '';
+                        }
+
                         echo '<div class="tmpcoder-element-box-inner">';
                             echo '<div class="tmpcoder-element'.esc_attr($class_pro).'">';
                                 echo '<div class="wi-icon">'.wp_kses($icon, array(
@@ -415,7 +420,6 @@ if ( ! defined( 'ABSPATH' ) ) {
                                     echo '<div class="tmpcoder-element-content">';
                                         echo '<h3>'. esc_html($option_title) .'</h3>';
 
-                                        
                                         if ( 'tmpcoder-particles' === $option_name ) {
                                             echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
                                                 array(
@@ -424,7 +428,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                 )
                                             );
                                         } elseif ( 'tmpcoder-parallax-background' === $option_name ) {
-                                            echo wp_kses('<span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
+                                            echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Style tab', 'sastra-essential-addons-for-elementor').'</span>',
                                                 array(
                                                     'br' => array(),
                                                     'span' => array(),
@@ -452,6 +456,16 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                     'span' => array(),
                                                 )
                                             );
+                                        }elseif ( 'tmpcoder-scroll-effects-pro' === $option_name ) {
+                                            echo wp_kses('<br><span>' . __('Tip: Edit any Widget > Navigate to Advanced tab', 'sastra-essential-addons-for-elementor').'</span>',
+                                                array(
+                                                    'br' => array(),
+                                                    'span' => array(),
+                                                )
+                                            );
+                                            if ( !tmpcoder_is_availble() ) {
+                                                echo '<a class="tmpcoder-inline-link" href="'.esc_url(TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-elements-scroll-effects-pro#purchasepro').'" target="_blank"></a>';
+                                            }
                                         }
                                         elseif ( 'tmpcoder-advanced-sticky-section-pro' === $option_name ) {
                                             echo wp_kses('<br><span>' . __('Tip: Edit any Section > Navigate to Advanced tab', 'sastra-essential-addons-for-elementor').'</span>',
@@ -476,17 +490,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             ?>
                                             <ul>
                                                 <?php
-                                                /* if( '' !== $url && '' !== $live_demo_text ){
-                                                    echo wp_kses('<li><a href="'. esc_url(TMPCODER_DEMO_IMPORT_API.$url . $reff) .'" target="_blank">'. esc_html($live_demo_text) .'</a></li>', 
-                                                        array(
-                                                            'li' => array(),
-                                                            'a' => array(
-                                                                'href' => array(),
-                                                                'target' => array()
-                                                            )
-                                                        )
-                                                    );
-                                                } */
+                                               
                                                 if( $docs_url !== '' &&  $docs_text !== '' ){
                                                     echo wp_kses(
                                                         '<li><a href="'. esc_url(TMPCODER_DOCUMENTATION_URL.$docs_url) .'" target="_blank">'. esc_html($docs_text) .'</a></li>', 

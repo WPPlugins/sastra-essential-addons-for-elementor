@@ -103,6 +103,7 @@ if ( ! class_exists( 'TMPCODER_Helper' ) ) :
 			$results = wp_handle_sideload( $file_args, $overrides );
 
 			tmpcoder_error_log( wp_json_encode( $results ) );
+			TMPCODER_Importer_Log::add( wp_json_encode( $results ) );
 
 			if ( isset( $results['error'] ) ) {
 				return array(

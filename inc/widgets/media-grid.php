@@ -795,8 +795,8 @@ class TMPCODER_Media_Grid extends Widget_Base {
 			'layout_filters',
 			[
 				'label' => esc_html__( 'Show Filters', 'sastra-essential-addons-for-elementor' ),
-				// 'type' => Controls_Manager::SWITCHER,
-				'type' => Controls_Manager::HIDDEN,
+				'type' => Controls_Manager::SWITCHER,
+				// 'type' => Controls_Manager::HIDDEN,
 				'default' => '',
 				'selectors_dictionary' => [
 					'' => 'none',

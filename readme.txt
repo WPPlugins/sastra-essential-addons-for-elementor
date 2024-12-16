@@ -1,7 +1,7 @@
 === Sastra Essential Addons for Elementor - Free Elementor Addons, Widgets and Templates ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor, elementor addons, elementor templates, elementor widgets, elements, widgets for elementor, elementor woocommerce builder, theme builder, header footer builder, elementor mega menu, elementor post grid, elementor product grid, addons for elementor
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires at least: 5.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -339,11 +339,17 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 * Fixed: Static height appears in the Advanced Slider/Carousel widget
 * Fixed: Recent Post List widget - If you hover over the box, the title color doesn't change
 * Fixed: Product Grid/Slider/Carousel image box border remove on hover
-* Resolved: Global font style does not work in subtitles of Advanced Slider Widget
-* Resolved: Icon doesn't work in Recent Post List widget
-* Resolved: Hover effect doesn't work for filter tabbing in Post Grid/Slider/Carousel and Product Grid/Slider/Carousel widgets
-* Resolved: Post Grid/Slider/Carousel Extra Icon not showing on frontend
-* Resolved: Advanced Slider/Carousel column doesn't work between 1220px to 1200px screen size
-* Resolved: Product Grid/Slider/Carousel Slider doesn't work as mega menu content   
-* Resolved: When scrolling the page, the scroll stops and jerks
-* Resolved: Sticky Elements are conflict when one or more element are sticky
+* Fixed: Global font style does not work in subtitles of Advanced Slider Widget
+* Fixed: Icon doesn't work in Recent Post List widget
+* Fixed: Hover effect doesn't work for filter tabbing in Post Grid/Slider/Carousel and Product Grid/Slider/Carousel widgets
+* Fixed: Post Grid/Slider/Carousel Extra Icon not showing on frontend
+* Fixed: Advanced Slider/Carousel column doesn't work between 1220px to 1200px screen size
+* Fixed: Product Grid/Slider/Carousel Slider doesn't work as mega menu content   
+* Fixed: When scrolling the page, the scroll stops and jerks
+* Fixed: Sticky Elements are conflict when one or more element are sticky
+
+= v1.0.7 - 2024-11-09 =
+
+* Fixed: Hover transition duration of post list icon not set in Recent Post list Widget
+* Improved: Optimized the demo import process for download plugins as per demo requirement
+

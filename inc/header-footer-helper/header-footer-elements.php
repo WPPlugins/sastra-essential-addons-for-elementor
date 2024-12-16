@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 if ( ! class_exists('TMPCODER_Target_Rules_Fields') ) {
-    require_once 'header-footer-helper/lib/target-rule/class-tmpcoder-target-rules-fields.php';
+    require_once __DIR__.'/lib/target-rule/class-tmpcoder-target-rules-fields.php';
 }
 
 if ( ! class_exists('TMPCODER_Header_Footer_Elements') ){

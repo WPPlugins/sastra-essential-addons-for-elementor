@@ -11,11 +11,6 @@ add_action( 'admin_menu', 'tmpcoder_add_import_demo_menu' );
 
 function tmpcoder_import_demo_list(){
 
-    $is_cf7_active = is_plugin_active('contact-form-7/wp-contact-form-7.php') ? true : false;
-    $is_woo_active = is_plugin_active('woocommerce/woocommerce.php') ? true : false;
-    $is_redux_active = is_plugin_active('redux-framework/redux-framework.php') ? true : false;
-    $is_acf_active = is_plugin_active('advanced-custom-fields/acf.php') ? true : false;
-
     $import_demos = array();
     
     $is_valid = 1;
@@ -82,17 +77,12 @@ function tmpcoder_import_demo_list(){
                 $is_upgrade_pro = isset($value['is_upgrade_pro']) && $value['is_upgrade_pro'] ? 'pro' : 'free';
 
                 if ($required_plugins) {
-                    if (isset($required_plugins['contact-form-7'])) {
-                        $plugin_list['contact-form-7'] = $is_cf7_active;
-                    }
-                    if (isset($required_plugins['redux-framework'])) {
-                        $plugin_list['redux-framework'] = $is_redux_active;
-                    }
-                    if (isset($required_plugins['woocommerce'])) {
-                        $plugin_list['woocommerce'] = $is_woo_active;
-                    }
-                    if (isset($required_plugins['advanced-custom-fields'])) {
-                        $plugin_list['advanced-custom-fields'] = $is_acf_active;
+
+                    foreach ($required_plugins as $plugin_key => $plugin_value) {
+                        if ($plugin_key) {
+                            $status = tmpcoder_is_plugin_active_by_slug($plugin_key); 
+                            $plugin_list[$plugin_key] = $status;
+                        }
                     }
                 }
 
@@ -249,7 +239,7 @@ function tmpcoder_import_demo_list(){
                                     <img id="elementor-setting-loader" class="hide-import-img-loader import-loader-img" src="<?php echo esc_url(TMPCODER_PLUGIN_URI.'assets/images/loader.gif'); ?>" alt="share">
                                 </div>
                             </li>
-                            <li>
+                            <li class="mfp-hide">
                                 <div class="checklist-item">
                                     <input type="checkbox" name="importlist[install_revslider_data]" disabled="" />
                                     <label><?php esc_html_e('Import revolution slider data', 'sastra-essential-addons-for-elementor') ?></label>

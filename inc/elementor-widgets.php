@@ -401,7 +401,7 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-widgets-category',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(wp_kses_post( '%s Widgets <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'title' => sprintf(wp_kses_post( '%s Widgets <a class="tmpcoder-editor-upgrade-pro-icon" href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
                 'icon' => 'fa fa-star',
               ]
             );
@@ -410,7 +410,7 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-theme-builder-widgets',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(wp_kses_post( '%s Theme Builder <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'title' => sprintf(wp_kses_post( '%s Theme Builder <a class="tmpcoder-editor-upgrade-pro-icon" href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
                 'icon' => 'fa fa-star',
               ]
             );
@@ -419,7 +419,7 @@ if ( !class_exists('TemplatesWidgetRegister') ){
               'tmpcoder-woocommerce-builder-widgets',
               [
                 // Translators: %s is the plugin name.
-                'title' => sprintf(wp_kses_post( '%s Woo Builder <a href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
+                'title' => sprintf(wp_kses_post( '%s Woo Builder <a class="tmpcoder-editor-upgrade-pro-icon" href="'.TMPCODER_PURCHASE_PRO_URL.'" target="_blank"><i class="eicon-upgrade-crown"></i>Upgrade</a>'), 'Sastra Addons'),
                 'icon' => 'fa fa-star',
               ]
             );

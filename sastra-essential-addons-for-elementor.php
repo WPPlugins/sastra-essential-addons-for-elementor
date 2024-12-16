@@ -3,10 +3,10 @@
  * Plugin Name: Sastra Addons for Elementor
  * Plugin URI: https://sastraessentialaddons.com
  * Description: Sastra Addons for Elementor is all in one solution for complete starter sites, single page templates, blocks & images. This plugin offers additional features needed by our theme.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: TemplatesCoder
  * Author URI:  https://templatescoder.com/
- * Elementor tested up to: 3.24.3
+ * Elementor tested up to: 3.25.4
  * Text Domain: sastra-essential-addons-for-elementor
  * License: GPLv3
  *
@@ -117,12 +117,9 @@ if ( ! defined( 'TMPCODER_PLUGIN_KEY' ) ) {
     define( 'TMPCODER_PLUGIN_KEY', 'sastra_addons');
 }
 
-/*
-Admin Hooks
-- import-demo tabs
-- style and javascript
-*/
-require_once (TMPCODER_PLUGIN_DIR . 'inc/admin-hooks.php');
+// echo class_exists('Elementor\Plugin') ? 'class_exists' : 'class_not_exists';
+
+// require_once (TMPCODER_PLUGIN_DIR . 'inc/admin-hooks.php');
 
 /**
  * Sastra Addons for Elementor Setup
@@ -265,6 +262,8 @@ function tmpcoder_addons_load_plugin() {
 		    /* upgrade to PRO version notice [END] */
     }, 99 );
 	
+	// echo did_action( 'elementor/loaded' );
+
 	if ( ! did_action( 'elementor/loaded' ) ) {
 		add_action( 'admin_notices', 'tmpcoder_addons_fail_load' );
 		return;
@@ -276,8 +275,15 @@ function tmpcoder_addons_load_plugin() {
 		return;
 	}
 
+	/*
+	Admin Hooks
+	- import-demo tabs
+	- style and javascript
+	*/
+
+	require TMPCODER_PLUGIN_DIR.'inc/admin-hooks.php';
+
 	require TMPCODER_PLUGIN_DIR.'inc/admin/notice/notice.php';
-	
 }
 add_action( 'plugins_loaded', 'tmpcoder_addons_load_plugin' );
 
@@ -378,6 +384,7 @@ add_action('admin_init', function(){
         if ( $_wizard_page_redirect == 1 || $wizard_run == 0 ) {
             delete_option(TMPCODER_PLUGIN_KEY.'_wizard_page_redirect');
             update_option(TMPCODER_PLUGIN_KEY.'_wizard_page', 1);
+            update_option('sastrawp_wizard_page', 1);
             wp_redirect( admin_url('admin.php?page=tmpcoder-setup-wizard') );
         }
     }

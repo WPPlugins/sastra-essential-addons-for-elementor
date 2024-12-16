@@ -24,10 +24,10 @@ jQuery(document).on('click','.import-demo-content', function(e){
     {
         jQuery('[name="importlist[install_widgets]"').parent().parent().remove();
     }
-    if (!revslider_file_url)
-    {
-        jQuery('[name="importlist[install_revslider_data]"').parent().parent().remove();
-    }
+    // if (!revslider_file_url)
+    // {
+    //     jQuery('[name="importlist[install_revslider_data]"').parent().parent().remove();
+    // }
 
     window.revslider_file_url = jQuery(this).closest('.import-demo-box').find('.revslider-file-url').attr('data-file');
     window.theme_demo_slug = jQuery(this).closest('.import-demo-box').find('.theme-demo-slug').attr('data-file');
@@ -48,7 +48,7 @@ jQuery(document).on('click','.import-demo-content', function(e){
         import_required_files();
         import_process_popup_open();
         install_require_plugins();
-        tmpcoder_fix_plugin_compatibility();
+        tmpcoder_fix_plugin_compatibility(requiredPlugins);
 
         var installPlugins = setInterval(function() {
 
@@ -57,7 +57,7 @@ jQuery(document).on('click','.import-demo-content', function(e){
                 clearInterval( installPlugins );
             }
         // Clear
-        }, 1000);
+        }, 1000);   
     }
 });
 
@@ -103,10 +103,16 @@ const import_required_files = function()
                     xml_file_url = response.data.data[0]["xml-file-url"]; 
                     redux_file_url = response.data.data[0]["redux-file-url"]; 
                     elementor_file_url = response.data.data[0]["elementor-file-url"]; 
+                    revslider_file_url = response.data.data[0]["revslider-file-url"];
 
                     reference.closest('.import-demo-box').find('.xml-file-url').attr('data-file', xml_file_url);
                     reference.closest('.import-demo-box').find('.elementor-file-url').attr('data-file', redux_file_url);
                     reference.closest('.import-demo-box').find('.redux-file-url').attr('data-file', elementor_file_url);
+                    reference.closest('.import-demo-box').find('.revslider-file-url').attr('data-file', revslider_file_url);
+
+                    if (revslider_file_url){
+                        jQuery('[name="importlist[install_revslider_data]"').parent().parent().removeClass('mfp-hide');
+                    }
                     window.requiredFiles = true;
                 }
                 else
@@ -142,22 +148,14 @@ const install_require_plugins = function()
 
     // Install Plugins
     if ( requiredPlugins ) {
-
-        if ( false === requiredPlugins['contact-form-7'] ) {
-            installPluginViaAjax('contact-form-7');
-        }
-        
-        if ( false === requiredPlugins['redux-framework'] ) {
-            installPluginViaAjax('redux-framework');
-        }
-        
-        if ( false === requiredPlugins['woocommerce'] ) {
-            installPluginViaAjax('woocommerce');
-        }
-
-        if ( false === requiredPlugins['advanced-custom-fields'] ) {
-            installPluginViaAjax('advanced-custom-fields');
-        }
+       
+        // Loop through the requiredPlugins
+        jQuery.each(requiredPlugins, function(key, value) {
+            // Check if the value is false
+            if (value === false) {
+                installPluginViaAjax(key);
+            }
+        });
     }
 }
 
@@ -253,7 +251,8 @@ const import_xml = function(file_url, is_retry=false, tmpcoder_cpt_data='') {
             if (response.data)
             {
                 window.onbeforeunload = null;
-                message_text.html(response.data+ ' <a href="">Close popup</a>');
+                // message_text.html(response.data+ ' <a href="">Close popup</a>');
+                message_text.html(response.data.error+ ' <a href="">Close popup</a>');
                 message_text.addClass('notice notice-error');
                 jQuery('#install-content-loader').remove();
                 reference.text(reference.attr('data-id'));
@@ -475,7 +474,13 @@ const import_elementor_options = function(elementor_file_url){
             }
             else
             {
-                end_import();
+                if(revslider_file_url){
+                    import_revslider_data(revslider_file_url);
+                }
+                else
+                {
+                    end_import();
+                }
             }
         }
         else
@@ -679,6 +684,7 @@ const import_revslider_data = function(revslider_file_url) {
             }
             else
             {
+                console.log(response);
                 message_text.text(tmpcoder_ajax_object.import_revslider_failed_message);
                 reference.text(reference.attr('data-id'));
                 jQuery('.import-demo-content').removeAttr('style');
@@ -891,53 +897,74 @@ jQuery(window).on("scroll", function(){
 
 const installPluginViaAjax = function( slug ) {
 
-    wp.updates.installPlugin({
-        slug: slug,
-        success: function() {
-            jQuery.ajax({
-                type: 'POST',
-                url: tmpcoder_ajax_object.ajax_url,
-                data: {
-                    action: 'tmpcoder_activate_required_plugins',
-                    plugin: slug,
-                    nonce: tmpcoder_ajax_object.nonce,
-                },
-                success: function( response ) {
-                    window.requiredPlugins[slug] = true;
-                },
-                error: function( response ) {
-                    console.log(response);
-                    window.requiredPlugins[slug] = true;
+    if (slug == 'revslider'){
+        console.log(slug);
+
+        jQuery.ajax({
+            type: 'POST',
+            url: tmpcoder_ajax_object.ajax_url,
+            data: {
+                action: 'tmpcoder_download_revslider_plugin',
+                plugin: slug,
+                _ajax_nonce: tmpcoder_ajax_object.nonce,
+            },
+            success: function( response ) {
+                if (response.success != false)
+                {
+                    tmpcoder_activate_plugin_func(slug);
                 }
-            });
-        },
-        error: function( xhr, ajaxOptions, thrownerror ) {
-            console.log(xhr.errorCode)
-            if ( 'folder_exists' === xhr.errorCode ) {
-                jQuery.ajax({
-                    type: 'POST',
-                    url: tmpcoder_ajax_object.ajax_url,
-                    data: {
-                        action: 'tmpcoder_activate_required_plugins',
-                        plugin: slug,
-                        nonce: tmpcoder_ajax_object.nonce,
-                    },
-                    success: function( response ) {
-                        window.requiredPlugins[slug] = true;
-                    }
-                });
+            },
+            error: function( response ) {
+                console.log(response);
+                tmpcoder_activate_plugin_func(slug);
             }
+        });
+    }
+    else
+    {
+        wp.updates.installPlugin({
+            slug: slug,
+            success: function() {
+                tmpcoder_activate_plugin_func(slug);
+            },
+            error: function( xhr, ajaxOptions, thrownerror ) {
+                console.log(xhr.errorCode)
+                if ( 'folder_exists' === xhr.errorCode ) {
+                    tmpcoder_activate_plugin_func(slug);
+                }
+            },
+        });
+    }
+
+}
+
+const tmpcoder_activate_plugin_func = function(slug){
+    jQuery.ajax({
+        type: 'POST',
+        url: tmpcoder_ajax_object.ajax_url,
+        data: {
+            action: 'tmpcoder_activate_required_plugins',
+            plugin: slug,
+            nonce: tmpcoder_ajax_object.nonce,
         },
+        success: function( response ) {
+            window.requiredPlugins[slug] = true;
+        },
+        error: function( response ) {
+            console.log(response);
+            window.requiredPlugins[slug] = true;
+        }
     });
 }
 
-const tmpcoder_fix_plugin_compatibility = function() {
+const tmpcoder_fix_plugin_compatibility = function(requiredPlugins) {
     jQuery.ajax({
         type: 'POST',
         url: tmpcoder_ajax_object.ajax_url,
         data: {
             action: 'tmpcoder_fix_plugin_compatibility',
             nonce: tmpcoder_ajax_object.nonce,
+            requiredPlugins: requiredPlugins,
         },
         success: function( response ) {
             console.log('Plugins deactivated successfully!');
@@ -1065,4 +1092,7 @@ jQuery(document).on('click','.tmpcoder-retry-import', function(e){
     jQuery(this).parent().css('display','none');    
 });
 
+
+// installPluginViaAjax('revslider');
+// return;
 }(jQuery));

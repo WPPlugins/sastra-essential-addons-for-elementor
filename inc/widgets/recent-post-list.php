@@ -514,7 +514,9 @@ class TMPCODER_Post_List extends Widget_Base {
 				'max' => 5,
 				'step' => 0.1,
 				'selectors' => [
-					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item' => 'transition-duration: {{VALUE}}s;'
+					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item' => 'transition-duration: {{VALUE}}s;',
+					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item .tmpcoder-post-list-icon i' => 'transition-duration: {{VALUE}}s;',
+					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item .tmpcoder-post-list-title' => 'transition-duration: {{VALUE}}s;',
 				],
 			]
 		);
@@ -696,6 +698,8 @@ class TMPCODER_Post_List extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item:hover .tmpcoder-post-list-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item:hover .tmpcoder-post-list-icon i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tmpcoder-post-list .tmpcoder-post-list-item:hover .tmpcoder-post-list-icon svg' => 'fill: {{VALUE}}',
 				],
 			]
 		);

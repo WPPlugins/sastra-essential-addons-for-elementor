@@ -172,6 +172,7 @@ class TMPCODER_Welcome_Screen {
         register_setting('tmpcoder-elements-settings', 'tmpcoder-custom-css');
         register_setting('tmpcoder-elements-settings', 'tmpcoder-sticky-section');
         register_setting('tmpcoder-elements-settings', 'tmpcoder-floating-effects');
+        register_setting('tmpcoder-elements-settings', 'tmpcoder-scroll-effects-pro');
 
         // Element Toggle
         if ( false == get_option( 'tmpcoder-element-toggle-all' ) ) {
