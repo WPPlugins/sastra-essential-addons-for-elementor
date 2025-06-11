@@ -1,7 +1,7 @@
 === Spexo Addons for Elementor - Free Elementor Addons, Widgets and Templates ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor, elementor addons, elementor templates, elementor widgets, woocommerce elementor
-Stable tag: 1.0.21
+Stable tag: 1.0.22
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -16,26 +16,26 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Spexo Addons for Elementor - comes with **80+ Best Free Elementor widgets**, **200+ creative blocks & element pack**, Ready to use prebuilt websites & elementor templates, Free addons for Elementor, Elementor Mega Menu Builder, Prebuilt Widgets, Blocks & Extensions.
 
-Showcase user engagement using powerful tools like **Dynamic Search with AJAX**, **Header-Footer Builder**, and **One Page Navigation**—all crafted to simplify navigation, increase interaction, and offer greater design flexibility. Enhance your website with popular widgets such as **Image Comparison**, **Interactive Image Hotspots**, and **Blog Posts Carousel**, enabling you to build visually striking, interactive experiences. Every tool is fully compatible with Elementor’s intuitive drag and drop editor, allowing for seamless customization without any coding.
+Showcase user engagement using powerful tools like **Dynamic Search with AJAX**, **Popup Builder**, and **One Page Navigation**—all crafted to simplify navigation, increase interaction, and offer greater design flexibility. Enhance your website with popular widgets such as **Image Comparison**, **Interactive Image Hotspots**, and **Blog Posts Carousel**, enabling you to build visually striking, interactive experiences. Every tool is fully compatible with Elementor’s intuitive drag-and-drop editor, allowing for seamless customization without any coding.
 
 **USEFUL LINKS** 👇
 [Live Demo](https://spexoaddons.com/) | [Free Elementor Templates](https://spexoaddons.com/spexo-elementor-theme/) | [Need Support?](https://templatescoder.com/support/) | [Documentation](https://spexoaddons.com/documentation)
 
 ##Why Spexo Addons for Elementor?##
-- Easy to customize and flexible
+- Easy to Customize and flexible
 - Developed by a team with over 15 years of experience
 - Compatible with third party plugins and themes
-- Optimized Elementor widgets for faster website loading
-- Developer friendly widgets & custom Elementor modules
+- Optimized for faster website loading
+- Developer friendly widgets
 - Continuous updates and support
 
 **[Elementor](https://wordpress.org/plugins/elementor/) Website builder is required for this plugin.**
 
-### Spexo Best Elementor Widget List:
+### Spexo Elementor Widget List:
 
 - [Elementor Mega Menu Widget](https://spexoaddons.com/widgets/elementor-mega-menu-builder/) with Off-Canvas mobile menu
 - [Elementor Post Grid, Slider & Carousel Widget](https://spexoaddons.com/widgets/elementor-post-grid-slider-carousel-widget/): Post Grid / Post Slider / Post Carousel
-- [Elementor Product Grid, Slider & Carousel Widget](https://spexoaddons.com/widgets/elementor-woo-commerce-product-grid-slider-carousel-widget/): Product Grid / Product Carousel / Product Sliders for WooCommerce
+- [Elementor Product Grid, Slider & Carousel Widget](https://spexoaddons.com/widgets/elementor-woo-commerce-product-grid-slider-carousel-widget/): Product Grid / Product Carousel / Product Slider
 - [Elementor Image Grid - Image Slider / Image Carousel](https://spexoaddons.com/widgets/elementor-image-grid-slider-carousel/)
 - [Magazine Grid / Slider](https://spexoaddons.com/widgets/elementor-magazine-grid-slider/)
 - [Advanced Slider / Carousel](https://spexoaddons.com/widgets/elementor-advanced-slider/)
@@ -43,12 +43,12 @@ Showcase user engagement using powerful tools like **Dynamic Search with AJAX**,
 - [Nav Menu](https://spexoaddons.com/widgets/elementor-navigation-menu/)
 - [Onepage Navigation](https://spexoaddons.com/widgets/elementor-onepage-navigation/)
 - [Pricing Table](https://spexoaddons.com/widgets/elementor-pricing-table/)
-- [Elementor Countdown Widget](https://spexoaddons.com/widgets/elementor-countdown-timer/): Sale Countdown Timer
+- [Elementor Countdown Widget](https://spexoaddons.com/widgets/elementor-countdown-timer/): Countdown Timer
 - [Progress Bar](https://spexoaddons.com/widgets/elementor-progress-bar/)
 - [Advanced Text - Animated Text](https://spexoaddons.com/widgets/elementor-advanced-text/)
 - [Flip Box](https://spexoaddons.com/widgets/elementor-flip-box/)
 - [Promo Box](https://spexoaddons.com/widgets/elementor-promo-box/)
-- [Before After Image Comparison Slider, Before and after image sliders](https://spexoaddons.com/widgets/elementor-before-after-slider/)
+- [Before After Image Comparison Slider](https://spexoaddons.com/widgets/elementor-before-after-slider/)
 - [Image Hotspots](https://spexoaddons.com/widgets/elementor-hotspot/)
 - [Elementor Forms Styler](https://spexoaddons.com/widgets/elementor-form-styler/) (Support: Contact Form 7, WP forms, Ninja Forms, Caldera Forms)
 - [Content Ticker](https://spexoaddons.com/widgets/elementor-content-ticker/)
@@ -56,7 +56,7 @@ Showcase user engagement using powerful tools like **Dynamic Search with AJAX**,
 - [Dual Button](https://spexoaddons.com/widgets/elementor-dual-button/)
 - [Team Member](https://spexoaddons.com/widgets/elementor-team-member/)
 - [Elementor Price List](https://spexoaddons.com/widgets/elementor-price-list/)
-- [Business Hours Widget](https://spexoaddons.com/widgets/elementor-business-hours-widget/)
+- [Business Hours](https://spexoaddons.com/widgets/elementor-business-hours-widget/)
 - [Sharing Buttons](https://spexoaddons.com/widgets/elementor-sharing-buttons/)
 - [Search Form](https://spexoaddons.com/widgets/elementor-search-form/)
 - [Back to Top Button](https://spexoaddons.com/widgets/elementor-back-to-top-button/)
@@ -69,7 +69,7 @@ Showcase user engagement using powerful tools like **Dynamic Search with AJAX**,
 - [Advanced Accordion](https://spexoaddons.com/widgets/elementor-advanced-accordion/)
 - [Image Accordion](https://spexoaddons.com/widgets/elementor-image-accordion/)
 - [Page List for Mega Menu](https://spexoaddons.com/widgets/elementor-page-list/)
-- [Data Tables for Elementor](https://spexoaddons.com/widgets/elementor-data-table/)
+- [Data Table](https://spexoaddons.com/widgets/elementor-data-table/)
 - [Reading Progress Bar](https://spexoaddons.com/widgets/elementor-reading-progress-bar-widget/)
 - [Offcanvas Content (Sidebar menu)](https://spexoaddons.com/widgets/elementor-off-canvas-content/)
 
@@ -92,14 +92,13 @@ Showcase user engagement using powerful tools like **Dynamic Search with AJAX**,
 - Product Excerpt
 - Product Stock
 - Product Additional Info
-- WooCommerce pricing tools
 
 
 
 ### Extensions and Other Features
 
 - Elementor Theme Builder & [Woocommerce Builder](https://spexoaddons.com/widgets/woocommerce-elementor-addons/)
-Header Footer Builder, Post & Product Archive builder, Single Post & Product builder, Single Page, Search, category, tags, 404, author, data page template builder, WooCommerce Elementor widgets.
+Header Footer Builder, Post & Product Archive builder, Single Post & Product builder, Single Page, Search, category, tags, 404, author, data page template builder.
 
 - [Mega Menu Builder](https://spexoaddons.com/widgets/elementor-mega-menu-builder/)
 Build any type of WordPress mega menu with Menu Badges and Icons, use any elementor widgets in Mega menu content, and support Ajax loading of mega menu items for maximum page loading speed. Off-Canvas Mobile and Desktop Menus support.
@@ -107,7 +106,7 @@ Build any type of WordPress mega menu with Menu Badges and Icons, use any elemen
 - Parallax Scrolling (Parallax effect extension)
 - Parallax Multi-Layer Effect extension
 - Particle Effect
-- Sticky Section (Sticky Header Plugin can be used for creating Sticky Header / Menu)
+- Sticky Section (Can be used for creating Sticky Header / Menu)
 - Custom CSS - apply custom css to any section.
 
 - [Elementor Lottie Animation](https://spexoaddons.com/widgets/elementor-lottie-animation/)
@@ -171,60 +170,60 @@ This plugin works best with [Spexo Theme](https://spexoaddons.com/spexo-elemento
 
 ### Spexo Elementor Widgets
 
-Spexo is a popular Elementor addon with ready SEO-optimized Elementor templates, advanced widgets, template kits & WooCommerce builders. Spexo Addons for Elementor offers powerful tools. These tools simplify building websites. Users can create without coding. The features help both developers and non-developers. Spexo Addons plugin works like ElementsKit, Essential Addons for Elementor, Royal Elementor Addons, Premium Addons, Happy Addons, PowerPack Addons, Unlimited Elements, Qi Addons, Ultimate Addons for Elementor, Spectra etc. Spexo plugin works with multiple WordPress themes like Spexo Theme, Astra, Storefront, OceanWP, Royal Theme and GeneratePress. Spexo is one of the best speed-enhanced WordPress plugins.
+Spexo is a popular Elementor addon with ready templates, advanced widgets, template kits & WooCommerce builders. Spexo Addons for Elementor offers powerful tools. These tools simplify building websites. Users can create without coding. The features help both developers and non-developers. Spexo Addons plugin works like ElementsKit, Essential Addons for Elementor, Royal Elementor Addons, Premium Addons, Happy Addons, PowerPack Addons, Unlimited Elements, Qi Addons, Ultimate Addons for Elementor, Spectra etc. Spexo plugin works with multiple WordPress themes like Spexo Theme, Astra, Storefront, OceanWP, Royal Theme and GeneratePress.
 
 ### Elementor mega menu widget
-[Elementor Mega Menu Widget](https://spexoaddons.com/widgets/elementor-mega-menu-builder/) builds customizable menus. It supports off-canvas mobile menus. The Nav Menu Widget customizes WordPress menus. It changes the look and feel without code. You can create mobile menus and dropdowns.
+[Elementor Mega Menu Widget](https://spexoaddons.com/widgets/elementor-mega-menu-builder/) builds customizable menus. It supports off-canvas mobile menus. The Nav Menu Widget customizes WordPress menus. It changes the look and feel without code. You can create mobile menus and dropdowns. It also supports hamburger menus and hover effects. This widget makes your menu responsive and unique. It’s a powerful tool for modern websites.
 ### Elementor Pricing Table widget
-[Elementor Pricing Table Widget](https://spexoaddons.com/widgets/elementor-pricing-table/) displays pricing plans. It allows toggling between options. Tooltips explain features in more detail. The Pricing Table Widget helps create comparison tables. It displays costs and features with unique styles.
+[Elementor Pricing Table Widget](https://spexoaddons.com/widgets/elementor-pricing-table/) displays pricing plans. It allows toggling between options. Tooltips explain features in more detail. The Pricing Table Widget helps create comparison tables. It displays costs and features with unique styles. You can use it for regular pricing or plans with toggle options. There is button to switch between monthly, yearly, or lifetime plans. This widget makes comparing pricing simple and effective for users.
 ### Elementor Countdown Timer widget
-[Elementor Countdown Timer Widget](https://spexoaddons.com/widgets/elementor-countdown-widget/) adds customizable timers. It supports actions when time expires. The Countdown Timer Widget shows a timer that counts down to a set date or event. It creates urgency for events, sales, or forms. After the timer ends, you can hide it, show a message, or redirect users. This widget helps boost engagement and boost conversions with Elementor.
+[Elementor Countdown Timer Widget](https://spexoaddons.com/widgets/elementor-countdown-widget/) adds customizable timers. It supports actions when time expires. The Countdown Timer Widget shows a timer that counts down to a set date or event. It creates urgency for events, sales, or forms. After the timer ends, you can hide it, show a message, or redirect users. This widget helps boost engagement and conversions.
 ### Elementor data table
 [Elementor Data Table Widget](https://spexoaddons.com/widgets/data-table/) organizes data in tables. The Elementor Data Table widget allows you to organize and display data in a structured, easy-to-read table. You can add headers, rows, and columns, and customize the look of the table to match your website’s design.
 ### Elementor image grid
-[Elementor Image Grid Widget](https://spexoaddons.com/widgets/elementor-image-grid-slider-carousel/) displays images in a grid. Options include pagination and hover effects. The Image Grid Widget displays images in grids, sliders, or carousels. It works for galleries, logo grids, and more. Features include multicolumn layouts, pagination, load more buttons, and lightbox views. The Magazine Grid Widget creates magazine-style layouts for news or magazines. It supports grids and sliders, making content display flexible.
+[Elementor Image Grid Widget](https://spexoaddons.com/widgets/elementor-image-grid-slider-carousel/) displays images in a grid. Options include pagination and hover effects. The Image Grid Widget displays images in grids, sliders, or carousels. It works for galleries, logo grids, and more. Features include multicolumn layouts, pagination, load more buttons, and lightbox views. The Magazine Grid Widget creates layouts for news or magazines. It supports grids and sliders, making content display flexible.
 ### Elementor dual color heading
 [Elementor Dual Color Heading Widget](https://spexoaddons.com/widgets/dual-color-heading/) creates bold headlines with two colors. It highlights important text in a clean, modern style. This simple yet powerful tool makes your content stand out visually. Perfect for drawing attention to key messages on your website.
 ### Elementor post carousel
-[Elementor Blog Post Carousels Widget](https://spexoaddons.com/widgets/elementor-post-grid-slider-carousel-widget/) showcases posts in sliders. It supports custom post types and blog posts. The layout is clean and interactive. The Post Grid Widget displays posts in grids, sliders, or carousels. It works for recent posts, portfolios, and custom post types. Features include multicolumn layouts, pagination, load more buttons, and random post displays. It’s ideal for showcasing blog content or media in various styles, even you can create interactive blog grids.
+[Elementor Post Carousel Widget](https://spexoaddons.com/widgets/elementor-post-grid-slider-carousel-widget/) showcases posts in sliders. It supports custom post types and blog posts. The layout is clean and interactive. The Post Grid Widget displays posts in grids, sliders, or carousels. It works for recent posts, portfolios, and custom post types. Features include multicolumn layouts, pagination, load more buttons, and random post displays. It’s ideal for showcasing blog content or media in various styles.
 ### Elementor lottie widget
 [Elementor Lottie Widget](https://spexoaddons.com/widgets/elementor-lottie-animation/) adds animations to your pages. You can upload animations from various sources. This makes pages more dynamic. The widget is perfect for adding motion graphics without slowing down performance. It’s a simple way to enhance your website's design.
 ### Elementor parallax background
-Elementor Parallax Background effect creates depth. It offers a smooth scrolling experience. The Elementor Parallax Background extension allows you to add immersive parallax scrolling effects to your website. 
+Elementor Parallax Background effect creates depth. It offers a smooth scrolling experience. The Elementor Parallax Background extension allows you to add immersive parallax scrolling effects to your website. This can create a dynamic, layered visual experience, making your pages more engaging and interactive.
 ### Elementor reading progress bar
 [Elementor Reading Progress Bar](https://spexoaddons.com/widgets/reading-progress-bar-widget/) shows scroll progress. It works well on long pages and blogs. Users see how far they’ve read. Reading Progress Bar Extension adds a progress bar to your pages. It shows users how far they have scrolled. This gives a visual cue of how much content remains. It improves the reading experience by tracking progress. 
 ### Elementor live search
-[Elementor Live Search Widget](https://spexoaddons.com/widgets/search-form/) offers real-time search results with AJAX-powered search. Visitors find what they need as they type. The Elementor Live Search Widget adds a live search bar with real-time results to your site. 
+[Elementor Live Search Widget](https://spexoaddons.com/widgets/search-form/) offers real-time search results. Visitors find what they need as they type. The Elementor Live Search Widget adds a live search bar with real-time results to your site. It enhances user experience by offering quick and accurate search results as visitors type, making navigation faster and more intuitive.
 ### Elementor testimonial widget
-[Elementor Testimonial Widget](https://spexoaddons.com/widgets/testimonial/) displays customer reviews. It can be shown in sliders or grids. Testimonial Slider Widget displays customer reviews. It shows feedback in a slider format. Simple yet effective, it boosts credibility for your business.
+[Elementor Testimonial Widget](https://spexoaddons.com/widgets/testimonial/) displays customer reviews. It can be shown in sliders or grids. Testimonial Slider Widget displays customer reviews. It shows feedback in a slider format. You can include ratings, company logos, and client images. It’s a great way to highlight testimonials on your site. This widget enhances trust by showcasing real experiences. Simple yet effective, it boosts credibility for your business.
 ### Elementor Flip Box
-[Elementor Flip Box Widget](https://spexoaddons.com/widgets/flip-box/) adds interactive boxes. These boxes flip on hover to reveal more content. This makes your site engaging. It flips on hover, revealing more content or call-to-action buttons. This widget boosts engagement and makes content more dynamic. Perfect for highlighting key information.
+[Elementor Flip Box Widget](https://spexoaddons.com/widgets/flip-box/) adds interactive boxes. These boxes flip on hover to reveal more content. This makes your site engaging. It flips on hover, revealing more content or call-to-action buttons. It’s ideal for creating eye-catching promo boxes and ads. This widget boosts engagement and makes content more dynamic. Perfect for highlighting key information.
 ### Elementor offcanvas Content
-[Elementor Off-Canvas Content Widget](https://spexoaddons.com/widgets/off-canvas-content/) adds hidden sidebars. Users access additional menus or promotions. It’s perfect for creating menus, promotional content, or additional navigation elements that save space.
+[Elementor Off-Canvas Content Widget](https://spexoaddons.com/widgets/off-canvas-content/) adds hidden sidebars. Users access additional menus or promotions. Elementor Off-Canvas Content Widget enables you to display sidebars or hidden content that slides in from the side. It’s perfect for creating menus, promotional content, or additional navigation elements that save space.
 ### Elementor Image Accordion
-[Elementor Image Accordion Widget](https://spexoaddons.com/widgets/image-accordion/) makes images interactive. It reveals content when users hover or click. This interactive design is great for showcasing image galleries in a unique and engaging way.
+[Elementor Image Accordion Widget](https://spexoaddons.com/widgets/image-accordion/) makes images interactive. It reveals content when users hover or click. Image Accordion Widget displays images in an accordion format, where users can click or hover over each image to expand it. This interactive design is great for showcasing image galleries in a unique and engaging way.
 ### Elementor Image Hotspots
 [Elementor Image Hotspots Widget](https://spexoaddons.com/widgets/image-hotspots/) adds tooltips to images. You can highlight key areas. Image Hotspots Widget adds interactive points to images. You can create hotspots with tooltips for more details. It’s ideal for making images more informative and engaging. The free version supports two points, while the Pro version allows unlimited hotspots. This widget enhances visuals and provides extra context for viewers.
 ### Woocommerce elementor addons
 [Elementor WooCommerce Addons](https://spexoaddons.com/widgets/woocommerce-elementor-addons/) offer advanced store features. They include product grids, sliders, and filters. These tools boost the shopping experience. WooCommerce Widgets & Builder is a powerful toolkit for creating and customizing widgets within WooCommerce, offering enhanced functionality and flexibility for e-commerce website owners.
 ### Elementor Woocommerce product Grid/Slider/Carousel
-[Elementor WooCommerce Product Grid/Slider/Carousel](https://spexoaddons.com/widgets/elementor-woo-commerce-product-grid-slider-carousel-widget/) helps to create responsive product galleries in different layouts. These options enhance product displays. It supports product lists, category grids, and carousels. Key features include multicolumn layouts, pagination, load more buttons, and lightbox galleries. You can also filter and sort products with ease. Perfect for showcasing WooCommerce products.
+[Elementor WooCommerce Product Grid/Slider/Carousel](https://spexoaddons.com/widgets/elementor-woo-commerce-product-grid-slider-carousel-widget/) displays products in different layouts. These options enhance product displays. It supports product lists, category grids, and carousels. Key features include multicolumn layouts, pagination, load more buttons, and lightbox galleries. You can also filter and sort products with ease. Perfect for showcasing WooCommerce products.
 ### Elementor contact form 7 styler
-[Elementor Contact Form 7 Styler](https://spexoaddons.com/widgets/contact-form-7-styler-elementor/) customizes forms and create interactive forms for Elementor. You can style forms to fit your site. With custom form builder WordPress, no coding is needed. Elementor Contact Form 7 Styler Widget allows you to style and customize Contact Form 7 forms directly within Elementor. 
+[Elementor Contact Form 7 Styler](https://spexoaddons.com/widgets/contact-form-7-styler-elementor/) customizes forms. You can style forms to fit your site. No coding is needed. Elementor Contact Form 7 Styler Widget allows you to style and customize Contact Form 7 forms directly within Elementor. Easily adjust colors, fonts, and layouts to match your website’s design without writing code.
 ### WPforms styler for elementor
-[Elementor WPForms Styler](https://spexoaddons.com/widgets/wpforms-styler-elementor/) offers easy form customization. It supports full control over form styles. WPForms Styler for Elementor lets you easily style and customize WPForms from within Elementor. 
+[Elementor WPForms Styler](https://spexoaddons.com/widgets/wpforms-styler-elementor/) offers easy form customization. It supports full control over form styles. WPForms Styler for Elementor lets you easily style and customize WPForms from within Elementor. It provides full control over the form's appearance, allowing for seamless integration with your site’s design.
 ### Ninja Forms styler for elementor
-[Elementor Ninja Forms Styler](https://spexoaddons.com/widgets/ninja-forms-styler-elementor/) makes form design simple. You can tweak input fields, buttons, and labels. Ninja Forms Styler for Elementor offers customization options for Ninja Forms, letting you tweak the look and feel of your forms directly within Elementor.
+[Elementor Ninja Forms Styler](https://spexoaddons.com/widgets/ninja-forms-styler-elementor/) makes form design simple. You can tweak input fields, buttons, and labels. Ninja Forms Styler for Elementor offers customization options for Ninja Forms, letting you tweak the look and feel of your forms directly within Elementor. Style elements like input fields, buttons, and labels effortlessly.
 ### Caldera Forms styler for elementor
 [Elementor Caldera Forms Styler](https://spexoaddons.com/widgets/caldera-forms-styler-elementor/) customizes Caldera forms. You can adjust spacing and colors for better design. Caldera Forms Styler for Elementor allows you to customize Caldera Forms through Elementor. Adjust form elements, colors, and spacing to ensure your forms fit beautifully into your website design.
 ### Elementor templates & themes
-[Spexo Themes](https://spexoaddons.com/spexo-elementor-theme/) offer pre-built designs. These templates fit various industries. You can build professional sites fast. Elementor Templates & Themes collection offers pre-built, customizable starter templates for various industries. Whether you're building a personal blog, eCommerce store, or portfolio, these templates speed up development. Lightweight Starter sites can help you to create a professional website in minutes. With Spexo theme it enables the advanced styling options for the site. Optimize your design for every device with Elementor custom breakpoints, ensuring a seamless desktop, tablet, and mobile experience.
+[Spexo Themes](https://spexoaddons.com/spexo-elementor-theme/) offer pre-built designs. These templates fit various industries. You can build professional sites fast. Elementor Templates & Themes collection offers pre-built, customizable starter templates for various industries. Whether you're building a personal blog, eCommerce store, or portfolio, these templates speed up development. Lightweight Starter sites can help you to create a professional website in minutes.
 
 
 
 ## External Resources
 == Other Notes ==
-- [MailChimp](https://api.mailchimp.com) - [Terms of Use](https://mailchimp.com/legal/api_use/): Mailchimp addon / MailChimp integration plugin helps to collect emails from your website visitors by creating stunning email opt-in forms. 
+- [MailChimp](https://api.mailchimp.com) - [Terms of Use](https://mailchimp.com/legal/api_use/): Mailchimp addon helps to collect emails from your website visitors by creating stunning email opt-in forms. 
 - [YouTube](https://youtube.com/) - [Terms of Use](https://www.youtube.com/t/terms): Youtube APIs used in many widgets to embed youtube video URL
 - [Vimeo](https://vimeo.com/) - [Terms of Use](https://vimeo.com/terms): Vimeo APIs used in many widgets to embed vimeo video URL
 - Import ReadyMade Block/Section ([Link](https://themes.templatescoder.com) - [Terms of Use](https://templatescoder.com/terms-conditions/)): User can create page with Elementor few click Insert Block OR Insert Section then section ready.
@@ -309,6 +308,36 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 
 == Changelog ==
 
+= v1.0.22 - 2025-06-07 =
+
+= New Features =  
+* New Widget: Global Template with management options under the Site Builder menu.
+* New Widget: Product Additional Info to display extra product details.
+* New Widget: Product Media List for showcasing product images in list view.
+* New Demo: Classic Blog prebuilt layout added.
+* Added : New 15+ prebuilt blocks and section designs in various categories like header, testimonial, services and many more.
+* Dashboard Enhancements: Helpful documentation links added across:
+  - Prebuilt Websites page
+  - Prebuilt Blocks page
+  - License Activation area
+  - Resume Import Process popup
+  - System Info page
+
+= Improvements = 
+* Product Grid/Slider/Carousel Widget: Now displays stock status.
+* Product Stock Widget: Enhanced with advanced customization options.
+* Advanced Slider Widget: Added support for customizable heading title tags (SEO improvement).
+* Site Logo Widget: Enhanced for SEO with proper alt and title attributes on the logo image.
+
+= Enhancements = 
+* Title Attribute Option: Added ability to enable title attribute in the following widgets:
+  - Post Grid/Slider/Carousel
+  - Product Grid/Slider/Carousel
+  - Taxonomy List
+  - Sharing Buttons
+  - Product Additional Information
+  - Breadcrumb
+
 = v1.0.21 - 2025-04-24 =
 
 * Added : 'Even' option in "Image Grid/Slider Widget" for display all images in same height
@@ -350,18 +379,5 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 = v1.0.17 - 2025-02-13 =
 
 * Fixed: No post found issue in Post Grid Widget
-
-= v1.0.16 - 2025-02-10 =
-
-* Improved: Moved CSS and JS files specific to each widget into separate files for better performance.
-* Added: Option in admin bar for renew on demand assest for specific page and all pages
-* Improved: Performance by loading widget custom JS and other css and js libraries assets conditionally in frontend
-* Fixed: Slider Nav arrows "Show On Hover" option not working in slider widgets
-* Fixed: Infinite scroll pagination not woking in "Post Timeline" widget
-* Fixed: PHP warning in "Advanced Slider" widget 
-* Fixed: PHP warning in "Magazine Grid" widget 
-* Improved: Image render process for optimize images using lazy load feture
-* Fixed: Output Escap related errors in "Post Timeline" widget  
-* Fixed: Errors in Woocommerce widget that occurs after deactive woocommerce plugin   
 
 [See changelog for all versions.](https://spexoaddons.com/changelog/)
