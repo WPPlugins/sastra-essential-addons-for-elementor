@@ -57,6 +57,8 @@ if ( ! class_exists( 'TMPCODER_Importer' ) ) {
 
 			require_once TMPCODER_PLUGIN_DIR . 'inc/admin/import/importers/class-tmpcoder-plugin-options-import.php';
 
+			require_once TMPCODER_PLUGIN_DIR . 'inc/admin/import/importers/class-tmpcoder-plugin-woocommerce-attributes-importer.php';
+
 			// Import AJAX.
 			
 			add_action( 'wp_ajax_tmpcoder-plugin-import-prepare-xml', array( $this, 'prepare_xml_data' ) );

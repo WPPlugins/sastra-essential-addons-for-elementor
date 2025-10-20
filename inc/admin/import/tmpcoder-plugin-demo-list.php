@@ -18,9 +18,7 @@ function tmpcoder_import_demo_list(){
     $current_active_demo = get_option('tmpcoder_current_active_demo');
 
     if( defined('TMPCODER_PRO_ADDONS_ASSETS_URL') ) {
-        $headers = get_headers(TMPCODER_PRO_ADDONS_ASSETS_URL . 'images/spexo-logo-web-pro.svg');
-        $import_header_logo = ($headers && strpos($headers[0], '200')) ? TMPCODER_PRO_ADDONS_ASSETS_URL.'images/spexo-logo-web-pro.svg' : TMPCODER_ADDONS_ASSETS_URL.'images/spexo-logo-web.svg' ;
-
+        $import_header_logo = TMPCODER_PRO_ADDONS_ASSETS_URL.'images/spexo-logo-web-pro.svg';
     } else {
         $import_header_logo = TMPCODER_ADDONS_ASSETS_URL.'images/spexo-logo-web.svg';
     }
@@ -174,6 +172,10 @@ function tmpcoder_import_demo_list(){
 
                             <?php if(isset($value['revslider-file-url'])){ ?>
                             <span class="revslider-file-url" data-file=""></span>
+                            <?php } ?>
+
+                            <?php if(isset($value['woocommerce-attributes-file-url'])){ ?>
+                            <span class="woocommerce-attributes-file-url" data-file="<?php echo esc_url($value['woocommerce-attributes-file-url'], 'sastra-essential-addons-for-elementor'); ?>"></span>
                             <?php } ?>
 
                             <?php if(isset($value['register-cpt-data'])){ ?>

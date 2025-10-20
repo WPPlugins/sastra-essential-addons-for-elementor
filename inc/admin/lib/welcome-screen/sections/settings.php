@@ -71,6 +71,27 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                     <div class="tmpcoder-setting-tooltip-text"><?php esc_html_e( 'Upgrade to Pro', 'sastra-essential-addons-for-elementor' ); ?></div>
                                 </div>
                             </div>
+                            <div class="tmpcoder-setting">
+                                <div class="tmpcoder-setting-inner">
+                                    <h4>
+                                        <span><?php esc_html_e( 'Product Gallery Thumbnail Size', 'sastra-essential-addons-for-elementor' ); ?></span>
+                                        <br>
+                                    </h4>
+                                    <select disabled style="width: 100%; padding: 8px;">
+                                        <option><?php esc_html_e( 'Default (WooCommerce)', 'sastra-essential-addons-for-elementor' ); ?></option>
+                                        <option><?php esc_html_e( 'Thumbnail (150x150)', 'sastra-essential-addons-for-elementor' ); ?></option>
+                                        <option><?php esc_html_e( 'Medium (300x300)', 'sastra-essential-addons-for-elementor' ); ?></option>
+                                        <option><?php esc_html_e( 'Large (1024x1024)', 'sastra-essential-addons-for-elementor' ); ?></option>
+                                    </select>
+                                </div>
+                                <div class="tmpcoder-setting-tooltip">
+                                    <a href="<?php echo esc_attr(TMPCODER_PURCHASE_PRO_URL) ?>?ref=tmpcoder-plugin-backend-settings-woo-pro#purchasepro" class="tmpcoder-setting-tooltip-link" target="_blank">
+                                        <span class="dashicons dashicons-lock"></span>
+                                        <span class="dashicons dashicons-unlock"></span>
+                                    </a>
+                                    <div class="tmpcoder-setting-tooltip-text"><?php esc_html_e( 'Upgrade to Pro', 'sastra-essential-addons-for-elementor' ); ?></div>
+                                </div>
+                            </div>
                         </div>
                     <?php else: ?>
                         <?php do_action('tmpcoder_woocommerce_settings'); ?>

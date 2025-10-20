@@ -2047,7 +2047,8 @@ if ( !function_exists('tmpcoder_validate_html_tag') ){
 			'span',
 		];
 
-	    return in_array( strtolower( $tag ), $allowed_html_wrapper_tags ) ? $tag : 'div';
+	    // return in_array( strtolower( $tag ), $allowed_html_wrapper_tags ) ? $tag : 'div';
+		return in_array( strtolower( (string) $tag ), $allowed_html_wrapper_tags ) ? $tag : 'div';
     }
 }
 
@@ -3366,23 +3367,37 @@ add_action( 'wp_ajax_nopriv_tmpcoder_mini_cart_qty', 'tmpcoder_update_cart_qty' 
 
 function tmpcoder_update_cart_qty() {
     if ( isset($_POST['key'], $_POST['qty']) ) {
-        WC()->cart->set_quantity( sanitize_text_field($_POST['key']), intval($_POST['qty']), true );
+        $cart_item_key = sanitize_text_field($_POST['key']);
+        $quantity = intval($_POST['qty']);
+        
+        WC()->cart->set_quantity( $cart_item_key, $quantity, true );
         WC()->cart->calculate_totals();
 
-        // Get values
+        // Get cart totals
 	    $cart_count = WC()->cart->get_cart_contents_count();
 	    $cart_subtotal = WC()->cart->get_cart_subtotal();
-
-	     // Optionally return refreshed mini-cart HTML
-	    ob_start();
-	    woocommerce_mini_cart();
-	    $mini_cart_html = ob_get_clean();
+	    
+	    // Get specific product data
+	    $cart_item = WC()->cart->get_cart_item( $cart_item_key );
+	    $product_price = '';
+	    $product_subtotal = '';
+	    
+	    if ( $cart_item ) {
+	        $_product = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
+	        $product_price = apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key );
+	        $product_subtotal = apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key );
+	        
+	        // Return the line subtotal (quantity × price) for display
+	        $product_price = $product_subtotal;
+	    }
 
 	    wp_send_json_success([
-	        'cart_count'     => $cart_count,
-	        'cart_subtotal'  => $cart_subtotal,
-	        'mini_cart_html' => $mini_cart_html,
-	        'message'        => 'Cart updated successfully.',
+	        'cart_count'        => $cart_count,
+	        'cart_subtotal'     => $cart_subtotal,
+	        'product_price'     => $product_price,
+	        'product_subtotal'  => $product_subtotal,
+	        'cart_item_key'     => $cart_item_key,
+	        'message'           => 'Cart updated successfully.',
 	    ]);
     }
     wp_die();

@@ -8659,7 +8659,7 @@ div[class*="tmpcoder-sub-menu-fx"] .tmpcoder-mega-menu .tmpcoder-sub-mega-menu.t
     margin-right: 5px
 }
 
-#tmpcoder-mini-wishlist .fa-heart {
+#tmpcoder-mini-wishlist .tmpcoder-wishlist-toggle-btn  i {
     position: relative
 }
 
@@ -16086,7 +16086,7 @@ a.tmpcoder-ajax-img-wrap {
     align-self: flex-end
 }
 
-.tmpcoder-product-qty-align-before .tmpcoder-quantity-wrapper i:first-child {
+/* .tmpcoder-product-qty-align-before .tmpcoder-quantity-wrapper i:first-child {
     border-right: 0 !important;
     border-bottom: 0 !important
 }
@@ -16110,7 +16110,7 @@ body:not(.rtl) .tmpcoder-product-qty-align-both .tmpcoder-quantity-wrapper i:fir
 
 body:not(.rtl) .tmpcoder-product-qty-align-both .tmpcoder-quantity-wrapper i:last-child {
     border-left: 0 !important
-}
+} */
 
 .woocommerce div.product .tmpcoder-product-add-to-cart form.cart .group_table td {
     vertical-align: middle;
@@ -16177,7 +16177,6 @@ body:not(.rtl) .tmpcoder-product-qty-align-both .tmpcoder-quantity-wrapper i:las
     object-fit: cover;
 }
 
-
 /* Css for even (same height image) in media grid widget - end */
 
 .tmpcoder-grid-items-swatches-parent .woocommerce-loop-product__title {
@@ -16213,3 +16212,24 @@ div.tmpcoder-grid-image-wrap[data-img-on-hover="yes"] img:nth-child(2) {
   opacity: 1;
 }
 /* Product Secondary image - END */
+
+/* Mini Cart - Quantity with Plus/Minus Input & Price (Right Aligned) - START */
+.mini-cart-quantity-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	gap: 10px;
+}
+
+.mini-cart-quantity-row .mini-cart-quantity {
+	flex: 0 0 auto;
+}
+
+.mini-cart-quantity-row .quantity.price-right {
+	flex: 1;
+	text-align: right;
+	font-weight: 600;
+	color: #222;
+}
+/* Mini Cart - Quantity with Plus/Minus Input & Price (Right Aligned) - END */
