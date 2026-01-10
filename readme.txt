@@ -1,9 +1,9 @@
 === Spexo Addons for Elementor - Free Addons, Widgets and Templates for Elementor ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor, elementor addons, elementor templates, elementor widgets, woocommerce elementor
-Stable tag: 1.0.27
+Stable tag: 1.0.28
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -311,6 +311,24 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 
 == Changelog ==
 
+= 1.0.28 - 2026-01-08 =
+
+New Features:
+
+* Write content instantly using **AI inside Elementor text fields, text areas, and editors**
+* Improve or rewrite existing content with **one-click AI suggestions**
+* Create images directly in Elementor using **built-in AI image generation**
+* Automatically generate **clear and SEO-friendly image alt text** in the Media Library
+* Translate entire Elementor pages **in one click**, with automatic detection of all text content
+* Manage and customize **AI settings and model preferences** from a dedicated settings page
+* Set daily AI usage limits to **control costs and avoid overuse**
+* View detailed AI usage statistics with **helpful learning and support resources from [OpenAI](https://openai.com/)**
+
+Improvements:
+
+* Improved compatibility with **WordPress 6.9** for smoother performance
+* Better support for newer Elementor versions through **cleaned and optimized styles**
+
 = 1.0.27 - 2025-10-10 =
 
 * Added: New Prebuilt Website – **[Jewellery](https://spexoaddons.com/templates/jewellery-store-elementor-template/)**
@@ -332,21 +350,5 @@ Feel free to contact us anytime via [Support](https://templatescoder.com/support
 
 * Improved : Button Widget Compatibility with the latest Elementor versions.
 * Enhanced : Import process with automated resume functionality, allowing automatic retries to complete the import even on slower hosting environments.
-
-= v1.0.24 - 2025-08-22 =
-
-* Added : Text stroke option in content ticker widget 
-* Improved : Nav Menu display type when menu display as vertical view
-* Fixed : disable unused widget feature for pro widgets
-* Fixed : Parallax background supports Elementor Flexbox and Grid containers with multiple backgrounds.
-
-= v1.0.23 - 2025-06-24 =
-
-* Added : New widget "Product Grid Classic"
-	- Uses standard WooCommerce markup and styling for better compatibility with third-party plugins and themes.
-* Fixed : Several WooCommerce-related frontend issues.
-* Improved : General frontend performance and compatibility with the latest WordPress and WooCommerce versions.
-* Updated : Minor styling enhancements for product display components.
-
 
 [See changelog for all versions.](https://spexoaddons.com/changelog/)

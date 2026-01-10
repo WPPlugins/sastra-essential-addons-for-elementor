@@ -856,6 +856,7 @@ const uninstall_demo = function()
             jQuery('#uninstall-demo-popup').find('.progress-bar').attr('aria-valuenow','100');
             jQuery('#uninstall-demo-popup').find('.progress-bar').attr('style','width:100%');
 
+            jQuery('#import-process-complete-popup .popup-heading').html('<span class="dashicons dashicons-yes-alt"></span>Completed');
             jQuery('#import-process-complete-popup .popup-content .popup-message').html(tmpcoder_ajax_object.uninstall_process_sucess_message);
 
             setTimeout(function(){

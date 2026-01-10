@@ -41,10 +41,24 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 
 		$inline_css = '
 
+		body {
+			margin: 0;
+			font-family: var(--theme-font-family)!important;
+			font-size: var(--theme-font-size)!important;
+			line-height: var(--theme-line-height)!important;
+			letter-spacing: var(--theme-letter-spacing);
+			font-weight: var(--theme-font-weight) !important;
+			color: var(--theme-text-color);
+			background-color: var(--theme-background-color) !important;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			overflow-x: hidden !important;
+		}
+
 		h1, .entry-content h1, h1.elementor-heading-title {
 			font-size: var(--heading1-font-size);
 			font-family: var(--heading1-font-family);
-			font-weight: var(--heading1-font-weight);
+			font-weight: var(--heading1-font-weight)!important;
 			color: var(--heading1-text-color);
 			line-height: var(--heading1-line-height);
 			text-transform: var(--heading1-text-transform); 
@@ -96,7 +110,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 			text-transform: var(--heading6-text-transform); 
 			letter-spacing: var(--heading6-letter-spacing); 
 		}
-		.elementor-button-wrapper .elementor-button,
+		.elementor-button,
 		.elementor-widget-button .elementor-button,
 		.elementor-widget-tmpcoder-button .tmpcoder-button,
 		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
@@ -148,7 +162,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-effect::after {
 			background-color: unset;
 		}
-		.elementor-button-wrapper .elementor-button:hover,
+		.elementor-button:hover,
 		.elementor-widget-button .elementor-button:hover,
 		.elementor-widget-tmpcoder-button .tmpcoder-button:hover {
 			background-color:var(--theme-button-background-hover);  
@@ -204,7 +218,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 				letter-spacing: var(--heading6-letter-spacing-tablet); 
 			}
 			button,
-			.elementor-button-wrapper .elementor-button,
+			.elementor-button,
 			.elementor-widget-button .elementor-button,
 			.elementor-widget-tmpcoder-button .tmpcoder-button,
 			.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
@@ -274,7 +288,7 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 				letter-spacing: var(--heading6-letter-spacing-mobile); 
 			}
 			button,
-			.elementor-button-wrapper .elementor-button,
+			.elementor-button,
 			.elementor-widget-button .elementor-button,
 			.elementor-widget-tmpcoder-button .tmpcoder-button,
 			.elementor-widget-tmpcoder-dual-button .tmpcoder-dual-button .tmpcoder-button-a,
@@ -309,13 +323,13 @@ if (!function_exists('tmpcoder_add_dynamic_styles')) {
 		';
 
 		if (false === tmpcoder_is_elementor_kit_button_color_set()) {
-			$inline_css .= '.wp-block-button .wp-block-button__link, .elementor-button-wrapper .elementor-button,
+			$inline_css .= '.wp-block-button .wp-block-button__link, .elementor-button,
 			.elementor-widget-button .elementor-button,
-			.elementor-button-wrapper .elementor-button:visited,
+			.elementor-button:visited,
 			.elementor-widget-button .elementor-button:visited {color:var(--button-text-color);fill:var(--button-text-color);}';
 			$inline_css .= ',.elementor-button:hover{color:var(--button-text-hover-color);fill:var(--button-text-hover-color);}';
 		} else {
-			$inline_css .= '.wp-block-button .wp-block-button__link, .elementor-button-wrapper .elementor-button, .elementor-widget-button .elementor-button{color:var(--button-text-color);fill:var(--button-text-color);}';
+			$inline_css .= '.wp-block-button .wp-block-button__link, .elementor-button, .elementor-widget-button .elementor-button{color:var(--button-text-color);fill:var(--button-text-color);}';
 		}
 
 		wp_register_style('tmpcoder-frontend-global-options', false);

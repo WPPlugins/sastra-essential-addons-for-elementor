@@ -260,4 +260,136 @@
         });
     });
 
+    /* ====================================================================== */
+    /* ======================== RATING NOTICE - START ======================= */
+    /* ====================================================================== */
+
+    jQuery(document).ready(function($) {
+
+        // ---------------------------------------------------------------
+        // 1. RATING LINK - Mark as Rated When User Clicks Rating Button
+        // ---------------------------------------------------------------
+        $(document).on('click', '.tmpcoder-rating-link', function(e) {
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                data: {
+                    action: 'tmpcoder_rating_already_rated',
+                    nonce: SpexoAdmin._wpnonce_
+                }
+            });
+        });
+
+        // ---------------------------------------------------------------
+        // 2. "MAYBE LATER" - Snooze for 7 Days
+        // ---------------------------------------------------------------
+        $(document).on('click', '.tmpcoder-maybe-later', function(e) {
+            e.preventDefault();
+            var $notice = $(this).closest('.tmpcoder-notice-banner');
+            
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                data: {
+                    action: 'tmpcoder_rating_maybe_later',
+                    nonce: SpexoAdmin._wpnonce_
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $notice.slideUp(400, function() {
+                            $(this).remove();
+                        });
+                    }
+                },
+                error: function() {
+                    console.log('Error setting reminder');
+                }
+            });
+        });
+
+        // ---------------------------------------------------------------
+        // 3. "I ALREADY DID" - Mark as Rated (Never Show Again)
+        // ---------------------------------------------------------------
+        $(document).on('click', '.tmpcoder-already-rated', function(e) {
+            e.preventDefault();
+            var $notice = $(this).closest('.tmpcoder-notice-banner');
+            
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                data: {
+                    action: 'tmpcoder_rating_already_rated',
+                    nonce: SpexoAdmin._wpnonce_
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $notice.slideUp(400, function() {
+                            $(this).remove();
+                        });
+                    }
+                },
+                error: function() {
+                    console.log('Error marking as rated');
+                }
+            });
+        });
+
+        // ---------------------------------------------------------------
+        // 4. "HELP ME FIRST" - Open Link + Reset Timer
+        // ---------------------------------------------------------------
+        $(document).on('click', '.tmpcoder-need-support', function(e) {
+            var $notice = $(this).closest('.tmpcoder-notice-banner');
+        
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                data: {
+                    action: 'tmpcoder_rating_need_help',
+                    nonce: SpexoAdmin._wpnonce_
+                },
+                success: function(response) {
+                    $notice.slideUp(400, function() {
+                        $(this).remove();
+                    });
+                }
+            });
+        });
+
+        // ---------------------------------------------------------------
+        // 5. DISMISS BUTTON (X) - Permanent Dismissal
+        // ---------------------------------------------------------------
+        $(document).on('click', '.tmpcoder-rating-notice-dismiss', function(e) {
+            e.preventDefault();
+            var $notice = $(this).closest('.tmpcoder-notice-banner');
+            
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                data: {
+                    action: 'tmpcoder_rating_dismiss_notice',
+                    nonce: SpexoAdmin._wpnonce_
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $notice.slideUp(400, function() {
+                            $(this).remove();
+                        });
+                    }
+                },
+                error: function() {
+                    console.log('Error dismissing rating notice permanently');
+                    // Still remove visually even if AJAX fails
+                    $notice.slideUp(400, function() {
+                        $(this).remove();
+                    });
+                }
+            });
+        });
+
+    });
+
+    /* ====================================================================== */
+    /* ========================= RATING NOTICE - END ======================== */
+    /* ====================================================================== */
+
 })(jQuery);

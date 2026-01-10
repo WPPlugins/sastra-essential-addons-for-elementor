@@ -25,7 +25,7 @@ add_action( 'admin_notices', function(){
 	// Get Current Theme
     $theme = get_option('stylesheet');
 
-    if ( ! in_array($theme, array('sastrawp','sastrawp-child','spexo','spexo-child') ) ) {
+    if ( ! in_array($theme, array('sastrawp','sastrawp-child','spexo','spexo-child','bellizawp','bellizawp-child') ) ) {
 
 		$tmpcoder_notice_excluded_pages = array( 'tmpcoder-setup-wizard', 'tmpcoder-theme-wizard', 'tmpcoder-plugin-wizard' );
 
