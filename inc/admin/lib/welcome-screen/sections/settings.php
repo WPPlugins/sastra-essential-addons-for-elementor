@@ -27,9 +27,9 @@ $ai_sections = [
 
 if ( $ai_manager ) {
     $settings_tabs[] = [
-        'id'          => 'ai-copilot',
+        'id'          => 'ai-settings',
         'icon'        => 'dashicons-star-filled',
-        'label'       => esc_html__( 'AI Copilot', 'sastra-essential-addons-for-elementor' ),
+        'label'       => esc_html__( 'AI Settings', 'sastra-essential-addons-for-elementor' ),
         'description' => esc_html__( 'AI-powered features and tools.', 'sastra-essential-addons-for-elementor' ),
         'sections'    => [
             [ 'target' => 'ai-openai', 'label' => esc_html__( 'Configuration', 'sastra-essential-addons-for-elementor' ), 'icon' => 'dashicons-admin-settings' ],
@@ -103,7 +103,7 @@ $upgrade_link = TMPCODER_PURCHASE_PRO_URL . '?ref=tmpcoder-plugin-backend-settin
 
 <div class="spexo-settings-page">
 
-    <form method="post" action="options.php" class="spexo-settings-form" data-spexo-ai-form="true">
+    <form method="post" action="options.php" class="spexo-settings-form" data-spexo-ai-form="true" autocomplete="off">
         <?php 
             settings_fields( 'tmpcoder-settings' );
             do_settings_sections( 'tmpcoder-settings' );
@@ -314,7 +314,10 @@ $upgrade_link = TMPCODER_PURCHASE_PRO_URL . '?ref=tmpcoder-plugin-backend-settin
                                     <div class="spexo-pro-locked">
                                         <div class="spexo-locked-text">
                                             <strong><?php esc_html_e( 'Pro Feature', 'sastra-essential-addons-for-elementor' ); ?></strong>
-                                            <p><?php esc_html_e( 'Select custom gallery thumbnail sizes with Pro.', 'sastra-essential-addons-for-elementor' ); ?></p>
+                                            <p><?php esc_html_e( 'Select custom gallery thumbnail sizes with Pro.', 'sastra-essential-addons-for-elementor' ); ?><br/>
+                                            <span class="spexo-woo-page-config-pro-note"><?php esc_html_e( 'The available thumbnail sizes : Thumbnail (150×150), Medium (300×300), Large (1024×1024), Full Size (Original).', 'sastra-essential-addons-for-elementor' ); ?></span>
+                                        </p>
+                                            
                                         </div>
                                         <a class="spexo-upgrade-link" href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade to Pro', 'sastra-essential-addons-for-elementor' ); ?></a>
                                     </div>
@@ -340,7 +343,9 @@ $upgrade_link = TMPCODER_PURCHASE_PRO_URL . '?ref=tmpcoder-plugin-backend-settin
                                         <div class="spexo-pro-locked">
                                             <div class="spexo-locked-text">
                                                 <strong><?php esc_html_e( 'Pro Feature', 'sastra-essential-addons-for-elementor' ); ?></strong>
-                                                <p><?php esc_html_e( 'Unlock WooCommerce template overrides with Pro.', 'sastra-essential-addons-for-elementor' ); ?></p>
+                                                <p><?php esc_html_e( 'Unlock WooCommerce template overrides with Pro.', 'sastra-essential-addons-for-elementor' ); ?><br/>
+                                            <span class="spexo-woo-page-config-pro-note"><?php esc_html_e( 'Templates like Cart Template, Mini Cart Drawer, Custom Notices & Add Wishlist To My Account Option etc.', 'sastra-essential-addons-for-elementor' ); ?></span>
+                                                
                                             </div>
                                             <a class="spexo-upgrade-link" href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade to Pro', 'sastra-essential-addons-for-elementor' ); ?></a>
                                         </div>
@@ -513,7 +518,7 @@ $upgrade_link = TMPCODER_PURCHASE_PRO_URL . '?ref=tmpcoder-plugin-backend-settin
                     </div>
 
                     <?php if ( $ai_manager ) : ?>
-                        <div class="spexo-settings-panel" data-panel="ai-copilot">
+                        <div class="spexo-settings-panel" data-panel="ai-settings">
                             <div class="spexo-ai-sections-wrapper">
                             <section class="spexo-settings-section-card spexo-subpanel spexo-default-active" id="ai-openai" data-subpanel="ai-openai">
                                 <div class="sub-header">
@@ -605,7 +610,7 @@ $upgrade_link = TMPCODER_PURCHASE_PRO_URL . '?ref=tmpcoder-plugin-backend-settin
                                                     <span><?php esc_html_e('MailChimp API Key', 'sastra-essential-addons-for-elementor'); ?></span>
                                                 </label>
                                                 <p class="spexo-integration-description"><?php esc_html_e( 'Connect your MailChimp account to synchronize subscribers.', 'sastra-essential-addons-for-elementor' ); ?></p>
-                                                <input type="text" class="spexo-woo-page-config-input form-control" name="tmpcoder_mailchimp_api_key" id="tmpcoder_mailchimp_api_key" value="<?php echo esc_attr( tmpcoder_get_settings( 'tmpcoder_mailchimp_api_key' ) ); ?>" placeholder="<?php esc_attr( 'Enter your MailChimp API Key', 'sastra-essential-addons-for-elementor' ); ?>" data-default="">
+                                                <input type="text" class="spexo-woo-page-config-input form-control" name="tmpcoder_mailchimp_api_key" id="tmpcoder_mailchimp_api_key" value="<?php echo esc_attr( tmpcoder_get_settings( 'tmpcoder_mailchimp_api_key' ) ); ?>" placeholder="<?php echo esc_attr__( 'Enter your MailChimp API Key', 'sastra-essential-addons-for-elementor' ); ?>" data-default="" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" aria-label="<?php echo esc_attr__( 'MailChimp API Key', 'sastra-essential-addons-for-elementor' ); ?>">
                                                 <a class="spexo-integration-link" href="https://mailchimp.com/help/about-api-keys/" target="_blank" rel="noopener noreferrer">
                                                     <?php esc_html_e( 'Where can I find my API Key?', 'sastra-essential-addons-for-elementor' ); ?>
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
@@ -652,7 +657,7 @@ $upgrade_link = TMPCODER_PURCHASE_PRO_URL . '?ref=tmpcoder-plugin-backend-settin
             if (hash && hash.length > 1) {
                 var panelId = hash.substring(1);
                 // Try to match known panel IDs first (most specific matches)
-                var knownPanels = ['smooth-scroll', 'woocommerce', 'media-post-types', 'ai-copilot', 'integration'];
+                var knownPanels = ['smooth-scroll', 'woocommerce', 'media-post-types', 'ai-settings', 'integration'];
                 for (var i = 0; i < knownPanels.length; i++) {
                     if (panelId.indexOf(knownPanels[i]) === 0) {
                         activePanel = knownPanels[i];

@@ -470,7 +470,7 @@ class Spexo_AI_Manager {
                         <div class="spexo-woo-page-config-field">
                             <label class="spexo-woo-page-config-label" for="openai_api_key">OpenAI API Key</label>
                             <div class="spexo-woo-page-config-input-wrapper">
-                                <input type="password" name="spexo_ai_options[openai_api_key]" id="spexo-openai-api-key" value="<?php echo esc_attr($value); ?>" class="spexo-woo-page-config-input spexo-ai-api-key-input form-control" data-default="" />
+                                <input type="password" name="spexo_ai_options[openai_api_key]" id="spexo-openai-api-key" value="<?php echo esc_attr($value); ?>" class="spexo-woo-page-config-input spexo-ai-api-key-input form-control" data-default="" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" />
                                 <button type="button" class="spexo-ai-api-key-toggle" aria-label="<?php esc_attr_e('Show/Hide API Key', 'sastra-essential-addons-for-elementor'); ?>">
                                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="spexo-ai-eye-icon">
                                         <path d="M10 3C5 3 1.73 7.11 1 10c.73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zM10 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="currentColor"/>
@@ -538,6 +538,7 @@ class Spexo_AI_Manager {
         $options = get_option('spexo_ai_options', []);
         $value = $options['openai_model'] ?? 'gpt-4o';
         $is_pro = tmpcoder_is_availble();
+        $upgrade_link = TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-settings-woo-pro#purchasepro';
         
         // Get cached models or use default
         $cached_models = get_option('spexo_ai_cached_models', []);
@@ -563,7 +564,12 @@ class Spexo_AI_Manager {
                         <span class="dashicons dashicons-update" style="margin-right: 5px;"></span>
                         <?php echo esc_html__('List Refresh', 'sastra-essential-addons-for-elementor') ?>
                         </button>
-
+                        <?php if ( ! $is_pro ) : ?>
+                        <p class="spexo-woo-page-config-pro-note">
+                            <span><?php esc_html_e( 'Available in Pro', 'sastra-essential-addons-for-elementor' ); ?></span>
+                            <a href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade', 'sastra-essential-addons-for-elementor' ); ?></a>
+                        </p>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -575,7 +581,7 @@ class Spexo_AI_Manager {
         $options = get_option('spexo_ai_options', []);
         $value = $options['openai_image_model'] ?? 'dall-e-3';
         $is_pro = tmpcoder_is_availble();
-        
+        $upgrade_link = TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-settings-woo-pro#purchasepro';
         // Get cached models or use default
         $cached_models = get_option('spexo_ai_cached_models', []);
         $image_models = [];
@@ -606,6 +612,12 @@ class Spexo_AI_Manager {
                             <option value="<?php echo esc_attr($key); ?>" <?php selected($value, $key); ?>><?php echo esc_html($label); ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <?php if ( ! $is_pro ) : ?>
+                    <p class="spexo-woo-page-config-pro-note">
+                        <span><?php esc_html_e( 'Available in Pro', 'sastra-essential-addons-for-elementor' ); ?></span>
+                        <a href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade', 'sastra-essential-addons-for-elementor' ); ?></a>
+                    </p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -667,11 +679,18 @@ class Spexo_AI_Manager {
         $options = get_option('spexo_ai_options', []);
         $value = $options['enable_ai_alt_text_auto_generation'] ?? false;
         $is_pro = tmpcoder_is_availble();
+        $upgrade_link = TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-settings-woo-pro#purchasepro';
         ?>
         <div class="spexo-woo-config-toggle-wrapper">
 			<div class="spexo-woo-config-toggle-label">
 				<strong class="spexo-woo-config-toggle-title"><?php esc_html_e('Auto Generate Alt Text', 'sastra-essential-addons-for-elementor'); ?></strong>
 				<span class="spexo-woo-config-toggle-description"><?php esc_html_e('Automatically generate alt text on upload.', 'sastra-essential-addons-for-elementor'); ?></span>
+                <?php if ( ! $is_pro ) : ?>
+                <p class="spexo-woo-page-config-pro-note">
+                    <span><?php esc_html_e( 'Available in Pro', 'sastra-essential-addons-for-elementor' ); ?></span>
+                    <a href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade', 'sastra-essential-addons-for-elementor' ); ?></a>
+                </p>
+                <?php endif; ?>
 			</div>
 			<div class="spexo-checkbox-toggle">
                 <input type="checkbox" id="spexo-ai-auto-alt-text" name="spexo_ai_options[enable_ai_alt_text_auto_generation]" value="1" <?php checked($value, true); ?><?php echo $is_pro ? '' : ' disabled'; ?> data-default="" />
@@ -685,6 +704,7 @@ class Spexo_AI_Manager {
         $options = get_option('spexo_ai_options', []);
         $value = $options['ai_alt_text_generation_interval'] ?? 60;
         $is_pro = tmpcoder_is_availble();
+        $upgrade_link = TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-settings-woo-pro#purchasepro';
         ?>
         <div class="pt-16">
             <div class="form-group-wrapper">
@@ -695,6 +715,12 @@ class Spexo_AI_Manager {
                             <input type="number" name="spexo_ai_options[ai_alt_text_generation_interval]" id="ai_alt_text_generation_interval" value="<?php echo esc_attr($value); ?>" min="10" max="3600" class="spexo-woo-page-config-input form-control-number-label form-control"<?php echo $is_pro ? '' : ' disabled'; ?> data-default="60" />
                             <span class="spexo-woo-page-config-suffix"><?php esc_html_e('Recommended:', 'sastra-essential-addons-for-elementor'); ?> 60s</span>
                         </div>
+                        <?php if ( ! $is_pro ) : ?>
+                        <p class="spexo-woo-page-config-pro-note">
+                            <span><?php esc_html_e( 'Available in Pro', 'sastra-essential-addons-for-elementor' ); ?></span>
+                            <a href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade', 'sastra-essential-addons-for-elementor' ); ?></a>
+                        </p>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -706,6 +732,7 @@ class Spexo_AI_Manager {
         $options = get_option('spexo_ai_options', []);
         $value = $options['ai_alt_text_image_detail_level'] ?? 'low';
         $is_pro = tmpcoder_is_availble();
+        $upgrade_link = TMPCODER_PURCHASE_PRO_URL.'?ref=tmpcoder-plugin-backend-settings-woo-pro#purchasepro';
         ?>
         <div class="pt-16">
             <div class="form-group-wrapper">
@@ -718,6 +745,12 @@ class Spexo_AI_Manager {
                                 <option value="high" <?php selected($value, 'high'); ?>><?php esc_html_e('High', 'sastra-essential-addons-for-elementor'); ?></option>
                             </select>
                             <p class="tmpcoder-smooth-scroll-field-description"><?php esc_html_e('Level of detail for image analysis. High uses more tokens.', 'sastra-essential-addons-for-elementor'); ?></p>
+                            <?php if ( ! $is_pro ) : ?>
+                            <p class="spexo-woo-page-config-pro-note">
+                                <span><?php esc_html_e( 'Available in Pro', 'sastra-essential-addons-for-elementor' ); ?></span>
+                                <a href="<?php echo esc_url( $upgrade_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade', 'sastra-essential-addons-for-elementor' ); ?></a>
+                            </p>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

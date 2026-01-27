@@ -1,5 +1,9 @@
 <?php 
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 add_action('admin_enqueue_scripts','tmpcoder_demo_import_scripts_func');
 
 if ( ! function_exists( 'tmpcoder_demo_import_scripts_func' ) ) :

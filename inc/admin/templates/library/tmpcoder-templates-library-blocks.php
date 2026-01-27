@@ -33,9 +33,10 @@ class TMPCODER_Templates_Library_Blocks {
             'user-agent' => 'templatescoder-user-agent',
             'headers' => array( 'Referer' => site_url() ),
         ]);
+		
         if ( is_array( $response ) && ! is_wp_error( $response ) ) {
             $headers = $response['headers']; // array of http header lines
-            $req_body    = $response['body']; // use the content
+            $req_body = $response['body']; // use the content
             if ( ! isset($req_body['message']) ){
                 $blocks_template = json_decode($req_body, true);
             }

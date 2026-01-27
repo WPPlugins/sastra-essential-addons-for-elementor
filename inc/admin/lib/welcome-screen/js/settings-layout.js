@@ -202,7 +202,7 @@
 
         // Define subpanel groups that should be shown together
         var subpanelGroups = {
-            'ai-copilot': {
+            'ai-settings': {
                 'ai-editor-tools': ['ai-editor-tools', 'ai-alt-text', 'ai-translation'],
                 'ai-usage-quota': ['ai-usage-quota', 'ai-usage-stats']
             }
@@ -388,13 +388,22 @@
         console.log('[Reset Debug] Active section:', sectionId);
         console.log('[Reset Debug] Panel:', $panel.data('panel'));
 
-        // Show confirmation dialog
-        var confirmMessage = 'Are you sure? Resetting will lose all custom values in this section.';
-        if (!window.confirm(confirmMessage)) {
-            console.log('[Reset Debug] User cancelled reset');
-            return;
-        }
+        // Show confirmation dialog using custom popup
+        var confirmMessage = typeof spexoSettingsLayout !== 'undefined' ? spexoSettingsLayout.resetConfirmTitle : 'Are you sure?';
+        self.showResetConfirmPopup(confirmMessage, function(confirmed) {
+            if (!confirmed) {
+                console.log('[Reset Debug] User cancelled reset');
+                return;
+            }
+            
+            // Proceed with reset
+            self.proceedWithReset($activeSection);
+        });
+    };
 
+    SpexoSettingsLayout.prototype.proceedWithReset = function ($activeSection) {
+        var self = this;
+        
         // Find all fields in the active section
         var $fields = $activeSection.find('input, select, textarea');
         console.log('[Reset Debug] Found', $fields.length, 'fields in section');
@@ -430,6 +439,80 @@
                 self.checkDirtyState();
             }, 500);
         }, 100);
+    };
+
+    SpexoSettingsLayout.prototype.showResetConfirmPopup = function (message, callback) {
+        var self = this;
+        
+        // Check if popup already exists, if not create it
+        var $popup = $('#spexo-reset-section-confirm-popup');
+        var $popupWrap = $('.spexo-reset-confirm-popup-wrap');
+        
+        if (!$popup.length) {
+            // Create popup wrapper if it doesn't exist
+            if (!$popupWrap.length) {
+                $popupWrap = $('<div class="spexo-reset-confirm-popup-wrap tmpcoder-admin-popup-wrap"></div>');
+                $('body').append($popupWrap);
+            }
+            
+            // Get localized strings
+            var resetMessage = typeof spexoSettingsLayout !== 'undefined' ? spexoSettingsLayout.resetConfirmMessage : 'Resetting will lose all custom values in this section. This action cannot be undone.';
+            var resetButtonText = typeof spexoSettingsLayout !== 'undefined' ? spexoSettingsLayout.resetButtonText : 'Reset Section';
+            var cancelButtonText = typeof spexoSettingsLayout !== 'undefined' ? spexoSettingsLayout.cancelButtonText : 'Cancel';
+            
+            // Create popup HTML structure matching the import demo popup style exactly
+            var popupHtml = '<div id="spexo-reset-section-confirm-popup">' +
+                '<h2 class="popup-heading">' + message + '</h2>' +
+                '<div class="popup-content">' +
+                '<p class="popup-message">' + resetMessage + '</p>' +
+                '<a class="button button-primary spexo-reset-confirm-button">' + resetButtonText + '</a>' +
+                '<a class="button button-secondary spexo-reset-cancel-button">' + cancelButtonText + '</a>' +
+                '</div>' +
+                '</div>';
+            
+            $popupWrap.html(popupHtml);
+            $popup = $('#spexo-reset-section-confirm-popup');
+        } else {
+            // Update message if popup exists
+            $popup.find('.popup-heading').text(message);
+        }
+        
+        // Show popup
+        $popupWrap.fadeIn();
+        $popup.fadeIn();
+        
+        // Handle confirm button click
+        $popup.off('click', '.spexo-reset-confirm-button').on('click', '.spexo-reset-confirm-button', function(e) {
+            e.preventDefault();
+            self.hideResetConfirmPopup();
+            if (callback) {
+                callback(true);
+            }
+        });
+        
+        // Handle cancel button click
+        $popup.off('click', '.spexo-reset-cancel-button').on('click', '.spexo-reset-cancel-button', function(e) {
+            e.preventDefault();
+            self.hideResetConfirmPopup();
+            if (callback) {
+                callback(false);
+            }
+        });
+        
+        // Handle click on overlay (outside popup)
+        $popupWrap.off('click').on('click', function(e) {
+            if ($(e.target).hasClass('spexo-reset-confirm-popup-wrap')) {
+                self.hideResetConfirmPopup();
+                if (callback) {
+                    callback(false);
+                }
+            }
+        });
+    };
+
+    SpexoSettingsLayout.prototype.hideResetConfirmPopup = function () {
+        $('#spexo-reset-section-confirm-popup').fadeOut();
+        $('.spexo-reset-confirm-popup-wrap').fadeOut();
     };
 
     SpexoSettingsLayout.prototype.resetAllSections = function () {

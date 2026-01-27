@@ -1,3 +1,10 @@
+<?php 
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
+?>
 <div class="spexo-addons_page_tmpcoder-tools-page">
     <div class="row">
         <div class="col-6">

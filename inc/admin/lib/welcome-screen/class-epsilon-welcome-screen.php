@@ -323,6 +323,17 @@ class TMPCODER_Welcome_Screen {
                 tmpcoder_get_plugin_version(),
                 true
             );
+
+            wp_localize_script(
+                'spexo-settings-layout',
+                'spexoSettingsLayout',
+                array(
+                    'resetConfirmTitle'       => esc_html__( 'Are you sure?', 'sastra-essential-addons-for-elementor' ),
+                    'resetConfirmMessage'    => esc_html__( 'Resetting will lose all custom values in this section. This action cannot be undone.', 'sastra-essential-addons-for-elementor' ),
+                    'resetButtonText'        => esc_html__( 'Reset Section', 'sastra-essential-addons-for-elementor' ),
+                    'cancelButtonText'       => esc_html__( 'Cancel', 'sastra-essential-addons-for-elementor' ),
+                )
+            );
         }
 		}
 	}

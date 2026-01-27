@@ -232,3 +232,17 @@ function tmpcoder_addons_theme_builder_page() {
 <?php
 
 } // End tmpcoder_addons_theme_builder_page()
+
+/**
+ * Enqueue scripts and styles for theme builder page
+ */
+function tmpcoder_theme_builder_enqueue_scripts( $hook ) {
+	// Check if we're on the spexo-welcome page with site-builder tab
+	if ( false !== strpos( $hook, 'spexo-welcome' ) ) {
+		// Only enqueue on site-builder tab
+		if ( isset( $_GET['tab'] ) && 'site-builder' === sanitize_key( $_GET['tab'] ) ) {
+			wp_enqueue_style( 'tmpcoder-plugin-import-demos', plugins_url( 'inc/admin/import/assets/css/tmpcoder-plugin-import-demos' . tmpcoder_script_suffix() . '.css', TMPCODER_PLUGIN_FILE ), [], TMPCODER_PLUGIN_VER, false );
+		}
+	}
+}
+add_action( 'admin_enqueue_scripts', 'tmpcoder_theme_builder_enqueue_scripts' );
