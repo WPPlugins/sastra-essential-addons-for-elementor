@@ -1,7 +1,7 @@
 === Spexo Addons for Elementor - Elementor Widgets, Mega Menu, Popup Builder, Template Kits and Starter Templates for Elementor ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor addons, elementor widgets, woocommerce elementor, header footer builder, elementor templates
-Stable tag: 1.0.32
+Stable tag: 1.0.33
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -23,7 +23,8 @@ Spexo Addons includes a wide range of Elementor widgets for layouts, marketing s
 **Useful Links** 👇
 
 - [Live Widget Demo](https://spexoaddons.com/widgets/)
-- [Free Templates for Elementor](https://spexoaddons.com/spexo-elementor-theme/)
+- [Free Templates for Elementor](https://spexoaddons.com/templates/)
+- [Free Theme](https://spexoaddons.com/spexo-elementor-theme/)
 - [Documentation](https://spexoaddons.com/documentation)
 - [Need Support?](https://fastthemes.com/support/)
 
@@ -194,7 +195,7 @@ https://www.youtube.com/watch?v=9FVni0rGjOM
 
 Spexo Addons provides ready to use Elementor templates and starter websites that help launch websites faster.
 
-Explore all templates in the [Elementor Templates Library](https://spexoaddons.com/spexo-elementor-theme/).
+Explore all templates in the [Elementor Templates Library](https://spexoaddons.com/templates/).
 
 Templates are available for many industries:
 
@@ -239,7 +240,7 @@ Spexo Addons works with most themes that support Elementor.
 
 Commonly used themes include:
 
-- Spexo Theme
+- [Spexo Theme](https://spexoaddons.com/spexo-elementor-theme/)
 - Hello Elementor
 - Astra
 - GeneratePress
@@ -377,7 +378,7 @@ Feel free to contact us anytime via [Support](https://fastthemes.com/support/?re
 
 == Screenshots ==
 
-1. Quickly create website using Spexo Addons 
+1. Quickly create website using Spexo Addons
 2. Huge collection of ready to use Elementor Templates
 3. Ready to use Elementor Widgets and Element Pack
 4. Masonary Grid Widget for Elementor
@@ -386,6 +387,19 @@ Feel free to contact us anytime via [Support](https://fastthemes.com/support/?re
 7. Elementor Post Grid, Slider & Carousel Widget: Post Grid / Post Slider / Post Carousel
 
 == Changelog ==
+
+
+= 1.0.33 - 14-May-2026 =
+
+New:
+ 
+* Redesigned Setup Wizard experience for faster and smoother onboarding.
+* Added new WP Login & Register Elementor Widget.
+* Added new Coupon Code Elementor Widget.
+
+Improvements:
+
+* Enhanced the overall admin dashboard interface with a more modern, user-friendly, and visually polished design.
 
 = 1.0.32 - 16-April-2026 =
 
@@ -418,23 +432,5 @@ Improvements
 
 * Improved the Elementor template import process for more reliable and smoother imports
 * Fixed minor issues and made small performance and stability improvements
-
-= 1.0.28 - 2026-01-08 =
-
-New Features:
-
-* Write content instantly using **AI inside Elementor text fields, text areas, and editors**
-* Improve or rewrite existing content with **one-click AI suggestions**
-* Create images directly in Elementor using **built-in AI image generation**
-* Automatically generate **clear and SEO-friendly image alt text** in the Media Library
-* Translate entire Elementor pages **in one click**, with automatic detection of all text content
-* Manage and customize **AI settings and model preferences** from a dedicated settings page
-* Set daily AI usage limits to **control costs and avoid overuse**
-* View detailed AI usage statistics with **helpful learning and support resources from [OpenAI](https://openai.com/)**
-
-Improvements:
-
-* Improved compatibility with **WordPress 6.9** for smoother performance
-* Better support for newer Elementor versions through **cleaned and optimized styles**
 
 [See changelog for all versions.](https://spexoaddons.com/changelog/)
