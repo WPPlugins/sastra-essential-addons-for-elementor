@@ -1,9 +1,9 @@
 === Spexo Addons for Elementor - Elementor Widgets, Mega Menu, Popup Builder, Template Kits and Starter Templates for Elementor ===
 Contributors: templatescoderthemes, skywebtech
 Tags: elementor addons, elementor widgets, woocommerce elementor, header footer builder, elementor templates
-Stable tag: 1.0.37
+Stable tag: 1.0.38
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -376,6 +376,10 @@ post_max_size 64M
 
 Feel free to contact us anytime via [Support](https://fastthemes.com/support/?ref=spexo-addons-tab-faq)
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/dcdb6a92-0fb7-418f-9a8d-ca9d2e13f1b7). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
 == Screenshots ==
 
 1. Quickly create website using Spexo Addons
@@ -387,6 +391,17 @@ Feel free to contact us anytime via [Support](https://fastthemes.com/support/?re
 7. Elementor Post Grid, Slider & Carousel Widget: Post Grid / Post Slider / Post Carousel
 
 == Changelog ==
+
+= 1.0.38 - 17-July-2026 =
+
+New Features
+
+* Added new prebuilt websites:
+  * [**Modern Real Estate**](https://spexoaddons.com/templates/modern-real-estate-elementor-template/) 
+  * [**Skincare Products**](https://spexoaddons.com/templates/skincare-product-elementor-template/)
+  * [**Architect**](https://spexoaddons.com/templates/architect-elementor-template/)
+  * [**Property Rental**](https://spexoaddons.com/templates/property-rental-elementor-template/)
+
 
 = 1.0.37 - 09-July-2026 =
 
@@ -418,10 +433,3 @@ Bug Fixes
 
 * Minor bug fixes
 
-= 1.0.34 - 15-May-2026 =
-
-Improvements:
-
-* Improved overall plugin compatibility for a smoother, more stable, and seamless website-building experience.
-
-[See changelog for all versions.](https://spexoaddons.com/changelog/)
